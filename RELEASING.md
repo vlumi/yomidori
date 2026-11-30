@@ -193,7 +193,7 @@ sizes and the capture.
 
 ```sh
 make asc-listing && make asc-listing-apply        # the text, both platforms
-make shots PLATFORM=iphone                        # then ipad, mac
+make shots PLATFORM=iphone                        # then duo, ipad, mac
 make asc-screenshots && make asc-screenshots-apply
 ```
 

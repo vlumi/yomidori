@@ -11,6 +11,7 @@ relaunches the demo per shot and captures it.
 
 ```sh
 make shots PLATFORM=iphone     # LANGS=en,ja by default; OUT=shots
+make shots PLATFORM=duo        # the iPhone Duo, folded or open per shot
 make shots PLATFORM=ipad
 make shots PLATFORM=mac        # the window at 1440×900 points, grabbed @2x
 ```
@@ -28,6 +29,19 @@ for the terminal too. The pointer is parked in the screen's corner before each
 shot, since a chart's selection follows the hover on the Mac and a pointer left
 over a chart dims every bar but one.
 
+## The Duo is shot in both postures
+
+The iPhone Duo's set mixes the folded and the open screen, the store taking
+either size in one set. Each shot names its posture in `shots.json` (`"duo":
+"folded"` or `"open"`), fixed so a reshoot matches: the page beside its drawer,
+the dictionary, the cards and the charts open, where the width shows; the
+phrase, the review, the lesson and the week folded. Folded is portrait on the
+outer screen, open landscape on the inner, the way the device opens. simctl
+has no posture, so the capture sets it through DeviceHub's own buttons
+(`Scripts/duo-posture.sh`), which means DeviceHub must be showing the Duo;
+the capture shoots both screens and keeps the one in use, and says so when a
+shot came off the other.
+
 ## The page shots are read for real
 
 Live Text does not run on a simulator, but Vision does: the two page shots
@@ -38,8 +52,9 @@ take the page as read from its text, which is all they need.
 
 ## Sizes
 
-iPhone 6.9" (iPhone 17 Pro Max, 1320×2868) · iPad 13" (iPad Pro 13-inch,
-2064×2752) · Mac 1440×900 points (2880×1800 pixels). `make asc-screenshots`
+iPhone 6.9" (iPhone 17 Pro Max, 1320×2868) · iPhone Duo (1398×2034 folded,
+2853×2007 open) · iPad 13" (iPad Pro 13-inch, 2064×2752) · Mac 1440×900
+points (2880×1800 pixels). `make asc-screenshots`
 refuses a capture at any other size before touching ASC, since a wrong size
 uploads fine and then blocks submission.
 
@@ -59,7 +74,8 @@ iphone` prints it). The set, in **store order**:
 7. **lesson** — a card met for the first time (iPhone, iPad).
 8. **progress** — the graphs (iPhone, iPad).
 
-The Mac carries read, phrase, dictionary, review, study and cards. Every
+The iPhone and the Duo carry all eight, the iPad too; the Mac carries read,
+phrase, dictionary, review, study and cards. Every
 language gets the same set, in that language — a Japanese listing never shows
 English screenshots. Dark mode is not in the set; a dark twin of **read** can
 be added later as a last slot (`xcrun simctl ui <udid> appearance dark` before

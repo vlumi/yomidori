@@ -14,6 +14,8 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+- **On the iPhone Duo** the app is laid out for the screen in use, folded or unfolded, with the tabs beside the clock; a lesson's next card no longer shows through that column, and the Read tab turns with the device unfolded, as on an iPad, staying upright only folded. Built with Xcode 27.2.
+
 ### build 56 — 2026-11-28
 
 - **The rank history is the same on every device.** The ranks-by-day chart is replayed from the cards' own answers now, so it no longer depends on which device opened the app each day, and comes back whole with a restored backup. A card remembers when it was started, sent back to waiting or shelved, so the replay follows; for the time before, a card is read from where it stands now.

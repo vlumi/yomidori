@@ -5,7 +5,8 @@ import UIKit
 
 /// The Read tab stays upright on a phone, as the Camera app does: the controls keep to the
 /// phone's bottom edge and only their icons turn (`turnsWithPhone`). A still comes out the
-/// way the icons stood. An iPad turns as it likes.
+/// way the icons stood. An iPad turns as it likes, and so does the iPhone Duo unfolded,
+/// a tablet's width in the hand (the Read tab asks for the lock by its size class).
 @MainActor
 public enum OrientationLock {
     /// What the app delegate reports to UIKit.

@@ -78,6 +78,17 @@ extension View {
         frame(maxWidth: 640).frame(maxWidth: .infinity)
     }
 
+    /// A scroll view kept within the safe area's sides. A scroll view runs under a side
+    /// inset and shows what scrolls there: on the iPhone Duo folded, the system's column
+    /// beside the screen showed the next page of a pager through it. The mask is laid out
+    /// at the safe area's size from the scroll view's leading edge, so it is moved in by
+    /// the leading inset to cover the safe area exactly.
+    func clippedToSafeSides() -> some View {
+        GeometryReader { geometry in
+            mask { Rectangle().offset(x: geometry.safeAreaInsets.leading) }
+        }
+    }
+
     /// A sheet's size on the Mac, where detents mean nothing and a sheet is as big as its
     /// content; nothing on the phone, whose sheets have their detents.
     func sheetSize(width: CGFloat, height: CGFloat) -> some View {

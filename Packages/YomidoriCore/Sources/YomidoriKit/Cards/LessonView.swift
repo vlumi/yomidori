@@ -163,6 +163,7 @@ struct LessonView: View {
         .scrollTargetBehavior(.paging)
         .scrollPosition(id: $current)
         .scrollIndicators(.hidden)
+        .clippedToSafeSides()
         .readingWidth()
         // A small title over the pages: a large one collapses and grows with the card's own
         // scrolling, resizing the pages under the finger, and the card's list and the title
