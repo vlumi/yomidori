@@ -10,11 +10,15 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 **One bullet, one line — no hard wrapping.** Editors soft-wrap and rendered Markdown ignores the line breaks, while hard wraps make an edited entry re-flow into a diff nobody can read. **Order the unreleased list by what a reader notices**, not by merge order, and fold entries that tell one story into one bullet.
 
-## v1.0.4
+## v1.0.5
 
 ### Unreleased (next build)
 
+### build 57 — 2026-11-30
+
 - **On the iPhone Duo** the app is laid out for the screen in use, folded or unfolded, with the tabs beside the clock; a lesson's next card no longer shows through that column, and the Read tab turns with the device unfolded, as on an iPad, staying upright only folded. Built with Xcode 27.2.
+
+## v1.0.4
 
 ### build 56 — 2026-11-28
 
