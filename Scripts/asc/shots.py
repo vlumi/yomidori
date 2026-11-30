@@ -2,7 +2,8 @@
 """The shot list from shots.json, for shoot.sh (slipway's asc-screenshots reads its store order itself).
 
   shots.py <platform>            # the shots that platform carries, in capture order
-  shots.py <platform> --plain    # one per line: name <TAB> title <TAB> KEY=value ... <TAB> stage
+  shots.py <platform> --plain    # one per line: name <TAB> title <TAB> KEY=value ... <TAB> stage <TAB> duo posture
+                                 # (an empty field is "-": bash's read folds the tabs around an empty one)
   shots.py <platform> --store    # names only, in store order
 """
 import json
@@ -34,7 +35,9 @@ def main():
     for name, shot in for_platform(platform):
         if "--plain" in flags:
             args = " ".join(f"{k}={v}" for k, v in shot.get("demo", {}).items())
-            print("\t".join([name, shot["title"], args, shot.get("stage", "")]))
+            posture = shot.get("duo", "") if platform == "duo" else ""
+            fields = [name, shot["title"], args, shot.get("stage", ""), posture]
+            print("\t".join(field or "-" for field in fields))
         else:
             print(f"{name}: {shot['title']}\n  {shot['about']}")
 

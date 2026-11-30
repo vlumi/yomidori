@@ -111,10 +111,13 @@ public struct CaptureView: View {
             }
             .animation(.easeOut(duration: 0.2), value: busy == nil)
             .coordinateSpace(name: Self.layoutSpace)
+            // Upright while the screen is a phone's: the iPhone Duo unfolded is a tablet's
+            // width and turns as an iPad does, folded again it is held upright.
             .onAppear {
-                OrientationLock.portrait(true)
+                OrientationLock.portrait(sizeClass == .compact)
                 if still == nil, page.pasted == nil { camera.start() }
             }
+            .onChange(of: sizeClass) { _, size in OrientationLock.portrait(size == .compact) }
             .onDisappear {
                 OrientationLock.portrait(false)
                 camera.stop()

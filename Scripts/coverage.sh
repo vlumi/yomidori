@@ -13,18 +13,23 @@ IGNORED='(\.build|Tests)/|/Yomidori(Kit|Sync)/'
 swift test --enable-code-coverage
 
 PROF=$(find .build -name '*.profdata' | head -1)
-BIN=$(find .build -name 'YomidoriCorePackageTests.xctest' -type d | head -1)/Contents/MacOS/YomidoriCorePackageTests
+# Xcode 27's SwiftPM builds one test bundle per test target, where there was one for the
+# package; the coverage is read from the binary of every one.
+BINS=()
+while IFS= read -r bundle; do
+    BINS+=(-object "$bundle/Contents/MacOS/$(basename "$bundle" .xctest)")
+done < <(find .build -name '*.xctest' -type d)
 
-xcrun llvm-cov export "$BIN" -instr-profile "$PROF" -format=lcov \
+xcrun llvm-cov export "${BINS[@]}" -instr-profile "$PROF" -format=lcov \
     -ignore-filename-regex="$IGNORED" > coverage.lcov
 # Absolute SF: paths made repo-relative, so Codecov maps the files. BSD sed, as on macOS.
 sed -i '' -E 's#^SF:.*/(Packages/YomidoriCore/)#SF:\1#' coverage.lcov
 
 echo
 echo "Lines covered, least first (missed lines, file):"
-xcrun llvm-cov report "$BIN" -instr-profile "$PROF" -ignore-filename-regex="$IGNORED" \
+xcrun llvm-cov report "${BINS[@]}" -instr-profile "$PROF" -ignore-filename-regex="$IGNORED" \
     | awk 'NR > 2 && $1 !~ /^-/ && $1 != "TOTAL" && $(NF-3) != "100.00%" {
                printf "  %8s %5d  %s\n", $(NF-3), $(NF-4), $1 }' \
     | sort -n
-xcrun llvm-cov report "$BIN" -instr-profile "$PROF" -ignore-filename-regex="$IGNORED" \
+xcrun llvm-cov report "${BINS[@]}" -instr-profile "$PROF" -ignore-filename-regex="$IGNORED" \
     | awk '$1 == "TOTAL" { printf "  %8s %5d  of %d lines, all files\n", $(NF-3), $(NF-4), $(NF-5) }'

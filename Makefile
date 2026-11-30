@@ -62,6 +62,10 @@ run-mac: $(SLIPWAY_XCODEPROJ)  ## Build the Mac app signed for this Mac and open
 demo-iphone: build-ios  ## Launch the seeded demo on an iPhone simulator (DEVICE=<pattern>, TAB=, SCREEN=, SEARCH=, SPREAD=1, SELECT=1, PICK=<text>, BEGIN=1)
 	@PLATFORM=iphone Scripts/demo.sh
 
+.PHONY: demo-duo
+demo-duo: build-ios  ## Launch the seeded demo on the iPhone Duo simulator (fold it in DeviceHub)
+	@PLATFORM=duo Scripts/demo.sh
+
 .PHONY: demo-ipad
 demo-ipad: build-ios  ## Launch the seeded demo on an iPad simulator
 	@PLATFORM=ipad Scripts/demo.sh
@@ -119,5 +123,5 @@ pitch-measure: $(DICTIONARY) $(PITCH_VENV_READY)  ## How often the estimate agre
 ##@ App Store
 
 .PHONY: shots
-shots: $(SLIPWAY_XCODEPROJ)  ## Capture the store screenshots from the demo: PLATFORM=iphone|ipad|mac [LANGS=en,ja] [OUT=shots] [PAUSE=1] [ONLY=a,b]
+shots: $(SLIPWAY_XCODEPROJ)  ## Capture the store screenshots from the demo: PLATFORM=iphone|duo|ipad|mac [LANGS=en,ja] [OUT=shots] [PAUSE=1] [ONLY=a,b]
 	@Scripts/shoot.sh

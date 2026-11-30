@@ -3,7 +3,7 @@
 # reseeded at launch with fixed public-domain data (some hundred cards from four novel
 # openings at every rank, collections with covers, a history) and a rendered page open under Read, so the
 # screens can be looked at without a camera. The real simulator data is never touched.
-#   PLATFORM=iphone|ipad   (default iphone)
+#   PLATFORM=iphone|duo|ipad   (default iphone; duo is the iPhone Duo)
 #   DEVICE=<name pattern>  narrow the pick (a regex on the name, or a udid)
 #   HEADLESS=1             any matching simulator, not only one DeviceHub shows (shoot.sh)
 #   TAB=home|read|study|cards|search   open on that tab (default: where it was left)
@@ -34,8 +34,9 @@ BUNDLE="fi.misaki.yomidori"
 #   DEVICE=<pattern>   narrows the pick, a grep regex on the name (or a udid)
 case "$PLATFORM" in
     iphone) family="iPhone" ;;
+    duo) family="iPhone Duo" ;;
     ipad) family="iPad" ;;
-    *) echo "PLATFORM must be iphone | ipad" >&2; exit 2 ;;
+    *) echo "PLATFORM must be iphone | duo | ipad" >&2; exit 2 ;;
 esac
 pat="${DEVICE:-$family}"
 
@@ -87,10 +88,12 @@ else
     # shellcheck source=Scripts/simulator.sh
     . "$(dirname "$0")/simulator.sh"
     udid_re="[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}"
-    # Only devices under an "-- iOS 26 --" or later heading: the app's minimum.
+    # Only devices under an "-- iOS 26 --" or later heading: the app's minimum. A booted one
+    # first: it is the one DeviceHub shows, where the Duo's posture is set.
     ios26='/^-- /{v=($2=="iOS")?$3+0:0; next} v>=26'
-    udids=$(xcrun simctl list devices available | awk "$ios26" | grep -E "$pat" \
-        | grep -oE "$udid_re" | tail -r)
+    matching=$(xcrun simctl list devices available | awk "$ios26" | grep -E "$pat" || true)
+    udids=$( { grep Booted <<< "$matching" | tail -r; grep -v Booted <<< "$matching" | tail -r; } \
+        | grep -oE "$udid_re" || true)
     [ -n "$udids" ] || { echo "No iOS 26+ simulator matching /$pat/ installed." >&2; exit 1; }
     # shellcheck disable=SC2086
     udid=$(boot_first_simulator $udids) || {
