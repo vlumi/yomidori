@@ -24,7 +24,7 @@
       "promotionalText": "Point at a word, get its reading and its pitch. The sentence you were reading becomes a card. Everything on your device; nothing is sent anywhere.",
       "supportUrl": "https://yomidori.app/support/",
       "marketingUrl": "https://yomidori.app/",
-      "whatsNew": "• A day's reviews stay on their day across time zones: every answer remembers the zone it was given in, so the calendar, the streaks and the charts count it on the date it was given, wherever you open the app later.\n• The rank history is the same on every device: the ranks-by-day chart is replayed from the cards' own answers, and comes back whole with a restored backup.\n• A backup carries the collections' covers.\n• Erase all data, in Settings, takes everything off this device and, through iCloud, off your other devices. To correct a backup by hand, erase first and then restore the corrected file."
+      "whatsNew": "• Ready for the iPhone Duo: the app is laid out for the screen in use, folded or unfolded, with the tabs beside the clock. Unfolded, the Read tab turns with the device as on an iPad; folded, it stays upright as on any iPhone.\n• A lesson's next card no longer shows through the column beside a folded screen."
     },
     "ja": {
       "description": "ヨミドリは、日本語を読むときの相棒です。文庫本でも、マンガでも、画面の文字でも、貼りつけた文章でも。読めない言葉をタップすれば、その場で読み方とアクセントが分かります。ページから離れる必要はありません。読んでいた文がそのままカードになり、そのカードで覚えていきます。\n\n聞かれたときだけ\nページ全体にふりがなを振ることも、タップしていない言葉を訳すこともしません。行にカメラを向けてページを読み取り、縦書きでも横書きでも言葉をタップすると、言葉全体が光って、かなの読みとアクセントが、アクセント辞典と同じ表記で出ます。意味が出るのは、もう一回タップしたときだけ。複合語はそれを作る言葉ごとにも引けて、読み取り違いの文字はその場で直せ、文は読み上げもできます。\n\n本がそのまま例文集\n言葉を残すと、ページにあったままの文がカードになります。別の本で同じ言葉に出会えば、二つ目の文が加わります。コレクションは本ごとにカードをまとめ、撮った表紙つきで、ファイルとして共有できます。\n\n入力して答える、レッスンと復習\n時間のあるときにレッスンでカードを始めると、短い練習が続きます。復習で聞かれるのは三つ。読みと意味は入力で、アクセントは選択で答えます。間違えた問題は正解するまで戻ってきますが、成績に数えられるのは最初の答えだけ。間隔は FSRS が決め、言葉が戻ってくる頻度は設定で選べます。\n\n連続記録ではなく、鳥\nカードは覚えているほど、卵から雛、幼鳥、若鳥、成鳥、渡り鳥へと育ちます。学習タブでは、この先一週間の復習が一日四つの時間帯ごとに、出てくる鳥の色で示されるので、復習の山が来る前に見えます。せかす通知はなく、アイコンの数字も頼んだときだけ。\n\n漢字、アクセント、辞書\n漢字には書き順、読み、部品がついて、入力できない漢字は部品から探せます。アクセントは Kanjium の東京式で、辞書にない複合語は推定します。辞書は JMdict。かな、漢字、英語で引けて、引いた言葉の履歴が残ります。\n\nすべて端末の中で\n文字認識、分かち書き、読み、アクセント、カード。すべて端末の中で、オフラインで、同梱の辞書から動きます。アカウントも、サーバーも、クラウドのモデルもありません。カードは自分の iCloud を通して端末どうしで同期し、同期はオフにもできます。\n\niPhone、iPad、Mac\n一つのアプリで、どの端末でも同じカード。iPhone は手に持った本や画面のスクリーンショットを読み、Mac は貼りつけたりドロップしたりした文章を読んで、キーボードで復習します。表示は英語と日本語。\n\n無料。オープンソース。広告も、アカウントも、追跡もありません。",
@@ -32,7 +32,7 @@
       "promotionalText": "読めない言葉をタップすると、その場で読み方とアクセントが分かります。読んでいた文がそのままカードに。すべて端末の中で、どこにも送られません。",
       "supportUrl": "https://yomidori.app/support/",
       "marketingUrl": "https://yomidori.app/",
-      "whatsNew": "• 一日の復習は時間帯が変わってもその日のまま。答えたときの時間帯を覚えておくので、後でどこで開いても、カレンダーや連続記録、グラフは答えた日付で数えます。\n• ランクの推移がどの端末でも同じに。日ごとのランクのグラフはカードの答えから組み立て直すので、バックアップを復元すればそのまま戻ります。\n• バックアップにコレクションの表紙が入ります。\n• 設定の「すべてのデータを消去」で、この端末と、iCloud を通して他の端末からも、すべてを消せます。バックアップを手で直すときは、消去してから直したファイルを復元してください。"
+      "whatsNew": "• iPhone Duo に対応しました。折りたたんでも開いても、使っている画面に合わせて並び、タブは時計の横に収まります。開いたときの「読む」タブは iPad と同じように端末の向きに従い、折りたたんだときは iPhone と同じように縦のままです。\n• レッスンで次のカードが、折りたたんだ画面の横の列から透けて見えることがなくなりました。"
     }
   }
 }
