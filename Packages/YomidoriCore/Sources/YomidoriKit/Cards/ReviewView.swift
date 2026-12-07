@@ -150,14 +150,10 @@ struct ReviewView: View {
 
     @ViewBuilder private func prompt(_ item: ReviewItem) -> some View {
         if item.question == .pitch {
-            PitchChoices(reading: item.card.reading) { picked in
+            PitchChoices(reading: item.card.reading, question: Self.key(item)) { picked in
                 answer = "[\(picked.downstep)]"
                 settle(item, Cards.accents(of: item.card).contains(picked))
             }
-            // Each question's own chips: a right pick brings the next question at once,
-            // and chips kept from one pitch question to the next would carry the picked
-            // chip's fading highlight on to the new word's.
-            .id(Self.key(item))
         } else {
             AnswerField(
                 text: $answer,

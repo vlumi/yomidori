@@ -15,6 +15,7 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 ### Unreleased (next build)
 
 - **Two pitch questions in a row** no longer carry the picked chip's fading highlight on to the next word's choices.
+
 ### build 57 — 2026-11-30
 
 - **On the iPhone Duo** the app is laid out for the screen in use, folded or unfolded, with the tabs beside the clock; a lesson's next card no longer shows through that column, and the Read tab turns with the device unfolded, as on an iPad, staying upright only folded. Built with Xcode 27.2.
