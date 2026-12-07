@@ -14,6 +14,7 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+- **Progress** puts the days studied, the streaks and the records right after the numbers, and the span and question pickers right above the charts they shape.
 - **Two pitch questions in a row** no longer carry the picked chip's fading highlight on to the next word's choices.
 
 ### build 57 — 2026-11-30
