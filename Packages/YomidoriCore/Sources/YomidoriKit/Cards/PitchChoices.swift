@@ -2,8 +2,13 @@ import SwiftUI
 import YomidoriCore
 
 /// Every pattern the reading allows, drawn as it would be printed; the reader picks one.
+/// The chips are made anew for each question: a right pick brings the next question at
+/// once, and chips kept from one pitch question to the next would carry the picked chip's
+/// fading highlight on to the new word's.
 struct PitchChoices: View {
     let reading: String
+    /// The question asked; another question, fresh chips.
+    var question: AnyHashable = 0
     let pick: (PitchAccent) -> Void
     /// About a mora's width in the chip's type, for the column that fits the whole reading.
     @ScaledMetric(relativeTo: .title3) private var moraWidth: CGFloat = 22
@@ -62,5 +67,6 @@ struct PitchChoices: View {
                         : Text("Drops after mora \(pattern.downstep)", bundle: .module))
             }
         }
+        .id(question)
     }
 }

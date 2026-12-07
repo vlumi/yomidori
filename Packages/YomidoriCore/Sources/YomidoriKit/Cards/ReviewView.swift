@@ -150,7 +150,7 @@ struct ReviewView: View {
 
     @ViewBuilder private func prompt(_ item: ReviewItem) -> some View {
         if item.question == .pitch {
-            PitchChoices(reading: item.card.reading) { picked in
+            PitchChoices(reading: item.card.reading, question: Self.key(item)) { picked in
                 answer = "[\(picked.downstep)]"
                 settle(item, Cards.accents(of: item.card).contains(picked))
             }
