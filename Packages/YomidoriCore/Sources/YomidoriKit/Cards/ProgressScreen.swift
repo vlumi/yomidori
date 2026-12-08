@@ -2,9 +2,10 @@ import Charts
 import SwiftUI
 import YomidoriCore
 
-/// The reviewing done: today and all time in numbers, and over a chosen span the answers
-/// right and wrong, the ranks as they stood, the time spent, and the words started. A
-/// finger on a chart shows that period's numbers above it.
+/// The reviewing done: today and all time in numbers, the days studied over the last year,
+/// the longest streaks and the records, and then over a chosen span the answers right and
+/// wrong, the ranks as they stood, the time spent, and the words started. A finger on a
+/// chart shows that period's numbers above it.
 struct ProgressScreen: View {
     @AppStorage(SettingsKey.showStreaks) private var showStreaks = true
     /// The Time chart's bars per period, or its line added up.
@@ -35,8 +36,22 @@ struct ProgressScreen: View {
                     .foregroundStyle(.secondary)
             } else {
                 stats
-                // The span and the question shape the charts, not the numbers above, so
-                // they stand between the two; scrolled past, they float at the top.
+                // The whole history first: the year's days, the streaks and the records
+                // take no span or question.
+                Section {
+                    StudyCalendar(
+                        days: history, now: Date(), calendar: Calendar.autoupdatingCurrent)
+                } header: {
+                    Text("Days studied", bundle: .module)
+                }
+                if showStreaks, !streaks.isEmpty {
+                    StreaksSection(streaks: streaks, now: Date())
+                }
+                if !records.isEmpty {
+                    RecordsSection(records: records, calendar: Calendar.autoupdatingCurrent)
+                }
+                // The span and the question shape the charts below alone, so they stand
+                // right above them; scrolled past, they float at the top.
                 Section {
                     filters
                         .onGeometryChange(for: CGFloat.self) {
@@ -84,18 +99,6 @@ struct ProgressScreen: View {
                     StartedChart(buckets: buckets, unit: span.unit)
                 } header: {
                     Text("Words started", bundle: .module)
-                }
-                Section {
-                    StudyCalendar(
-                        days: history, now: Date(), calendar: Calendar.autoupdatingCurrent)
-                } header: {
-                    Text("Days studied", bundle: .module)
-                }
-                if showStreaks, !streaks.isEmpty {
-                    StreaksSection(streaks: streaks, now: Date())
-                }
-                if !records.isEmpty {
-                    RecordsSection(records: records, calendar: Calendar.autoupdatingCurrent)
                 }
             }
         }
