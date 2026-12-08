@@ -134,7 +134,7 @@
     },
     "progress": {
       "title": "Progress",
-      "about": "The graphs: answers per day, the ranks over time.",
+      "about": "The numbers, the year of days studied and the streaks; the graphs stand below.",
       "platforms": [
         "iphone",
         "duo",
