@@ -75,11 +75,9 @@ struct TranscriptReadout: View {
     {
         let chunks = reading.chunks(in: range)
         let words = chunks.filter(\.isWord)
-        let sentence = reading.sentence(around: range)
-        if !sentence.isEmpty {
-            SpeakButton(text: sentence)
-                .buttonStyle(.bordered)
-                .controlSize(.small)
+        SelectionTools(sentence: reading.sentence(around: range)) {
+            page.selectedRange = nil
+            selection.release()
         }
         if chunks.count > 1 {
             PhraseRow(

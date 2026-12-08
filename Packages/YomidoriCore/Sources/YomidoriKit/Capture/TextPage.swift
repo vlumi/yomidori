@@ -34,6 +34,14 @@ struct TextPage: UIViewRepresentable {
             view.text = text
             context.coordinator.applying = false
         }
+        if context.coordinator.released != selection.released {
+            context.coordinator.released = selection.released
+            if view.selectedRange.length > 0 {
+                context.coordinator.applying = true
+                view.selectedRange = NSRange(location: view.selectedRange.location, length: 0)
+                context.coordinator.applying = false
+            }
+        }
         if let requested = selection.requested, selection.requestedPage == 0,
             let range = CharacterRange.of(requested, in: text)
         {
@@ -66,6 +74,8 @@ struct TextPage: UIViewRepresentable {
 
         /// A selection being set from elsewhere, already known: not reported back.
         var applying = false
+        /// The last letting-go followed.
+        var released = 0
 
         func textViewDidChangeSelection(_ view: UITextView) {
             guard !applying else { return }
@@ -178,6 +188,14 @@ struct TextBox: NSViewRepresentable {
             view.string = text
             context.coordinator.applying = false
         }
+        if context.coordinator.released != selection.released {
+            context.coordinator.released = selection.released
+            if view.selectedRange().length > 0 {
+                context.coordinator.applying = true
+                view.setSelectedRange(NSRange(location: view.selectedRange().location, length: 0))
+                context.coordinator.applying = false
+            }
+        }
         if let requested = selection.requested, selection.requestedPage == 0,
             let range = CharacterRange.of(requested, in: text)
         {
@@ -204,6 +222,8 @@ struct TextBox: NSViewRepresentable {
         /// A text or selection being set from here, already known: not reported back.
         var applying = false
         var focusAsked = 0
+        /// The last letting-go followed.
+        var released = 0
 
         init(text: Binding<String>, selection: LiveTextSelection) {
             self.text = text.wrappedValue

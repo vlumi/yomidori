@@ -953,6 +953,16 @@
         }
       }
     },
+    "Clear the selection" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択を解除"
+          }
+        }
+      }
+    },
     "Collection" : {
       "localizations" : {
         "ja" : {

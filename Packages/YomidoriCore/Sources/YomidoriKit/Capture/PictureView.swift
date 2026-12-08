@@ -64,6 +64,10 @@ struct PictureView: NSViewRepresentable {
             container.zoom(zoom.kind, in: scroll)
         }
         let overlay = container.overlay
+        if context.coordinator.released != selection.released {
+            context.coordinator.released = selection.released
+            if !overlay.selectedRanges.isEmpty { overlay.selectedRanges = [] }
+        }
         if overlay.analysis !== analysis {
             overlay.analysis = analysis
             let selection = self.selection
@@ -146,6 +150,8 @@ struct PictureView: NSViewRepresentable {
     @MainActor final class Coordinator: NSObject, ImageAnalysisOverlayViewDelegate {
         weak var container: FittingImageView?
         var zoomApplied = 0
+        /// The last letting-go followed.
+        var released = 0
         private let selection: LiveTextSelection
         private var observers: [any NSObjectProtocol] = []
 

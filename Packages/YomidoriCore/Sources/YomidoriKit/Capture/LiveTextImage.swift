@@ -36,6 +36,12 @@ struct LiveTextImage: UIViewRepresentable {
             uiView.show(sheets.map { UIImage(cgImage: $0.still.preview) }, nextOn: side)
             coordinator.attach(to: uiView.imageViews)
         }
+        if coordinator.released != selection.released {
+            coordinator.released = selection.released
+            for link in coordinator.links where !link.interaction.selectedRanges.isEmpty {
+                link.interaction.selectedRanges = []
+            }
+        }
         for (index, sheet) in sheets.enumerated() where index < coordinator.links.count {
             let interaction = coordinator.links[index].interaction
             if interaction.analysis !== sheet.analysis {
@@ -91,6 +97,8 @@ struct LiveTextImage: UIViewRepresentable {
     @MainActor final class Coordinator {
         private(set) var links: [PageLink] = []
         var layoutKey: String?
+        /// The last letting-go followed.
+        var released = 0
         private let selection: LiveTextSelection
 
         init(selection: LiveTextSelection) {

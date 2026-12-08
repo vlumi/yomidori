@@ -23,6 +23,9 @@ final class LiveTextSelection: ObservableObject {
     /// ranges index: not always the analysis's transcript, which may differ in a character
     /// or a break.
     @Published var pageTexts: [Int: String] = [:]
+    /// Counted up each time the selection is let go from the drawer: the page view drops
+    /// its own, which no range asked of it can say.
+    @Published var released = 0
 
     /// Nothing selected, nothing asked for: a new page starts clean.
     func clear() {
@@ -30,5 +33,14 @@ final class LiveTextSelection: ObservableObject {
         range = nil
         requested = nil
         looking = false
+    }
+
+    /// Let go from the drawer: nothing selected, nothing asked for, and the page view told
+    /// to drop its own, since a tap beside the text seldom finds room on a printed page.
+    func release() {
+        text = ""
+        range = nil
+        requested = nil
+        released += 1
     }
 }
