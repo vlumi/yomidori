@@ -14,6 +14,7 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+- **An X beside Hear the sentence** lets the selection go: on a printed page there is seldom a bare spot to tap beside the word, and a tap on the next word opened the menu instead.
 - **Progress** puts the days studied, the streaks and the records right after the numbers, and the span and question pickers right above the charts they shape.
 - **Two pitch questions in a row** no longer carry the picked chip's fading highlight on to the next word's choices.
 
