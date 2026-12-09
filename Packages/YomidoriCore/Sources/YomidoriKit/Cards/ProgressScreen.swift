@@ -239,9 +239,7 @@ private struct StatRow: View {
         HStack(alignment: .top) {
             ForEach(Array(stats.enumerated()), id: \.offset) { _, stat in
                 VStack(spacing: 2) {
-                    Text(verbatim: stat.value)
-                        .font(.title2.weight(.semibold))
-                        .monospacedDigit()
+                    FitNumber(stat.value, font: .title2.weight(.semibold))
                     stat.label
                         .font(.subheadline)
                         .foregroundStyle(.secondary)

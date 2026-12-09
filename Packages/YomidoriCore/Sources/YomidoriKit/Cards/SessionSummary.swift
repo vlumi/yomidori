@@ -124,9 +124,7 @@ struct SessionSummary: View {
 
     private func stat(_ value: String, _ label: Text) -> some View {
         VStack(spacing: 2) {
-            Text(verbatim: value)
-                .font(.title.weight(.semibold))
-                .monospacedDigit()
+            FitNumber(value, font: .title.weight(.semibold))
             label
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
