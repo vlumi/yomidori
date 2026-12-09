@@ -5,6 +5,8 @@ struct PageButton: View {
     let symbol: String
     let label: Text
     let action: () -> Void
+    /// The disc under the symbol: the page's dark glass, or a color that says what it is for.
+    var background: Color = .black.opacity(0.55)
 
     var body: some View {
         Button(action: action) {
@@ -12,7 +14,7 @@ struct PageButton: View {
                 .turnsWithPhone()
                 .font(.title3)
                 .frame(width: 44, height: 44)
-                .background(.black.opacity(0.55), in: Circle())
+                .background(background, in: Circle())
                 .foregroundStyle(.white)
         }
         .accessibilityLabel(label)

@@ -261,7 +261,9 @@ public struct CaptureView: View {
         .frame(width: area.width, height: area.height)
         .overlay(alignment: controlsSide.alignment) {
             PageControls(
-                side: controlsSide, pageCount: pages.isEmpty ? nil : pages.count + 1,
+                side: controlsSide,
+                clearSelection: page.selectedRange == nil ? nil : clearSelection,
+                pageCount: pages.isEmpty ? nil : pages.count + 1,
                 canAddPage: currentTranscript != nil && pages.count + 1 < Self.pagesInASpread,
                 addPage: addPage, startOver: startOver, retake: retake,
                 moveNextPage: pages.count + 1 < Self.pagesInASpread ? nil : moveNextPage,
@@ -269,7 +271,8 @@ public struct CaptureView: View {
                 // The slider only where the column has room for it under the status bar,
                 // as it has not with the drawer at its tallest; the pinch zooms regardless.
                 showsZoom: area.height - topInset
-                    >= PageControls.heightWithZoom(pageButtons: columns),
+                    >= PageControls.heightWithZoom(
+                        pageButtons: columns, selection: page.selectedRange != nil),
                 showsPageButtons: columns
             )
             .padding(12)
