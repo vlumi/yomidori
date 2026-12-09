@@ -14,6 +14,8 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+- **A round X on the page lets the selection go**, at the top of the page's controls in the selection's green while a word is selected, where the drawer's small X beside Hear the sentence was easy to miss.
+
 ### build 59 — 2026-12-09
 
 - **Coming up** has its scale up the side, whole numbers with their lines as the Progress charts have, the same in both charts.

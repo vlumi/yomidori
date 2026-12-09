@@ -19,6 +19,13 @@ extension CaptureView {
         page.selectedRange = chunk.range
     }
 
+    /// The selection let go from the page's own button, in either mode: the reading's range
+    /// and, in Live Text, the picture's own highlight with it.
+    func clearSelection() {
+        page.selectedRange = nil
+        selection.release()
+    }
+
     func extendWord(onPage index: Int, at point: CGPoint, in frame: CGRect) {
         guard let chunk = chunk(onPage: index, at: point, in: frame) else { return }
         page.extendSelection(to: chunk)
