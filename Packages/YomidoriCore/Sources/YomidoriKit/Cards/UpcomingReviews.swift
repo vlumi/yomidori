@@ -187,7 +187,16 @@ struct UpcomingReviews: View {
                 }
             }
         }
-        .chartYAxis(.hidden)
+        // The scale up the side, a few whole numbers with their lines, as the Progress
+        // charts have it; the charts share one scale, so a bar reads the same in both.
+        .chartYAxis {
+            AxisMarks(values: .automatic(desiredCount: 3)) { value in
+                if let count = value.as(Int.self), Double(count) == value.as(Double.self) {
+                    AxisGridLine()
+                    AxisValueLabel()
+                }
+            }
+        }
         .chartYScale(domain: 0...max(1, upcoming.slots.map(\.questions).max() ?? 1))
         // By the day, the first and last names hang past their narrow bars: room for them.
         .chartPlotStyle { plot in plot.padding(.horizontal, byDay ? 14 : 0) }
