@@ -14,6 +14,8 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+### build 61 — 2026-12-09
+
 - **Big counts no longer break across two lines** on the Progress tiles, the session summary and Home's buttons: a number that outgrows its column shrinks a little to fit, on the iPhone SE from five digits.
 
 ### build 60 — 2026-12-09
