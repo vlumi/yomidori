@@ -14,6 +14,8 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+### build 59 — 2026-12-09
+
 - **Coming up** has its scale up the side, whole numbers with their lines as the Progress charts have, the same in both charts.
 - **Progress scrolls smoothly** past the year of days: the grid is worked out once, and the pickers no longer rebuild the screen on every scroll frame.
 
