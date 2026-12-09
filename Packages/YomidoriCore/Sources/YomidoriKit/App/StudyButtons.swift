@@ -46,7 +46,7 @@ private struct FatLabel: View {
                 .font(.headline)
             if number > 0 {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text(verbatim: "\(number)")
+                    Text(verbatim: number.formatted())
                         .font(.title.weight(.bold).monospacedDigit())
                     noun
                         .font(.subheadline)
