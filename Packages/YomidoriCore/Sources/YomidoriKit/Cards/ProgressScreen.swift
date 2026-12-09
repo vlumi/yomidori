@@ -21,9 +21,11 @@ struct ProgressScreen: View {
     @State private var streaks: [Streak] = []
     @State private var history: [DayTally] = []
     @State private var records = ProgressRecords()
-    /// Where the filters' row begins in the list and where the bar ends: once the row starts
-    /// under the bar, a copy floats there, where the row stood, until it comes back.
-    @State private var filtersTop: CGFloat = .infinity
+    /// Whether the filters' row has started under the bar: once it has, a copy floats there,
+    /// where the row stood, until it comes back. The row reports the flip alone, not where
+    /// it stands on every scroll frame, which would rebuild the whole screen each frame.
+    @State private var filtersUnderBar = false
+    /// Where the bar ends, in the list's own terms.
     @State private var barBottom: CGFloat = 0
 
     /// The floating copy's margin above the filters, so it takes over the row in place.
@@ -54,10 +56,10 @@ struct ProgressScreen: View {
                 // right above them; scrolled past, they float at the top.
                 Section {
                     filters
-                        .onGeometryChange(for: CGFloat.self) {
-                            $0.frame(in: .scrollView).minY
+                        .onGeometryChange(for: Bool.self) {
+                            $0.frame(in: .scrollView).minY < barBottom + Self.floatMargin
                         } action: {
-                            filtersTop = $0
+                            filtersUnderBar = $0
                         }
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets())
@@ -113,7 +115,7 @@ struct ProgressScreen: View {
         // The filters again, floating under the bar once their row starts under it; an
         // overlay, not an inset, so the list doesn't jump when they appear.
         .overlay(alignment: .top) {
-            if filtersTop < barBottom + Self.floatMargin {
+            if filtersUnderBar {
                 filters
                     .padding(.horizontal, 16)
                     .padding(.vertical, Self.floatMargin)

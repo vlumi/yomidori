@@ -4,35 +4,58 @@ import YomidoriCore
 /// The last year of days as a grid, a week a column, a studied day's square filled and the
 /// fuller the more was answered. The caption counts the last 30 days; a finger on a square
 /// names that day and its reviews instead.
+///
+/// The year is worked out once, when the view is made: a count per square from the first
+/// day to today, and the month names over their columns. A draw is then a walk down an
+/// array, no calendar arithmetic and no lookups, so the screen scrolls without a hitch
+/// where it redraws the grid.
 struct StudyCalendar: View {
-    /// Every day up to today, as `Progress.tallies` gives them.
-    let days: [DayTally]
-    let now: Date
     let calendar: Calendar
+    /// The first column's first day: the week holding the day a year back.
+    private let firstDay: Date
+    /// Reviews per square, the first day's first.
+    private let totals: [Int]
+    private let most: Int
+    /// The month's name over the column its first day falls in, unless the last one is too
+    /// close to read apart.
+    private let months: [(column: Int, name: String)]
     @State private var width: CGFloat = 0
-    @State private var picked: Date?
+    /// The square under the finger, as its place in `totals`.
+    @State private var picked: Int?
 
     private static let weeks = 52
     private static let gap: CGFloat = 2
     private static let labels: CGFloat = 16
     private static let lastDays = 30
 
-    private var byDay: [Date: DayTally] {
-        Dictionary(days.map { ($0.day, $0) }, uniquingKeysWith: { first, _ in first })
-    }
-
-    /// The first column's first day: the week holding the day a year back.
-    private var firstDay: Date {
+    /// `days`: every day up to today, as `Progress.tallies` gives them.
+    init(days: [DayTally], now: Date, calendar: Calendar) {
+        self.calendar = calendar
         let today = calendar.startOfDay(for: now)
         let back = calendar.date(byAdding: .day, value: -(Self.weeks * 7 - 1), to: today) ?? today
-        return calendar.dateInterval(of: .weekOfYear, for: back)?.start ?? back
+        firstDay = calendar.dateInterval(of: .weekOfYear, for: back)?.start ?? back
+        let byDay = Dictionary(
+            days.map { ($0.day, $0.total) }, uniquingKeysWith: { first, _ in first })
+        var totals: [Int] = []
+        var months: [(column: Int, name: String)] = []
+        var lastLabel = -3
+        var day = firstDay
+        while day <= today {
+            let column = totals.count / 7
+            totals.append(byDay[day] ?? 0)
+            if calendar.component(.day, from: day) == 1, column - lastLabel >= 3 {
+                months.append((column, day.formatted(.dateTime.month(.abbreviated))))
+                lastLabel = column
+            }
+            guard let next = calendar.date(byAdding: .day, value: 1, to: day) else { break }
+            day = next
+        }
+        self.totals = totals
+        self.months = months
+        most = days.map(\.total).max() ?? 0
     }
 
-    private var columns: Int {
-        let today = calendar.startOfDay(for: now)
-        let days = calendar.dateComponents([.day], from: firstDay, to: today).day ?? 0
-        return days / 7 + 1
-    }
+    private var columns: Int { (totals.count + 6) / 7 }
 
     private var cell: CGFloat {
         guard width > 0 else { return 0 }
@@ -42,22 +65,20 @@ struct StudyCalendar: View {
     private var height: CGFloat { Self.labels + cell * 7 + Self.gap * 6 }
 
     private var studiedLately: Int {
-        let today = calendar.startOfDay(for: now)
-        return (0..<Self.lastDays).filter { back in
-            guard let day = calendar.date(byAdding: .day, value: -back, to: today) else {
-                return false
-            }
-            return (byDay[day]?.total ?? 0) > 0
-        }.count
+        totals.suffix(Self.lastDays).filter { $0 > 0 }.count
+    }
+
+    private func day(at index: Int) -> Date {
+        calendar.date(byAdding: .day, value: index, to: firstDay) ?? firstDay
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             ChartCaption {
                 if let picked {
-                    Text(verbatim: Period.label(picked, unit: .day, calendar: calendar))
+                    Text(verbatim: Period.label(day(at: picked), unit: .day, calendar: calendar))
                         .fontWeight(.semibold)
-                    Text("\(byDay[picked]?.total ?? 0) reviews", bundle: .module)
+                    Text("\(totals[picked]) reviews", bundle: .module)
                 } else {
                     Text(
                         "Studied \(studiedLately) of the last \(Self.lastDays) days",
@@ -79,7 +100,7 @@ struct StudyCalendar: View {
             }
             .gesture(
                 DragGesture(minimumDistance: 0)
-                    .onChanged { picked = day(at: $0.location) }
+                    .onChanged { picked = square(at: $0.location) }
                     .onEnded { _ in picked = nil }
             )
             .accessibilityHidden(true)
@@ -91,30 +112,21 @@ struct StudyCalendar: View {
             y: Self.labels + CGFloat(row) * (cell + Self.gap))
     }
 
-    private func day(at point: CGPoint) -> Date? {
+    private func square(at point: CGPoint) -> Int? {
         guard cell > 0, point.y >= Self.labels else { return nil }
         let column = Int(point.x / (cell + Self.gap))
         let row = Int((point.y - Self.labels) / (cell + Self.gap))
         guard (0..<columns).contains(column), (0..<7).contains(row) else { return nil }
-        guard let day = calendar.date(byAdding: .day, value: column * 7 + row, to: firstDay),
-            day <= calendar.startOfDay(for: now)
-        else { return nil }
-        return day
+        let index = column * 7 + row
+        return totals.indices.contains(index) ? index : nil
     }
 
     private func draw(in context: inout GraphicsContext) {
         guard cell > 0 else { return }
-        let today = calendar.startOfDay(for: now)
-        let most = days.map(\.total).max() ?? 0
-        var lastLabel = -3
-        var day = firstDay
-        var index = 0
-        while day <= today {
-            let column = index / 7
-            let row = index % 7
-            let total = byDay[day]?.total ?? 0
+        for (index, total) in totals.enumerated() {
             let square = CGRect(
-                origin: origin(column: column, row: row), size: CGSize(width: cell, height: cell))
+                origin: origin(column: index / 7, row: index % 7),
+                size: CGSize(width: cell, height: cell))
             let fill: Color
             if total > 0, most > 0 {
                 fill = Palette.nightGreen.opacity(0.35 + 0.65 * Double(total) / Double(most))
@@ -122,23 +134,16 @@ struct StudyCalendar: View {
                 fill = Color.primary.opacity(0.08)
             }
             context.fill(Path(roundedRect: square, cornerRadius: cell / 4), with: .color(fill))
-            if picked == day {
+            if picked == index {
                 context.stroke(
                     Path(roundedRect: square.insetBy(dx: -1, dy: -1), cornerRadius: cell / 4),
                     with: .color(.primary), lineWidth: 1.5)
             }
-            // The month's name over the column its first day falls in, unless the last one
-            // is too close to read apart.
-            if calendar.component(.day, from: day) == 1, column - lastLabel >= 3 {
-                let name = day.formatted(.dateTime.month(.abbreviated))
-                context.draw(
-                    Text(verbatim: name).font(.caption2).foregroundStyle(.secondary),
-                    at: CGPoint(x: origin(column: column, row: 0).x, y: 0), anchor: .topLeading)
-                lastLabel = column
-            }
-            guard let next = calendar.date(byAdding: .day, value: 1, to: day) else { break }
-            day = next
-            index += 1
+        }
+        for month in months {
+            context.draw(
+                Text(verbatim: month.name).font(.caption2).foregroundStyle(.secondary),
+                at: CGPoint(x: origin(column: month.column, row: 0).x, y: 0), anchor: .topLeading)
         }
     }
 }
