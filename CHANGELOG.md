@@ -14,6 +14,8 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+### build 60 — 2026-12-09
+
 - **A round X on the page lets the selection go**, at the top of the page's controls in the selection's green while a word is selected, where the drawer's small X beside Hear the sentence was easy to miss.
 - **Big numbers have their thousands separated** on Progress, in the records, in a session's summary and on Home's buttons, as the counts in sentences already had, now that the reviews have passed 10,000.
 
