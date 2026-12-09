@@ -48,6 +48,8 @@ private struct FatLabel: View {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     Text(verbatim: number.formatted())
                         .font(.title.weight(.bold).monospacedDigit())
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                     noun
                         .font(.subheadline)
                         .opacity(0.85)
