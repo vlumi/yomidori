@@ -56,7 +56,9 @@ struct RecordsSection: View {
     var body: some View {
         Section {
             if let record = records.reviewsInADay {
-                row(Text("Reviews in a day", bundle: .module), "\(record.value)", day: record.day)
+                row(
+                    Text("Reviews in a day", bundle: .module), record.value.formatted(),
+                    day: record.day)
             }
             if let record = records.timeInADay {
                 row(
@@ -64,7 +66,9 @@ struct RecordsSection: View {
                     day: record.day)
             }
             if let record = records.reviewsInAWeek {
-                row(Text("Reviews in a week", bundle: .module), "\(record.value)", week: record.day)
+                row(
+                    Text("Reviews in a week", bundle: .module), record.value.formatted(),
+                    week: record.day)
             }
             if let record = records.timeInAWeek {
                 row(

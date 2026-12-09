@@ -14,6 +14,8 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+- **Big numbers have their thousands separated** on Progress, in the records, in a session's summary and on Home's buttons, as the counts in sentences already had, now that the reviews have passed 10,000.
+
 ### build 59 — 2026-12-09
 
 - **Coming up** has its scale up the side, whole numbers with their lines as the Progress charts have, the same in both charts.

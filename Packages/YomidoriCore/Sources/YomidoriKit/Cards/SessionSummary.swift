@@ -30,11 +30,12 @@ struct SessionSummary: View {
                     Text("Session done", bundle: .module)
                         .font(.largeTitle.weight(.semibold))
                     HStack(alignment: .top) {
-                        stat("\(session.total)", Text("Answered", bundle: .module))
-                        stat("\(session.rightTotal)", Text("Correct", bundle: .module))
+                        stat(session.total.formatted(), Text("Answered", bundle: .module))
+                        stat(session.rightTotal.formatted(), Text("Correct", bundle: .module))
                         stat(
-                            "\(session.total - session.rightTotal)", Text("Again", bundle: .module))
-                        stat("\(session.seconds / 60)", Text("Minutes", bundle: .module))
+                            (session.total - session.rightTotal).formatted(),
+                            Text("Again", bundle: .module))
+                        stat((session.seconds / 60).formatted(), Text("Minutes", bundle: .module))
                     }
                     VStack(alignment: .leading, spacing: 8) {
                         ForEach(Question.allCases, id: \.self) { question in
@@ -42,7 +43,8 @@ struct SessionSummary: View {
                                 HStack {
                                     QuestionTag(question: question)
                                     Spacer()
-                                    Text(verbatim: "\(session.right[question] ?? 0) / \(asked)")
+                                    let right = (session.right[question] ?? 0).formatted()
+                                    Text(verbatim: "\(right) / \(asked.formatted())")
                                         .monospacedDigit()
                                 }
                             }

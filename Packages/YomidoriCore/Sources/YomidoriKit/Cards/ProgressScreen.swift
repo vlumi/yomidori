@@ -153,12 +153,13 @@ struct ProgressScreen: View {
             }
             Section {
                 StatRow(stats: [
-                    Stat(value: "\(total.answered)", label: Text("Reviews", bundle: .module)),
+                    Stat(
+                        value: total.answered.formatted(), label: Text("Reviews", bundle: .module)),
                     Stat(
                         value: Percent.text(total.accuracy), label: Text("Correct", bundle: .module)
                     ),
                     Stat(value: Self.hours(total.seconds), label: Text("Hours", bundle: .module)),
-                    Stat(value: "\(started)", label: Text("Words started", bundle: .module)),
+                    Stat(value: started.formatted(), label: Text("Words started", bundle: .module)),
                 ])
             } header: {
                 Text("All time", bundle: .module)
@@ -168,13 +169,15 @@ struct ProgressScreen: View {
 
     private var todayStats: [Stat] {
         var stats = [
-            Stat(value: "\(today?.total ?? 0)", label: Text("Reviews", bundle: .module)),
+            Stat(value: (today?.total ?? 0).formatted(), label: Text("Reviews", bundle: .module)),
             Stat(value: Percent.text(today?.accuracy), label: Text("Correct", bundle: .module)),
             Stat(
-                value: "\((today?.seconds ?? 0) / 60)", label: Text("Minutes", bundle: .module)),
+                value: ((today?.seconds ?? 0) / 60).formatted(),
+                label: Text("Minutes", bundle: .module)),
         ]
         if showStreaks {
-            stats.append(Stat(value: "\(streak)", label: Text("Days in a row", bundle: .module)))
+            stats.append(
+                Stat(value: streak.formatted(), label: Text("Days in a row", bundle: .module)))
         }
         return stats
     }
@@ -202,7 +205,7 @@ struct ProgressScreen: View {
 
     private static func hours(_ seconds: Int) -> String {
         let hours = Double(seconds) / 3600
-        return hours < 10 ? String(format: "%.1f", hours) : "\(Int(hours.rounded()))"
+        return hours < 10 ? String(format: "%.1f", hours) : Int(hours.rounded()).formatted()
     }
 }
 
