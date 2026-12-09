@@ -10,13 +10,17 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 **One bullet, one line — no hard wrapping.** Editors soft-wrap and rendered Markdown ignores the line breaks, while hard wraps make an edited entry re-flow into a diff nobody can read. **Order the unreleased list by what a reader notices**, not by merge order, and fold entries that tell one story into one bullet.
 
-## v1.0.5
+## v1.0.6
 
 ### Unreleased (next build)
+
+### build 58 — 2026-12-09
 
 - **An X beside Hear the sentence** lets the selection go: on a printed page there is seldom a bare spot to tap beside the word, and a tap on the next word opened the menu instead.
 - **Progress** puts the days studied, the streaks and the records right after the numbers, and the span and question pickers right above the charts they shape.
 - **Two pitch questions in a row** no longer carry the picked chip's fading highlight on to the next word's choices.
+
+## v1.0.5
 
 ### build 57 — 2026-11-30
 
