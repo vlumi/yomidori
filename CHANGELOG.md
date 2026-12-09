@@ -14,6 +14,7 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+- **Progress scrolls smoothly** past the year of days: the grid is worked out once, and the pickers no longer rebuild the screen on every scroll frame.
 ### build 58 — 2026-12-09
 
 - **An X beside Hear the sentence** lets the selection go: on a printed page there is seldom a bare spot to tap beside the word, and a tap on the next word opened the menu instead.
