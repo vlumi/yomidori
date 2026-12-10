@@ -72,7 +72,7 @@ iphone` prints it). The set, in **store order**:
 5. **cards** — the stacks by collection; the Mac's split with a card open.
 6. **study** — what is due and the week ahead by quarter day.
 7. **lesson** — a card met for the first time (iPhone, iPad).
-8. **progress** — the graphs (iPhone, iPad).
+8. **progress** — the numbers, the year of days studied and the streaks (iPhone, iPad).
 
 The iPhone and the Duo carry all eight, the iPad too; the Mac carries read,
 phrase, dictionary, review, study and cards. Every
