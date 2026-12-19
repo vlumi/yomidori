@@ -22,6 +22,7 @@ enum SettingsKey {
     static let cardSort = "cardSort"
     static let cardWordClass = "cardWordClass"
     static let cardLevel = "cardLevel"
+    static let jlptAmongCards = "jlptAmongCards"
     /// How many days Study's Coming up looks ahead, 7 or 30.
     static let upcomingDays = "upcomingDays"
     /// Progress's Time chart added up as the span went, not each period on its own.

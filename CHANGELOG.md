@@ -14,6 +14,8 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+- **JLPT levels show how far each level's cards have grown**: on Progress each level's bar is its cards in their ranks' colors, the most grown first and the waiting in gray, with how many are started. A switch in the header draws the bars against the level's whole list or against your cards, so a few cards no longer leave every bar a sliver.
+
 ### build 62 — 2026-12-19
 
 - **JLPT levels on the current N5 to N1 scale**: a word's level stands small under its title, and a kanji's level is now the new one, where it was the test's old four levels shown as if new (一 read N4). Progress counts the cards' words at each level against its list, and how many are on no list at all; the card list's sort and filter menu can show one level. From Jonathan Waller's lists, the usual estimate since the test publishes none.

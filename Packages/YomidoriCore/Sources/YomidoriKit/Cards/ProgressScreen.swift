@@ -26,6 +26,8 @@ struct ProgressScreen: View {
     @State private var history: [DayTally] = []
     @State private var records = ProgressRecords()
     @State private var jlpt = JLPTCoverage()
+    /// The JLPT bars against the cards rather than the lists.
+    @AppStorage(SettingsKey.jlptAmongCards) private var jlptAmongCards = false
     /// Whether the filters' row has started under the bar: once it has, a copy floats there,
     /// where the row stood, until it comes back. The row reports the flip alone, not where
     /// it stands on every scroll frame, which would rebuild the whole screen each frame.
@@ -58,7 +60,7 @@ struct ProgressScreen: View {
                     RecordsSection(records: records, calendar: Calendar.autoupdatingCurrent)
                 }
                 if !jlpt.isEmpty, !jlpt.listed.isEmpty {
-                    JLPTSection(coverage: jlpt)
+                    JLPTSection(coverage: jlpt, amongCards: $jlptAmongCards)
                 }
                 // The span and the question shape the charts below alone, so they stand
                 // right above them; scrolled past, they float at the top.
@@ -190,7 +192,7 @@ struct ProgressScreen: View {
         guard let dictionary = JMdict.bundled else { return }
         Task.detached(priority: .userInitiated) {
             let coverage = JLPTCoverage.of(
-                levels: cards.map { dictionary.entry(of: $0)?.jlpt },
+                cards: cards.map { (dictionary.entry(of: $0)?.jlpt, $0.rank) },
                 listed: dictionary.jlptListed)
             await MainActor.run { jlpt = coverage }
         }

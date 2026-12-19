@@ -20,36 +20,59 @@ public enum JLPTFilter: Int, CaseIterable, Sendable {
     }
 }
 
-/// How the kept words spread over the JLPT levels: at each level how many are on the cards
-/// against how many the list has, and how many are on no list at all.
+/// How the kept words spread over the JLPT levels: at each level the cards by rank, against
+/// how many words the level's list has, and the cards on no list, by rank too.
 public struct JLPTCoverage: Equatable, Sendable {
     /// The levels from the easiest, N5, to N1.
     public static let levels = [5, 4, 3, 2, 1]
 
-    public var kept: [Int: Int] = [:]
+    /// The cards at each level, by rank.
+    public var kept: [Int: [Rank: Int]] = [:]
     public var listed: [Int: Int] = [:]
-    public var unlisted = 0
+    /// The cards on no list, by rank.
+    public var unlisted: [Rank: Int] = [:]
 
-    public init(kept: [Int: Int] = [:], listed: [Int: Int] = [:], unlisted: Int = 0) {
+    public init(
+        kept: [Int: [Rank: Int]] = [:], listed: [Int: Int] = [:], unlisted: [Rank: Int] = [:]
+    ) {
         self.kept = kept
         self.listed = listed
         self.unlisted = unlisted
     }
 
-    /// The cards' levels, one per card, nil for a word on no list, against the lists' sizes.
-    public static func of(levels: [Int?], listed: [Int: Int]) -> JLPTCoverage {
+    /// The cards, each with its level (nil for a word on no list) and its rank, against the
+    /// lists' sizes.
+    public static func of(cards: [(level: Int?, rank: Rank)], listed: [Int: Int]) -> JLPTCoverage {
         var coverage = JLPTCoverage(listed: listed)
-        for level in levels {
-            if let level { coverage.kept[level, default: 0] += 1 } else { coverage.unlisted += 1 }
+        for card in cards {
+            if let level = card.level {
+                coverage.kept[level, default: [:]][card.rank, default: 0] += 1
+            } else {
+                coverage.unlisted[card.rank, default: 0] += 1
+            }
         }
         return coverage
     }
 
-    /// The share of a level's list on the cards, 0 to 1; nil where the list is empty.
-    public func share(of level: Int) -> Double? {
-        guard let size = listed[level], size > 0 else { return nil }
-        return min(Double(kept[level] ?? 0) / Double(size), 1)
+    /// The cards at a level, nil for those on no list.
+    public func ranks(at level: Int?) -> [Rank: Int] {
+        level.map { kept[$0] ?? [:] } ?? unlisted
     }
 
-    public var isEmpty: Bool { kept.isEmpty && unlisted == 0 }
+    /// How many cards a level has, nil for those on no list.
+    public func count(at level: Int?) -> Int {
+        ranks(at: level).values.reduce(0, +)
+    }
+
+    /// How many of them are started: hatched or further, neither waiting nor shelved.
+    public func started(at level: Int?) -> Int {
+        ranks(at: level).filter { $0.key >= .hatchling }.values.reduce(0, +)
+    }
+
+    /// The most cards any one level has, the scale when the bars are drawn against the cards.
+    public var largestLevel: Int {
+        Self.levels.map { count(at: $0) }.max() ?? 0
+    }
+
+    public var isEmpty: Bool { kept.isEmpty && unlisted.isEmpty }
 }

@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ of %@ started" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@枚中%1$@枚学習中"
+          }
+        }
+      }
+    },
     "%@ so far" : {
       "localizations" : {
         "ja" : {
@@ -1293,6 +1303,16 @@
         }
       }
     },
+    "Each level's cards in their ranks' colors, the most grown first, waiting and shelved in gray. The levels are Jonathan Waller's estimate; the test publishes no lists." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "各レベルのカードをランクの色で、育ったものから順に。待機中と保留はグレー。レベルは Jonathan Waller による推定で、試験の公式リストはありません。"
+          }
+        }
+      }
+    },
     "Edit" : {
       "localizations" : {
         "ja" : {
@@ -1817,16 +1837,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "時間"
-          }
-        }
-      }
-    },
-    "How many of each level's words are on the cards. The levels are Jonathan Waller's estimate; the test publishes no lists." : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "各レベルの語のうち、カードにある数。レベルは Jonathan Waller による推定で、試験の公式リストはありません。"
           }
         }
       }
@@ -2649,6 +2659,26 @@
         }
       }
     },
+    "Of the list" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リスト比"
+          }
+        }
+      }
+    },
+    "Of your cards" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カード比"
+          }
+        }
+      }
+    },
     "Oldest first" : {
       "localizations" : {
         "ja" : {
@@ -3375,6 +3405,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "保存"
+          }
+        }
+      }
+    },
+    "Scale" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基準"
           }
         }
       }
