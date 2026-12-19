@@ -329,7 +329,12 @@ has what remains.
   start of each day, so every device shows the same history and nothing is
   kept for it. A card logs its moves (`Card.Move`: into review, back to
   waiting, on the shelf, dated); one from before moves were kept is read from
-  where it stands now. The screen is reached from the Study tab; its span is
+  where it stands now. The screen is reached from the Study tab and opens on one
+  table (`PeriodTable`): today, this week, this month and all time, a row each,
+  under one row of column names for the reviews, the share right, the time and
+  the words started; the week and the month are the calendar's, the last of
+  the daily history rolled up, as the charts' bars are. The streak going on
+  stands in the Streaks section's header. Its span is
   four weeks by day, three months by week, or a year or everything by month
   (`Progress.rollUp`, `RankSnapshot.thinned`), and a finger on a chart puts
   that period's numbers in the caption above it, as the rank chart does. Ahead

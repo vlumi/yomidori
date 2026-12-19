@@ -14,6 +14,7 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+- **Progress opens on one table** of today, this week, this month and all time, a row each under one row of column names: reviews, the share right, the time and the words started, so the periods read against each other. The streak going on moves to the Streaks header.
 - **A review stops with its summary**: an X in place of the back shows what the sitting has done so far and how many remain, with Continue to go back to the question as it was and Done to leave. Leaving by the back lost the summary, and the sitting finished later summed up only its own part.
 
 ### build 61 — 2026-12-09
