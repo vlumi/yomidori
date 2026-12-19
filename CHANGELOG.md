@@ -14,6 +14,8 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+- **A review stops with its summary**: an X in place of the back shows what the sitting has done so far and how many remain, with Continue to go back to the question as it was and Done to leave. Leaving by the back lost the summary, and the sitting finished later summed up only its own part.
+
 ### build 61 — 2026-12-09
 
 - **Big counts no longer break across two lines** on the Progress tiles, the session summary and Home's buttons: a number that outgrows its column shrinks a little to fit, on the iPhone SE from five digits.
