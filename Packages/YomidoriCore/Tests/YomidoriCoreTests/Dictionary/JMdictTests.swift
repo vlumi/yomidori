@@ -95,6 +95,10 @@ final class JMdictTests: XCTestCase {
         XCTAssertEqual(kanji.strokes, 16)
         XCTAssertEqual(kanji.grade, 6)
         XCTAssertEqual(kanji.jlpt, 1)
+        // The new levels, not KANJIDIC2's old ones: 皮 is old level 2, N3 now; 街 is on no
+        // new list.
+        XCTAssertEqual(dictionary.kanji("皮")?.jlpt, 3)
+        XCTAssertNil(dictionary.kanji("街")?.jlpt)
         XCTAssertEqual(kanji.frequency, 1150)
         XCTAssertEqual(kanji.components, ["木", "士", "冖", "寸", "豆"])
         XCTAssertEqual(kanji.strokeOrder.count, 16)
@@ -134,6 +138,15 @@ final class JMdictTests: XCTestCase {
         XCTAssertTrue(dictionary.meta["license"]?.contains("CC BY-SA 4.0") == true)
         XCTAssertTrue(dictionary.meta["accents_attribution"]?.contains("Uros O.") == true)
         XCTAssertTrue(dictionary.meta["kanji_attribution"]?.contains("KANJIDIC") == true)
+        XCTAssertTrue(dictionary.meta["jlpt_attribution"]?.contains("Waller") == true)
+    }
+
+    func testAWordCarriesItsJLPTLevelTheEasierWhenListedTwice() {
+        XCTAssertEqual(dictionary.entries(matching: "樹皮").first?.jlpt, 1)
+        XCTAssertEqual(dictionary.entries(matching: "生").first?.jlpt, 5)
+        // 街 is on the N3 list and the N5 list: the N5.
+        XCTAssertEqual(dictionary.entries(matching: "街").first?.jlpt, 5)
+        XCTAssertNil(dictionary.entries(matching: "頷く").first?.jlpt)
     }
 
     func testAnEstimateComesFromItsOwnTableAndIsNoneWithoutIt() throws {

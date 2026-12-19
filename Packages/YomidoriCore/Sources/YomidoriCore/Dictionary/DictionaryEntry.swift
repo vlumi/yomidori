@@ -24,13 +24,20 @@ public struct DictionaryEntry: Hashable, Sendable, Identifiable {
     public let readings: [String]
     public let senses: [Sense]
     public let common: Bool
+    /// The JLPT level Waller's lists give the word, 5 for N5 to 1 for N1; nil for a word on
+    /// none of them. An estimate: the test has published no lists since 2010.
+    public let jlpt: Int?
 
-    public init(id: Int, kanji: [String], readings: [String], senses: [Sense], common: Bool) {
+    public init(
+        id: Int, kanji: [String], readings: [String], senses: [Sense], common: Bool,
+        jlpt: Int? = nil
+    ) {
         self.id = id
         self.kanji = kanji
         self.readings = readings
         self.senses = senses
         self.common = common
+        self.jlpt = jlpt
     }
 
     public var headword: String {

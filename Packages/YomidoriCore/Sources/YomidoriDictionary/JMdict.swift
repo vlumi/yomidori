@@ -213,9 +213,12 @@ public final class JMdict: WordDictionary {
                 glosses: $0[1].components(separatedBy: "; "),
                 misc: $0[2].split(separator: " ").map(String.init))
         }
-        let common = rows("SELECT common FROM entry WHERE id = ?1", bind: idText).first?[0] == "1"
+        // A dictionary built before the JLPT levels has no jlpt column.
+        let level = hasJLPT ? "jlpt" : "NULL"
+        let facts = rows("SELECT common, \(level) FROM entry WHERE id = ?1", bind: idText).first
         let entry = DictionaryEntry(
-            id: id, kanji: kanji, readings: readings, senses: senses, common: common)
+            id: id, kanji: kanji, readings: readings, senses: senses, common: facts?[0] == "1",
+            jlpt: facts.flatMap { Int($0[1]) })
         entryCache[id] = entry
         return entry
     }
@@ -223,6 +226,11 @@ public final class JMdict: WordDictionary {
     /// Whether the senses carry JMdict's notes; asked once, on `queue`.
     private lazy var hasMisc: Bool = rows("PRAGMA table_info(sense)", bind: nil).contains {
         $0.count > 1 && $0[1] == "misc"
+    }
+
+    /// Whether the entries carry their JLPT level; asked once, on `queue`.
+    private lazy var hasJLPT: Bool = rows("PRAGMA table_info(entry)", bind: nil).contains {
+        $0.count > 1 && $0[1] == "jlpt"
     }
 
     func rows(_ sql: String, bind: String?) -> [[String]] {

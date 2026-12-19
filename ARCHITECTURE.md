@@ -247,13 +247,14 @@ has what remains.
   drawn pitch is the dictionary's word.
 - **`DictionaryEntry`** (Core) and **`JMdict`** (its own target): a word as
   JMdict has it, kanji forms, readings, senses with parts of speech and glosses,
-  and its frequency mark; read from a SQLite database through the system's own
+  its frequency mark and its JLPT level (Waller's lists as yomitan-jlpt-vocab
+  matched them to JMdict ids, the easier level for a word on two); read from a SQLite database through the system's own
   SQLite, by exact kanji form or reading, common words first. The same database
   holds Kanjium's accent table, keyed by headword and reading, and the reader
   answers pitch questions from it; the estimates in a table of their own
   (`accent_estimate`), absent from a database built without them; and KANJIDIC2's kanji with KRADFILE's
-  components (`KanjiEntry`: readings, meanings, strokes, grade, JLPT level,
-  frequency rank) and KanjiVG's strokes in order, SVG paths read by a small
+  components (`KanjiEntry`: readings, meanings, strokes, grade, JLPT level
+  from kanji-data's new levels rather than KANJIDIC2's old four, frequency rank) and KanjiVG's strokes in order, SVG paths read by a small
   parser in Core and drawn one after another on the kanji screen. Around a word the reader also finds the
   words it appears in (a scan of the kanji forms, a few milliseconds) and the
   words read the same way (the reading index). The reader works on a queue of
@@ -581,7 +582,8 @@ has what remains.
   `StrokeOrderView`, `WordDetails`, `WordSections` in Kit): KANJIDIC2's readings,
   meanings and school facts, KRADFILE's components and KanjiVG's strokes are in
   the same database. A word's screen, from a card, a search or *Full entry*,
-  lists every reading with its pitch, the senses, the kanji as rows, the words
+  lists every reading with its pitch, the word's JLPT level small under its
+  title where Waller's lists have one, the senses, the kanji as rows, the words
   read the same way with their pitch side by side (はし: 橋 箸 端) and the words
   it appears in (a scan of the kanji forms, milliseconds); a kanji opens with its
   readings, meanings, stroke count, grade, JLPT level, frequency, components,

@@ -3,7 +3,7 @@ import YomidoriCore
 
 /// The head of a word's screen — an entry, a card, a lesson's card: the word large with its
 /// reading and pitch as the details have them, the dictionary button beside, and whatever
-/// else the screen puts there.
+/// else the screen puts there; the word's JLPT level under it, where the lists have one.
 struct WordHeader<Trailing: View>: View {
     let headword: String
     let reading: String
@@ -33,6 +33,11 @@ struct WordHeader<Trailing: View>: View {
                     .labelStyle(.iconOnly)
                     .help(Text("Dictionary", bundle: .module))
                 trailing()
+            }
+        } footer: {
+            // Quiet, under the word: a level to place it by, not a goal.
+            if let level = details.entry?.jlpt {
+                Text(verbatim: "JLPT N\(level)")
             }
         }
     }
