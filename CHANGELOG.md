@@ -14,6 +14,8 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+### build 63 — 2026-12-19
+
 - **JLPT levels show how far each level's cards have grown**: on Progress each level's bar is its cards in their ranks' colors, the most grown first and the waiting in gray, with how many are started. A switch in the header draws the bars against the level's whole list or against your cards, so a few cards no longer leave every bar a sliver.
 
 ### build 62 — 2026-12-19
