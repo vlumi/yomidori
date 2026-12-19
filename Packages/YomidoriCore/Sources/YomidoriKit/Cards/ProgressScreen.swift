@@ -1,10 +1,11 @@
 import Charts
 import SwiftUI
 import YomidoriCore
+import YomidoriDictionary
 
 /// The reviewing done: today, this week, this month and all time in one table of numbers,
 /// the days studied over the last year,
-/// the longest streaks and the records, and then over a chosen span the answers right and
+/// the longest streaks, the records and the cards' words by JLPT level, and then over a chosen span the answers right and
 /// wrong, the ranks as they stood, the time spent, and the words started. A finger on a
 /// chart shows that period's numbers above it.
 struct ProgressScreen: View {
@@ -24,6 +25,7 @@ struct ProgressScreen: View {
     @State private var streaks: [Streak] = []
     @State private var history: [DayTally] = []
     @State private var records = ProgressRecords()
+    @State private var jlpt = JLPTCoverage()
     /// Whether the filters' row has started under the bar: once it has, a copy floats there,
     /// where the row stood, until it comes back. The row reports the flip alone, not where
     /// it stands on every scroll frame, which would rebuild the whole screen each frame.
@@ -54,6 +56,9 @@ struct ProgressScreen: View {
                 }
                 if !records.isEmpty {
                     RecordsSection(records: records, calendar: Calendar.autoupdatingCurrent)
+                }
+                if !jlpt.isEmpty, !jlpt.listed.isEmpty {
+                    JLPTSection(coverage: jlpt)
                 }
                 // The span and the question shape the charts below alone, so they stand
                 // right above them; scrolled past, they float at the top.
@@ -181,6 +186,14 @@ struct ProgressScreen: View {
             by: span.unit, calendar: calendar)
         snapshots = RankSnapshot.thinned(
             all.filter { $0.day >= start }, by: span.unit, calendar: calendar)
+        // A dictionary query per card, a second's worth for a thousand: off the main thread.
+        guard let dictionary = JMdict.bundled else { return }
+        Task.detached(priority: .userInitiated) {
+            let coverage = JLPTCoverage.of(
+                levels: cards.map { dictionary.entry(of: $0)?.jlpt },
+                listed: dictionary.jlptListed)
+            await MainActor.run { jlpt = coverage }
+        }
     }
 }
 

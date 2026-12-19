@@ -3,7 +3,7 @@ import YomidoriCore
 import YomidoriDictionary
 
 /// The cards in sections — by rank, or by the month they were kept or last changed, each
-/// section folding away — filtered by collection and by kind of word, with the way to the
+/// section folding away — filtered by collection, by kind of word and by JLPT level, with the way to the
 /// collections themselves. Several can be picked at once and put in a collection or taken
 /// out of one together: on the phone through *Select*, on the Mac by picking several rows.
 struct CardsView: View {
@@ -20,8 +20,11 @@ struct CardsView: View {
             get: { WordClass(rawValue: wordClassName) },
             set: { wordClassName = $0?.rawValue ?? "" })
     }
-    /// Each card's kinds of word, read off the dictionary once per card.
+    @AppStorage(SettingsKey.cardLevel) private var level: JLPTFilter = .every
+    /// Each card's kinds of word and JLPT level (nil on no list), read off the dictionary
+    /// once per card.
     @State private var classes: [UUID: Set<WordClass>] = [:]
+    @State private var levels: [UUID: Int?] = [:]
     /// The sections folded away, by their group.
     @State private var folded: Set<CardSort.Group> = []
     /// The collections shown; none chosen means all cards.
@@ -75,8 +78,11 @@ struct CardsView: View {
             wordClass.wrappedValue.map { wordClass in
                 inCollections.filter { classes[$0.id]?.contains(wordClass) ?? false }
             } ?? inCollections
-        guard !query.isEmpty else { return ofClass }
-        return ofClass.filter { CardSearch.matches($0, query, meanings: Cards.meanings(of: $0)) }
+        let ofLevel =
+            level == .every
+            ? ofClass : ofClass.filter { levels[$0.id].map(level.admits) ?? false }
+        guard !query.isEmpty else { return ofLevel }
+        return ofLevel.filter { CardSearch.matches($0, query, meanings: Cards.meanings(of: $0)) }
     }
 
     @ViewBuilder private var stacks: some View {
@@ -390,13 +396,18 @@ extension CardsView {
         guard !unknown.isEmpty, let dictionary = JMdict.bundled else { return }
         Task.detached(priority: .userInitiated) {
             var found: [UUID: Set<WordClass>] = [:]
+            var foundLevels: [UUID: Int?] = [:]
             for card in unknown {
                 let entry = dictionary.entry(of: card)
                 found[card.id] = WordClass.of(
                     partsOfSpeech: entry?.senses.first?.partsOfSpeech ?? [])
+                foundLevels[card.id] = entry?.jlpt
             }
-            let classes = found
-            await MainActor.run { self.classes.merge(classes) { _, new in new } }
+            let (classes, levels) = (found, foundLevels)
+            await MainActor.run {
+                self.classes.merge(classes) { _, new in new }
+                self.levels.merge(levels) { _, new in new }
+            }
         }
         // A card gone, here or on another device, is no longer picked.
         picked.formIntersection(Set(cards.map(\.id)))
@@ -408,7 +419,7 @@ extension CardsView {
 /// The filters' controls and the search's furniture.
 extension CardsView {
     private var order: some View {
-        CardListOrder(sort: $sort, wordClass: wordClass)
+        CardListOrder(sort: $sort, wordClass: wordClass, level: $level)
     }
 
     /// The cards in none of the collections there are.

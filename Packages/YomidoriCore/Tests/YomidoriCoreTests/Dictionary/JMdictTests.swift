@@ -147,6 +147,7 @@ final class JMdictTests: XCTestCase {
         // 街 is on the N3 list and the N5 list: the N5.
         XCTAssertEqual(dictionary.entries(matching: "街").first?.jlpt, 5)
         XCTAssertNil(dictionary.entries(matching: "頷く").first?.jlpt)
+        XCTAssertEqual(dictionary.jlptListed, [5: 2, 1: 1])
     }
 
     func testAnEstimateComesFromItsOwnTableAndIsNoneWithoutIt() throws {

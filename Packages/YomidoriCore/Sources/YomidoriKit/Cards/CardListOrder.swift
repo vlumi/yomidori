@@ -3,10 +3,11 @@ import YomidoriCore
 
 /// How the card list is arranged and what it lets through: the sort, which is also the
 /// grouping — by rank, or by the month a card was made or last changed — and the kind of
-/// word, read off the dictionary.
+/// word and the JLPT level, read off the dictionary.
 struct CardListOrder: View {
     @Binding var sort: CardSort
     @Binding var wordClass: WordClass?
+    @Binding var level: JLPTFilter
 
     var body: some View {
         Menu {
@@ -29,12 +30,22 @@ struct CardListOrder: View {
                 }
                 .pickerStyle(.inline)
             }
+            Section {
+                Picker(selection: $level) {
+                    ForEach(JLPTFilter.allCases, id: \.self) { level in
+                        Self.name(of: level).tag(level)
+                    }
+                } label: {
+                    Text("JLPT level", bundle: .module)
+                }
+                .pickerStyle(.menu)
+            }
         } label: {
             Label {
                 Text("Sort and filter", bundle: .module)
             } icon: {
                 Image(
-                    systemName: wordClass == nil
+                    systemName: wordClass == nil && level == .every
                         ? "arrow.up.arrow.down" : "line.3.horizontal.decrease.circle.fill")
             }
         }
@@ -57,6 +68,14 @@ struct CardListOrder: View {
         case .adverb: return Text("Adverbs", bundle: .module)
         case .expression: return Text("Expressions", bundle: .module)
         case .other: return Text("Other words", bundle: .module)
+        }
+    }
+
+    static func name(of level: JLPTFilter) -> Text {
+        switch level {
+        case .every: return Text("Every level", bundle: .module)
+        case .unlisted: return Text("On no JLPT list", bundle: .module)
+        default: return Text(verbatim: "N\(level.rawValue)")
         }
     }
 
