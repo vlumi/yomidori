@@ -336,9 +336,12 @@ has what remains.
   the words started; the week and the month are the calendar's, the last of
   the daily history rolled up, as the charts' bars are. The streak going on
   stands in the Streaks section's header. After the records the cards' words
-  are counted by JLPT level (`JLPTCoverage` in Core, `JLPTSection` in Kit): at
-  each level how many of its list are on the cards, with a thin bar, then how
-  many are on no list; a dictionary query per card, off the main thread. Its span is
+  are counted by JLPT level and rank (`JLPTCoverage` in Core, `JLPTSection` in
+  Kit): at each level a thin bar of its cards in their ranks' colors, the most
+  grown first and the waiting and shelved in gray (`RankStackBar`), drawn
+  against the level's whole list or against the cards, the fullest level
+  filling its row, as a switch in the header says; then the words on no list,
+  started and all; a dictionary query per card, off the main thread. Its span is
   four weeks by day, three months by week, or a year or everything by month
   (`Progress.rollUp`, `RankSnapshot.thinned`), and a finger on a chart puts
   that period's numbers in the caption above it, as the rank chart does. Ahead
