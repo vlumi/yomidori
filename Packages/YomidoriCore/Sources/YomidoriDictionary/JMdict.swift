@@ -56,6 +56,20 @@ public final class JMdict: WordDictionary {
         }
     }
 
+    /// How many words each JLPT level's list has, 5 for N5 to 1 for N1; none for a database
+    /// built before the levels.
+    public var jlptListed: [Int: Int] {
+        queue.sync {
+            guard hasJLPT else { return [:] }
+            var result: [Int: Int] = [:]
+            let sql = "SELECT jlpt, COUNT(*) FROM entry WHERE jlpt IS NOT NULL GROUP BY jlpt"
+            for row in rows(sql, bind: nil) {
+                if let level = Int(row[0]), let count = Int(row[1]) { result[level] = count }
+            }
+            return result
+        }
+    }
+
     /// Through the kanji and reading indexes, not a join with OR across them, which scans
     /// every entry: a tenth of a second per word, thousands of words to a page.
     /// The entries spelled exactly so; where there are none, those spelled so in modern

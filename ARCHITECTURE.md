@@ -335,7 +335,10 @@ has what remains.
   under one row of column names for the reviews, the share right, the time and
   the words started; the week and the month are the calendar's, the last of
   the daily history rolled up, as the charts' bars are. The streak going on
-  stands in the Streaks section's header. Its span is
+  stands in the Streaks section's header. After the records the cards' words
+  are counted by JLPT level (`JLPTCoverage` in Core, `JLPTSection` in Kit): at
+  each level how many of its list are on the cards, with a thin bar, then how
+  many are on no list; a dictionary query per card, off the main thread. Its span is
   four weeks by day, three months by week, or a year or everything by month
   (`Progress.rollUp`, `RankSnapshot.thinned`), and a finger on a chart puts
   that period's numbers in the caption above it, as the rank chart does. Ahead
@@ -463,7 +466,8 @@ has what remains.
   or last changed, newest first), filtered by any number of collections or by
   a tag and by the kind of word (`WordClass` in Core: noun, verb, adjective,
   adverb, expression or other, folded from JMdict's codes on the entry's first
-  sense, looked up by word for a card kept without its entry's id), each row
+  sense, looked up by word for a card kept without its entry's id) and by JLPT
+  level (`JLPTFilter` in Core: one of N5 to N1, or the words on no list), each row
   with its rank mark; several are picked at
   once, through *Select* on the phone or by picking several rows on the Mac, and
   put in a collection or taken out of one together (`CardsBatch`; one write in
