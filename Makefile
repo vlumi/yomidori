@@ -87,7 +87,8 @@ dictionary: $(DICTIONARY)  ## Build the bundled JMdict database (downloads JMdic
 # EDRDG rebuilds JMdict, KANJIDIC2 and KRADFILE nightly, but the downloads above are fetched
 # once and kept, so the bundle ages until someone throws them away. This does that and
 # builds again — with the pitch estimates, when the venv is there. Kanjium's accents and
-# KanjiVG stay: the one has not moved in years, the other is a release pinned in the script.
+# KanjiVG stay: the one has not moved in years, the other is a release pinned in the script;
+# so do the JLPT lists, pinned to a commit each there.
 EDRDG_DOWNLOADS := $(addprefix .build-data/,JMdict_e.gz kanjidic2.xml.gz kradfile.gz)
 
 .PHONY: dictionary-fresh

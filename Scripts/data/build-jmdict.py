@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Turn JMdict, KANJIDIC2, KRADFILE, KanjiVG and Kanjium's accent list into the SQLite
-database the app bundles.
+"""Turn JMdict, KANJIDIC2, KRADFILE, KanjiVG, Kanjium's accent list and the JLPT levels
+into the SQLite database the app bundles.
 
     Scripts/data/build-jmdict.py [--source FILE|URL] [--accents FILE|URL]
-        [--kanjidic FILE|URL] [--kradfile FILE|URL] [--kanjivg DIR|ZIP|URL] [--output FILE]
+        [--kanjidic FILE|URL] [--kradfile FILE|URL] [--kanjivg DIR|ZIP|URL]
+        [--jlpt-words DIR|URL] [--jlpt-kanji FILE|URL] [--output FILE]
 
 The source is JMdict_e (the English-only edition) as .gz or plain XML, the accents
 Kanjium's accents.txt, the kanji KANJIDIC2's XML and KRADFILE's component list; all are
@@ -12,12 +13,18 @@ entries with their kanji forms, readings and senses, indexed by headword and by
 reading; an accent table of downstep positions keyed by headword and reading; a kanji
 table of readings, meanings and school facts with a component table beside it; a stroke
 table of KanjiVG's SVG paths in stroke order with where each number is drawn; and a meta
-table naming the sources, their dates and licenses. Standard library only.
+table naming the sources, their dates and licenses. A word and a kanji carry the JLPT level
+(5 for N5 to 1 for N1) Jonathan Waller's lists give them: the words as the
+yomitan-jlpt-vocab project matched them to JMdict entries, the kanji from the kanji-data
+project. KANJIDIC2's own JLPT field is the test's old four levels and is not kept. Standard
+library only.
 
 JMdict, KANJIDIC2 and KRADFILE are © the Electronic Dictionary Research and Development
 Group and used under its CC BY-SA 4.0 licence (https://www.edrdg.org/edrdg/licence.html);
 Kanjium's pitch accent data is © Uros O. under CC BY-SA 4.0; KanjiVG is © Ulrich Apel
-under CC BY-SA 3.0. The meta table carries the attributions and THIRD_PARTY_NOTICES.md
+under CC BY-SA 3.0; Waller's JLPT lists are under CC BY, the word lists as matched to
+JMdict by Stephen Kraus under CC BY-SA 4.0, the kanji's under the kanji-data project's MIT
+licence. The meta table carries the attributions and THIRD_PARTY_NOTICES.md
 reproduces them.
 """
 
@@ -41,6 +48,10 @@ DEFAULT_KRADFILE = "https://www.edrdg.org/pub/Nihongo/kradfile.gz"
 # Pinned to a release: the "latest" lookup needs GitHub's API, whose unauthenticated
 # rate limit CI runners share and exhaust.
 DEFAULT_KANJIVG = "https://github.com/KanjiVG/kanjivg/releases/download/r20260714/kanjivg-20260714-main.zip"
+# Waller's JLPT lists, pinned to a commit each: the words matched to JMdict entry ids
+# (n1.csv to n5.csv, `{level}` filled in), the kanji in one JSON keyed by the character.
+DEFAULT_JLPT_WORDS = "https://raw.githubusercontent.com/stephenmk/yomitan-jlpt-vocab/b062d4e38c4bdd0950ae1d4ec55f04b176182e03/original_data/n{level}.csv"
+DEFAULT_JLPT_KANJI = "https://raw.githubusercontent.com/davidluzgouveia/kanji-data/00fd7079c3890f430759536f91aa5e854ec0ca4f/kanji.json"
 CACHE_DIR = ".build-data"
 # The most any one download may expand to: JMdict_e is ~100 MB unpacked, KanjiVG's zip
 # ~60 MB; a bomb in either's place stops here instead of filling the build machine.
@@ -50,7 +61,7 @@ PRIORITY = ("news1", "ichi1", "spec1", "spec2", "gai1")  # the tags that mark a 
 
 SCHEMA = """
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
-CREATE TABLE entry (id INTEGER PRIMARY KEY, common INTEGER NOT NULL);
+CREATE TABLE entry (id INTEGER PRIMARY KEY, common INTEGER NOT NULL, jlpt INTEGER);
 CREATE TABLE kanji (entry INTEGER NOT NULL, ord INTEGER NOT NULL, text TEXT NOT NULL);
 CREATE TABLE reading (entry INTEGER NOT NULL, ord INTEGER NOT NULL, text TEXT NOT NULL);
 CREATE TABLE sense (entry INTEGER NOT NULL, ord INTEGER NOT NULL, pos TEXT NOT NULL, gloss TEXT NOT NULL, misc TEXT NOT NULL DEFAULT '');
@@ -70,13 +81,13 @@ CREATE INDEX kanji_stroke_literal ON kanji_stroke (literal);
 """
 
 
-def fetch(source):
-    """The source as bytes, downloading a URL once into the cache and reusing it; a .gz
-    unpacked, to no more than LARGEST_UNPACKED."""
+def fetch(source, name=None):
+    """The source as bytes, downloading a URL once into the cache (under `name`, else the
+    URL's own file name) and reusing it; a .gz unpacked, to no more than LARGEST_UNPACKED."""
     if re.match(r"^https?://", source):
         if not source.startswith("https://"):
             sys.exit(f"refusing to download over plain http: {source}")
-        cached = os.path.join(CACHE_DIR, os.path.basename(source))
+        cached = os.path.join(CACHE_DIR, name or os.path.basename(source))
         if not os.path.exists(cached):
             os.makedirs(CACHE_DIR, exist_ok=True)
             print(f"downloading {source} → {cached}", file=sys.stderr)
@@ -110,10 +121,38 @@ def accent_rows(text):
             yield headword, reading or headword, ",".join(numbers)
 
 
-def kanjidic_rows(xml_bytes):
+def jlpt_word_levels(lists):
+    """The JMdict entry ids on Waller's word lists, given as {level: csv text} with a
+    `jmdict_seq` column, each with its level; a word on two lists keeps the easier one,
+    where a learner meets it first."""
+    import csv
+
+    levels = {}
+    for level, text in lists.items():
+        for row in csv.DictReader(io.StringIO(text)):
+            seq = (row.get("jmdict_seq") or "").strip()
+            if seq.isdigit():
+                levels[int(seq)] = max(levels.get(int(seq), 0), level)
+    return levels
+
+
+def jlpt_kanji_levels(json_bytes):
+    """The kanji-data file's characters with their JLPT level (`jlpt_new`), where they
+    have one."""
+    import json
+
+    return {
+        literal: info["jlpt_new"]
+        for literal, info in json.loads(json_bytes).items()
+        if isinstance(info, dict) and isinstance(info.get("jlpt_new"), int)
+    }
+
+
+def kanjidic_rows(xml_bytes, jlpt=None):
     """KANJIDIC2's characters: the literal, its on and kun readings, name readings and
     English meanings, each list space-joined, and the stroke count, school grade, JLPT
-    level and newspaper frequency rank where the file has them."""
+    level (from `jlpt`, the new levels; KANJIDIC2's own is the old test's) and newspaper
+    frequency rank where there is one."""
     for _, character in ET.iterparse(_bytes_stream(xml_bytes)):
         if character.tag != "character":
             continue
@@ -126,15 +165,16 @@ def kanjidic_rows(xml_bytes):
         nanori = [n.text for n in character.iter("nanori") if n.text]
         misc = character.find("misc")
         number = lambda tag: int(misc.findtext(tag)) if misc is not None and misc.findtext(tag) else None
+        literal = character.findtext("literal")
         yield (
-            character.findtext("literal"),
+            literal,
             " ".join(readings["ja_on"]),
             " ".join(readings["ja_kun"]),
             " ".join(nanori),
             "; ".join(meanings),
             number("stroke_count"),
             number("grade"),
-            number("jlpt"),
+            (jlpt or {}).get(literal),
             number("freq"),
         )
         character.clear()
@@ -196,7 +236,7 @@ def entity_codes(xml_bytes):
     return {text: code for code, text in re.findall(r'<!ENTITY (\S+) "([^"]+)">', head)}
 
 
-def build(xml_bytes, accents_text, kanjidic_bytes, kradfile_bytes, kanjivg, output):
+def build(xml_bytes, accents_text, kanjidic_bytes, kradfile_bytes, kanjivg, output, jlpt_words=None, jlpt_kanji=None):
     codes = entity_codes(xml_bytes)
     created = re.search(r"JMdict created: (\d{4}-\d{2}-\d{2})", xml_bytes[:400_000].decode("utf-8", errors="ignore"))
     if os.path.exists(output):
@@ -219,12 +259,15 @@ def build(xml_bytes, accents_text, kanjidic_bytes, kradfile_bytes, kanjivg, outp
             ("strokes_source", "KanjiVG (Ulrich Apel)"),
             ("strokes_license", "CC BY-SA 3.0 — https://kanjivg.tagaini.net"),
             ("strokes_attribution", "The stroke order data is KanjiVG, copyright Ulrich Apel, used under the Creative Commons Attribution-ShareAlike 3.0 license."),
+            ("jlpt_source", "Jonathan Waller's JLPT Resources (tanos.co.uk); the words matched to JMdict by yomitan-jlpt-vocab (Stephen Kraus), the kanji from kanji-data (David Gouveia)"),
+            ("jlpt_license", "CC BY — http://www.tanos.co.uk/jlpt/; the word lists CC BY-SA 4.0 — https://github.com/stephenmk/yomitan-jlpt-vocab; the kanji list MIT — https://github.com/davidluzgouveia/kanji-data"),
+            ("jlpt_attribution", "The JLPT levels are from Jonathan Waller's JLPT Resources, used under the Creative Commons Attribution license. There are no official JLPT lists; these are an informed estimate."),
         ],
     )
     if accents_text is not None:
         db.executemany("INSERT INTO accent VALUES (?, ?, ?)", accent_rows(accents_text))
     if kanjidic_bytes is not None:
-        db.executemany("INSERT INTO kanji_info VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", kanjidic_rows(kanjidic_bytes))
+        db.executemany("INSERT INTO kanji_info VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", kanjidic_rows(kanjidic_bytes, jlpt_kanji))
     if kradfile_bytes is not None:
         db.executemany("INSERT INTO kanji_component VALUES (?, ?, ?)", kradfile_rows(kradfile_bytes))
     if kanjivg is not None:
@@ -239,7 +282,7 @@ def build(xml_bytes, accents_text, kanjidic_bytes, kradfile_bytes, kanjivg, outp
         common = any(
             p.text in PRIORITY for ele in entry.findall("k_ele") + entry.findall("r_ele") for p in ele.findall("ke_pri") + ele.findall("re_pri")
         )
-        db.execute("INSERT INTO entry VALUES (?, ?)", (entry_id, int(common)))
+        db.execute("INSERT INTO entry VALUES (?, ?, ?)", (entry_id, int(common), (jlpt_words or {}).get(entry_id)))
         db.executemany("INSERT INTO kanji VALUES (?, ?, ?)", [(entry_id, i, k) for i, k in enumerate(kanji)])
         db.executemany("INSERT INTO reading VALUES (?, ?, ?)", [(entry_id, i, r) for i, r in enumerate(readings)])
         pos = []
@@ -275,6 +318,8 @@ def main():
     parser.add_argument("--kanjidic", default=DEFAULT_KANJIDIC, help="KANJIDIC2 as .gz or .xml, a path or a URL; 'none' to skip")
     parser.add_argument("--kradfile", default=DEFAULT_KRADFILE, help="KRADFILE as .gz or plain, a path or a URL; 'none' to skip")
     parser.add_argument("--kanjivg", default=DEFAULT_KANJIVG, help="KanjiVG as a directory, a zip or a URL to a zip; 'none' to skip")
+    parser.add_argument("--jlpt-words", default=DEFAULT_JLPT_WORDS, help="the JLPT word lists: a directory of n1.csv … n5.csv, or a URL with {level}; 'none' to skip")
+    parser.add_argument("--jlpt-kanji", default=DEFAULT_JLPT_KANJI, help="kanji-data's kanji.json, a path or a URL; 'none' to skip")
     parser.add_argument("--output", default=DEFAULT_OUTPUT)
     args = parser.parse_args()
     os.makedirs(os.path.dirname(args.output) or ".", exist_ok=True)
@@ -282,9 +327,25 @@ def main():
     kanjidic = None if args.kanjidic == "none" else fetch(args.kanjidic)
     kradfile = None if args.kradfile == "none" else fetch(args.kradfile)
     kanjivg = None if args.kanjivg == "none" else args.kanjivg
-    count = build(fetch(args.source), accents, kanjidic, kradfile, kanjivg, args.output)
+    jlpt_words = None
+    if args.jlpt_words != "none":
+        lists = {}
+        for level in range(1, 6):
+            if os.path.isdir(args.jlpt_words):
+                source = os.path.join(args.jlpt_words, f"n{level}.csv")
+            else:
+                source = args.jlpt_words.format(level=level)
+            lists[level] = fetch(source, name=f"jlpt-words-n{level}.csv").decode("utf-8")
+        jlpt_words = jlpt_word_levels(lists)
+    jlpt_kanji = None if args.jlpt_kanji == "none" else jlpt_kanji_levels(fetch(args.jlpt_kanji, name="jlpt-kanji.json"))
+    count = build(fetch(args.source), accents, kanjidic, kradfile, kanjivg, args.output, jlpt_words, jlpt_kanji)
     size = os.path.getsize(args.output) / 1e6
     print(f"wrote {args.output}: {count} entries, {size:.1f} MB")
+    if jlpt_words is not None:
+        db = sqlite3.connect(args.output)
+        matched = db.execute("SELECT COUNT(*) FROM entry WHERE jlpt IS NOT NULL").fetchone()[0]
+        db.close()
+        print(f"JLPT: {matched} of {len(jlpt_words)} listed words found in JMdict")
 
 
 if __name__ == "__main__":

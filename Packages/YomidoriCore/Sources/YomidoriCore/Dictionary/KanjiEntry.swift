@@ -24,6 +24,7 @@ public struct KanjiEntry: Hashable, Sendable {
     public let meanings: [String]
     public let strokes: Int?
     public let grade: Int?
+    /// The JLPT level, 5 for N5 to 1 for N1, from Waller's lists; nil for a kanji on none.
     public let jlpt: Int?
     public let frequency: Int?
     public let components: [String]

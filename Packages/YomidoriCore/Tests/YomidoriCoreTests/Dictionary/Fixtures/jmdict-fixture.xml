@@ -3,8 +3,9 @@
      Rebuild the .sqlite beside it with Scripts/data/build-jmdict.py, giving this
      file as the source, accents-fixture.txt as the accents, kanjidic-fixture.xml
      as the kanjidic, kradfile-fixture.txt as the kradfile, the kanjivg-fixture
-     directory as the kanjivg and the .sqlite as the output (the flags are named
-     after them).
+     directory as the kanjivg, the jlpt-words-fixture directory as the jlpt-words,
+     jlpt-kanji-fixture.json as the jlpt-kanji and the .sqlite as the output (the
+     flags are named after them).
      JMdict created: 2026-09-17 -->
 <!DOCTYPE JMdict [
 <!ENTITY n "noun (common) (futsuumeishi)">

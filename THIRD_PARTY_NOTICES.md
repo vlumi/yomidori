@@ -30,6 +30,22 @@ The pitch accent data is the `accents.txt` list from [Kanjium](https://github.co
 
 > The pitch accent notation, verb particle data, phonetics, homonyms and other additions or modifications to EDICT, KANJIDIC or KRADFILE were provided by Uros O. through his free database.
 
+## JLPT levels
+
+The JLPT levels of the words and the kanji are from [Jonathan Waller's JLPT Resources](http://www.tanos.co.uk/jlpt/), used under the Creative Commons Attribution licence its page states, and built into the same `jmdict.sqlite` at build time. The test has published no lists since 2010, so these are an informed estimate. The statement is carried in the database's `meta` table too.
+
+> The JLPT levels are from Jonathan Waller's JLPT Resources, used under the Creative Commons Attribution license. There are no official JLPT lists; these are an informed estimate.
+
+The word lists are as [yomitan-jlpt-vocab](https://github.com/stephenmk/yomitan-jlpt-vocab) by Stephen Kraus matched them to JMdict entries, under the [Creative Commons Attribution-ShareAlike 4.0 licence](https://creativecommons.org/licenses/by-sa/4.0/). The kanji's levels are from [kanji-data](https://github.com/davidluzgouveia/kanji-data) by David Gouveia, under the MIT licence:
+
+> Copyright (c) 2019 David Gouveia
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
 ## Open JTalk and the NAIST Japanese Dictionary (estimated pitch)
 
 Where Kanjium has no pitch for a word, the app shows one estimated at build time, marked as estimated. The estimates are made with [Open JTalk](https://open-jtalk.sourceforge.net) and its NAIST Japanese Dictionary, through [pyopenjtalk](https://github.com/r9y9/pyopenjtalk), and with the habits of the compounds in Kanjium's list; neither program is part of the app. Both are under the Modified BSD licence:
