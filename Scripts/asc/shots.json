@@ -134,7 +134,7 @@
     },
     "progress": {
       "title": "Progress",
-      "about": "The numbers, the year of days studied and the streaks; the graphs stand below.",
+      "about": "The table of today, the week, the month and all time, the year of days studied and the streaks; the graphs stand below.",
       "platforms": [
         "iphone",
         "duo",
