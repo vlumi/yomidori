@@ -13,22 +13,43 @@ struct SessionCard: Identifiable {
     var after: Rank { card.rank }
     var climbed: Bool { after > before }
     var slipped: Bool { after < before }
+    /// Asked in the sitting, or moved by it, as a card sent back to waiting is: a sitting
+    /// stopped early leaves out the cards it never came to.
+    var touched: Bool { good + again > 0 || after != before }
 }
 
-/// What a sitting of reviews came to, once the queue is empty: how many answered, right and
-/// missed, the minutes, each question's share — and every card it touched, the ones that
-/// climbed a rank first, each with its answers and where it stands now.
+/// What a sitting of reviews came to, once the queue is empty or the reader stops: how many
+/// answered, right and missed, the minutes, each question's share — and every card it
+/// touched, the ones that climbed a rank first, each with its answers and where it stands
+/// now. Stopped early, it says how many remain and offers the way back to them.
 struct SessionSummary: View {
     let session: DayTally
     var cards: [SessionCard] = []
+    /// The questions left when the sitting was stopped; none when it ran out.
+    var remaining = 0
+    /// Back to the questions left, for a sitting stopped early.
+    var resume: (() -> Void)?
     let done: () -> Void
 
     var body: some View {
         List {
             Section {
                 VStack(alignment: .leading, spacing: 20) {
-                    Text("Session done", bundle: .module)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Group {
+                            if resume == nil {
+                                Text("Session done", bundle: .module)
+                            } else {
+                                Text("Stopped for now", bundle: .module)
+                            }
+                        }
                         .font(.largeTitle.weight(.semibold))
+                        if remaining > 0 {
+                            Text("\(remaining) remaining", bundle: .module)
+                                .font(.title3)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
                     HStack(alignment: .top) {
                         stat(session.total.formatted(), Text("Answered", bundle: .module))
                         stat(session.rightTotal.formatted(), Text("Correct", bundle: .module))
@@ -60,11 +81,21 @@ struct SessionSummary: View {
             group(cards.filter { !$0.climbed && !$0.slipped }, Text("Held", bundle: .module))
         }
         .safeAreaInset(edge: .bottom) {
-            Button(action: done) {
-                Text("Done", bundle: .module).frame(maxWidth: .infinity)
+            // The confirming action on the right, as everywhere on iOS and the Mac.
+            HStack(spacing: 12) {
+                if let resume {
+                    Button(action: resume) {
+                        Text("Continue", bundle: .module).frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .keyboardShortcut(.cancelAction)
+                }
+                Button(action: done) {
+                    Text("Done", bundle: .module).frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .keyboardShortcut(.defaultAction)
             }
-            .buttonStyle(.borderedProminent)
-            .keyboardShortcut(.defaultAction)
             .controlSize(.large)
             .padding(16)
             .background(Palette.page)

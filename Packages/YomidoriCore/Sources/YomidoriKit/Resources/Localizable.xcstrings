@@ -1013,6 +1013,16 @@
         }
       }
     },
+    "Continue" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "続ける"
+          }
+        }
+      }
+    },
     "Copy" : {
       "localizations" : {
         "ja" : {
@@ -3647,6 +3657,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "止める"
+          }
+        }
+      }
+    },
+    "Stop here and see what was done" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ここで中断して、ここまでの結果を見る"
+          }
+        }
+      }
+    },
+    "Stop practicing" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "練習を中断"
+          }
+        }
+      }
+    },
+    "Stop reviewing" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "復習を中断"
+          }
+        }
+      }
+    },
+    "Stopped for now" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ここまで"
           }
         }
       }

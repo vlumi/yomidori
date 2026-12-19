@@ -516,6 +516,11 @@ has what remains.
   the sentence has another. The question scrolls, so a long sentence shows whole,
   and its sentence can be corrected there and then; an emptied queue ends in a
   summary of the sitting (`SessionSummary`), as a lesson ends in its counts.
+  While questions are up the back gives way to a Stop button (`StopButton`):
+  with anything answered it shows the summary so far, the cards the sitting
+  asked about and how many remain, with *Continue* back to the question as it
+  was left and *Done* out; with nothing answered it simply leaves. A sitting
+  left by the back lost its summary, though every answer in it was kept.
   After a lesson, *Practice them now* drills the cards it started
   (`Screen.practice`, the same view): every question, a miss coming back three
   questions on, until each is answered right; there every answer counts in the

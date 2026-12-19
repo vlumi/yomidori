@@ -33,15 +33,22 @@ struct ReviewView: View {
     /// Every card the sitting asks about, as it stood when the sitting began and as each
     /// answer leaves it, for the summary's list.
     @State private var seen: [UUID: SessionCard] = [:]
+    /// Stopped before the queue ran out: the summary of what was answered so far, with the
+    /// way back to the questions left.
+    @State private var stopped = false
     @AccessibilityFocusState private var verdictFocused: Bool
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         Group {
-            if let item = queue.current {
+            if let item = queue.current, !stopped {
                 review(item)
             } else if session.total > 0 {
-                SessionSummary(session: session, cards: Array(seen.values)) { dismiss() }
+                SessionSummary(
+                    session: session, cards: seen.values.filter(\.touched),
+                    remaining: stopped ? queue.count : 0,
+                    resume: stopped && queue.current != nil ? { stopped = false } : nil
+                ) { dismiss() }
             } else {
                 Text("Nothing due. Read on.", bundle: .module)
                     .foregroundStyle(.secondary)
@@ -53,6 +60,16 @@ struct ReviewView: View {
         // A small title in the bar; the question's name and what remains stand down by the
         // answer, where the eyes are.
         .navigationBarTitleDisplayModeInline()
+        // While questions are up, the way out is Stop, never a bare back: a sitting left
+        // by the back lost its summary, though every answer in it was kept.
+        .navigationBarBackButtonHidden(asking || stopped)
+        .toolbar {
+            if asking {
+                ToolbarItem(placement: .cancellationAction) {
+                    StopButton(practicing: practicing != nil, action: stop)
+                }
+            }
+        }
         .onAppear(perform: reload)
         .onChange(of: queue.current) { shown = Date() }
     }
@@ -138,14 +155,6 @@ struct ReviewView: View {
                 .sheetSize(width: 520, height: 360)
         }
         .readingWidth()
-    }
-
-    /// The corrected sentence goes on the card at once, and on to the questions still queued.
-    private func replace(_ sighting: Sighting, on card: Card) {
-        var changed = Cards.store?.card(id: card.id) ?? card
-        changed.replace(sighting)
-        Cards.write { try Cards.store?.update(changed) }
-        queue.replace(card: changed)
     }
 
     @ViewBuilder private func prompt(_ item: ReviewItem) -> some View {
@@ -319,18 +328,6 @@ struct ReviewView: View {
         queue.answered(item, grade: grade, card: reviewed)
     }
 
-    /// The card leaves the queue with every question it had in it, to come back through a
-    /// lesson.
-    private func sendToWaiting(_ card: Card) {
-        var waiting = Cards.store?.card(id: card.id) ?? card
-        waiting.sendToWaiting()
-        Cards.write { try Cards.store?.update(waiting) }
-        seen[card.id]?.card = waiting
-        revealed = false
-        answer = ""
-        queue.remove(card: card.id)
-    }
-
     /// Shuffled, so a card's three questions don't follow one another unless chance says so.
     /// One of each card's sentences, at random, for each question; picked once, so the
     /// sentence doesn't change while the question is up.
@@ -365,26 +362,36 @@ struct ReviewView: View {
     }
 }
 
-/// A button's title with its icon, the icon dropped when the two don't fit on one line.
-private struct FittingLabel: View {
-    let title: Text
-    let symbol: String
-
-    var body: some View {
-        ViewThatFits(in: .horizontal) {
-            Label {
-                title
-            } icon: {
-                Image(systemName: symbol)
-            }
-            .lineLimit(1)
-            title.lineLimit(1).minimumScaleFactor(0.8)
-        }
-        .frame(maxWidth: .infinity)
-    }
-}
-
 extension ReviewView {
+    private var asking: Bool { queue.current != nil && !stopped }
+
+    /// Nothing answered yet, nothing to sum up: straight out. Otherwise the summary so far;
+    /// the question showing stays as it was, typed or shown, for Continue to come back to.
+    private func stop() {
+        guard session.total > 0 else { return dismiss() }
+        stopped = true
+    }
+
+    /// The corrected sentence goes on the card at once, and on to the questions still queued.
+    private func replace(_ sighting: Sighting, on card: Card) {
+        var changed = Cards.store?.card(id: card.id) ?? card
+        changed.replace(sighting)
+        Cards.write { try Cards.store?.update(changed) }
+        queue.replace(card: changed)
+    }
+
+    /// The card leaves the queue with every question it had in it, to come back through a
+    /// lesson.
+    private func sendToWaiting(_ card: Card) {
+        var waiting = Cards.store?.card(id: card.id) ?? card
+        waiting.sendToWaiting()
+        Cards.write { try Cards.store?.update(waiting) }
+        seen[card.id]?.card = waiting
+        revealed = false
+        answer = ""
+        queue.remove(card: card.id)
+    }
+
     /// Overrule a wrong verdict: a typo too broken to forgive counts as right; a meaning of
     /// the reader's own is kept on the card and counts from now on.
     private func reconcile(_ item: ReviewItem) -> some View {
@@ -419,21 +426,5 @@ extension ReviewView {
             }
         }
         .buttonStyle(.bordered)
-    }
-}
-
-/// The question's room: a scroll view on a phone, so a long sentence shows whole over the
-/// answer at the bottom; on a Mac the question as it is, the answer following it — a
-/// scroll view sized to its content there scrolled the window's sidebar out of sight the
-/// moment the answer's field took focus.
-private struct QuestionRoom<Content: View>: View {
-    @ViewBuilder let content: () -> Content
-
-    var body: some View {
-        #if os(macOS)
-        content()
-        #else
-        ScrollView { content() }.scrollBounceBehavior(.basedOnSize)
-        #endif
     }
 }
