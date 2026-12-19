@@ -20,9 +20,13 @@ struct ProgressRecords: Equatable {
     }
 }
 
-/// The longest runs of studied days, the open one saying since when.
+/// The longest runs of studied days, the open one saying since when; the run going on now
+/// in the header.
 struct StreaksSection: View {
     let streaks: [Streak]
+    /// The days in a row up to now, in the header: the run going on may not be among the
+    /// longest.
+    var current = 0
     let now: Date
 
     var body: some View {
@@ -41,7 +45,14 @@ struct StreaksSection: View {
                 }
             }
         } header: {
-            Text("Streaks", bundle: .module)
+            HStack {
+                Text("Streaks", bundle: .module)
+                Spacer()
+                if current > 0 {
+                    Text("Now \(current) days in a row", bundle: .module)
+                        .monospacedDigit()
+                }
+            }
         } footer: {
             Text("Days in a row with a review, a lesson's practice included.", bundle: .module)
         }

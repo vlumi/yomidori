@@ -2,7 +2,8 @@ import Charts
 import SwiftUI
 import YomidoriCore
 
-/// The reviewing done: today and all time in numbers, the days studied over the last year,
+/// The reviewing done: today, this week, this month and all time in one table of numbers,
+/// the days studied over the last year,
 /// the longest streaks and the records, and then over a chosen span the answers right and
 /// wrong, the ranks as they stood, the time spent, and the words started. A finger on a
 /// chart shows that period's numbers above it.
@@ -13,6 +14,8 @@ struct ProgressScreen: View {
     @State private var span: ProgressSpan = .fourWeeks
     @State private var question: Question?
     @State private var today: DayTally?
+    @State private var week: DayTally?
+    @State private var month: DayTally?
     @State private var buckets: [DayTally] = []
     @State private var snapshots: [RankSnapshot] = []
     @State private var streak = 0
@@ -47,7 +50,7 @@ struct ProgressScreen: View {
                     Text("Days studied", bundle: .module)
                 }
                 if showStreaks, !streaks.isEmpty {
-                    StreaksSection(streaks: streaks, now: Date())
+                    StreaksSection(streaks: streaks, current: streak, now: Date())
                 }
                 if !records.isEmpty {
                     RecordsSection(records: records, calendar: Calendar.autoupdatingCurrent)
@@ -145,41 +148,15 @@ struct ProgressScreen: View {
     }
 
     private var stats: some View {
-        Group {
-            Section {
-                StatRow(stats: todayStats)
-            } header: {
-                Text("Today", bundle: .module)
-            }
-            Section {
-                StatRow(stats: [
-                    Stat(
-                        value: total.answered.formatted(), label: Text("Reviews", bundle: .module)),
-                    Stat(
-                        value: Percent.text(total.accuracy), label: Text("Correct", bundle: .module)
-                    ),
-                    Stat(value: Self.hours(total.seconds), label: Text("Hours", bundle: .module)),
-                    Stat(value: started.formatted(), label: Text("Words started", bundle: .module)),
-                ])
-            } header: {
-                Text("All time", bundle: .module)
-            }
+        Section {
+            PeriodTable(rows: [
+                PeriodNumbers(Text("Today", bundle: .module), today),
+                PeriodNumbers(Text("This week", bundle: .module), week),
+                PeriodNumbers(Text("This month", bundle: .module), month),
+                PeriodNumbers(
+                    Text("All time", bundle: .module), total: total, started: started),
+            ])
         }
-    }
-
-    private var todayStats: [Stat] {
-        var stats = [
-            Stat(value: (today?.total ?? 0).formatted(), label: Text("Reviews", bundle: .module)),
-            Stat(value: Percent.text(today?.accuracy), label: Text("Correct", bundle: .module)),
-            Stat(
-                value: ((today?.seconds ?? 0) / 60).formatted(),
-                label: Text("Minutes", bundle: .module)),
-        ]
-        if showStreaks {
-            stats.append(
-                Stat(value: streak.formatted(), label: Text("Days in a row", bundle: .module)))
-        }
-        return stats
     }
 
     private func reload() {
@@ -195,17 +172,15 @@ struct ProgressScreen: View {
         let earliest = [Progress.earliest(of: cards), all.first?.day].compactMap { $0 }.min()
         history = Progress.tallies(of: cards, from: earliest ?? now, to: now, calendar: calendar)
         records = ProgressRecords.of(days: history, calendar: calendar)
+        // The history runs to today, so its last week and month are this week and month.
+        week = Progress.rollUp(history, by: .weekOfYear, calendar: calendar).last
+        month = Progress.rollUp(history, by: .month, calendar: calendar).last
         let start = span.start(now: now, earliest: earliest, calendar: calendar)
         buckets = Progress.rollUp(
             Progress.tallies(of: cards, from: start, to: now, calendar: calendar),
             by: span.unit, calendar: calendar)
         snapshots = RankSnapshot.thinned(
             all.filter { $0.day >= start }, by: span.unit, calendar: calendar)
-    }
-
-    private static func hours(_ seconds: Int) -> String {
-        let hours = Double(seconds) / 3600
-        return hours < 10 ? String(format: "%.1f", hours) : Int(hours.rounded()).formatted()
     }
 }
 
@@ -223,33 +198,6 @@ extension ProgressSpan {
         case .year: return Text("Year", bundle: .module)
         case .all: return Text("All", bundle: .module)
         }
-    }
-}
-
-private struct Stat {
-    let value: String
-    let label: Text
-}
-
-/// Four numbers side by side, each over its name.
-private struct StatRow: View {
-    let stats: [Stat]
-
-    var body: some View {
-        HStack(alignment: .top) {
-            ForEach(Array(stats.enumerated()), id: \.offset) { _, stat in
-                VStack(spacing: 2) {
-                    FitNumber(stat.value, font: .title2.weight(.semibold))
-                    stat.label
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                }
-                .frame(maxWidth: .infinity)
-                .accessibilityElement(children: .combine)
-            }
-        }
-        .padding(.vertical, 4)
     }
 }
 

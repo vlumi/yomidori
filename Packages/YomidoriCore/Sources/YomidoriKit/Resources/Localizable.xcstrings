@@ -2271,6 +2271,16 @@
         }
       }
     },
+    "New words" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "始めた語"
+          }
+        }
+      }
+    },
     "Newest first" : {
       "localizations" : {
         "ja" : {
@@ -2567,6 +2577,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "名詞"
+          }
+        }
+      }
+    },
+    "Now %lld days in a row" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Now %lld day in a row"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Now %lld days in a row"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在%lld日連続"
           }
         }
       }
@@ -4155,6 +4193,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "元に戻せません。残しておきたいものがあれば、先にバックアップしてください。"
+          }
+        }
+      }
+    },
+    "This month" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今月"
+          }
+        }
+      }
+    },
+    "This week" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今週"
           }
         }
       }
