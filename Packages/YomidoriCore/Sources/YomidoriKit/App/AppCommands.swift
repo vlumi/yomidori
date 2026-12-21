@@ -1,5 +1,6 @@
 import Combine
 import SwiftUI
+import YomidoriCore
 
 /// What the menu bar, or a key held on an iPad, asks of the app: a tab by its key. Public,
 /// since the menus are the app target's; the root takes each request and clears it.
@@ -16,6 +17,9 @@ public final class AppCommands: ObservableObject {
     @Published var screenAsked: Screen?
     /// Bumped by ⌘[: the tab showing pops the screen on top of its stack.
     @Published public var backAsked = 0
+    /// Progress's Show these cards: the card list at one JLPT level, its other filters let
+    /// go. The root switches to Cards; the list takes the level and clears the ask.
+    @Published var levelAsked: JLPTFilter?
 
     private init() {}
 }
