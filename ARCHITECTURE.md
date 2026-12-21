@@ -338,7 +338,7 @@ has what remains.
   when it begins the same day as a shorter row (`Progress.periodsAddingDays`),
   as it holds the same days. Under each but all time, smaller and fainter, the
   period before it (yesterday, last week, last month) where that has anything
-  in it. A switch in the header turns the numbers into daily averages over
+  in it. A switch in the header, *Pace*, turns the numbers into daily averages over
   calendar days, a period under way's days so far, all time's from the first
   answer, with the share right for the wrong answers; there the week's and the
   month's numbers carry a small mark up or down against the period before

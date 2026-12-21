@@ -14,6 +14,8 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+- **Progress's daily averages are called Pace**: the switch reads Pace (ペース), as the table then shows the pace of each period, today's against the recent days'.
+
 ### build 65 — 2026-12-21
 
 - **Progress compares each period with the one before**: yesterday, last week and last month stand under today, this week and this month where they have anything in them, and a switch turns the table into daily averages, marked up or down against the period before. In totals the table counts the wrong answers; the share right moves to the daily averages.
