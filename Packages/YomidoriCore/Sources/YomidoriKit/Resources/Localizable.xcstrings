@@ -206,7 +206,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正解 %lld · もう一度 %lld"
+            "value" : "正解%lld · もう一度%lld"
           }
         }
       }
@@ -216,7 +216,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "その後にあと %lld 問"
+            "value" : "その後にあと%lld問"
           }
         }
       }
@@ -312,7 +312,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld 件を選択中"
+            "value" : "%lld件を選択中"
           }
         }
       }
@@ -350,7 +350,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "待機中 %lld"
+            "value" : "待機中%lld"
           }
         }
       }
@@ -438,7 +438,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "残した言葉はレッスンを待ちます。例文がつくまでは言葉だけで出題されます。例文はページで出会うか、カードで追加できます。"
+            "value" : "残した言葉はレッスンを待ちます。文がつくまでは言葉だけで出題されます。文はページで出会うか、カードで追加できます。"
           }
         }
       }
@@ -728,7 +728,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ランク %lld"
+            "value" : "ランク%lld"
           }
         }
       }
@@ -848,7 +848,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%2$lld 枚中 %1$lld 枚目"
+            "value" : "%2$lld枚中%1$lld枚目"
           }
         }
       }
@@ -1163,16 +1163,6 @@
         }
       }
     },
-    "Days in a row" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "連続日数"
-          }
-        }
-      }
-    },
     "Days in a row with a review, a lesson's practice included." : {
       "localizations" : {
         "ja" : {
@@ -1218,7 +1208,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "前の期間より下"
+            "value" : "前の期間より下がった"
           }
         }
       }
@@ -1308,7 +1298,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "いま期限"
+            "value" : "復習できます"
           }
         }
       }
@@ -1448,7 +1438,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "広げる・畳む"
+            "value" : "広げる・たたむ"
           }
         }
       }
@@ -1568,7 +1558,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld 枚のカードを忘れますか？"
+            "value" : "%lld枚のカードを忘れますか？"
           }
         }
       }
@@ -1596,7 +1586,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "調べた %lld 語の履歴をすべて消しますか？"
+            "value" : "調べた%lld語の履歴をすべて消しますか？"
           }
         }
       }
@@ -1606,7 +1596,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "調べた言葉をすべて忘れる"
+            "value" : "調べた言葉の履歴をすべて消す"
           }
         }
       }
@@ -1736,7 +1726,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ランク %lld からランク %lld へ"
+            "value" : "ランク%1$lldからランク%2$lldへ"
           }
         }
       }
@@ -1851,16 +1841,6 @@
         }
       }
     },
-    "Hours" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "時間"
-          }
-        }
-      }
-    },
     "How pitch is drawn" : {
       "localizations" : {
         "ja" : {
@@ -1946,7 +1926,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "文と回答もいっしょに消えます。"
+            "value" : "文と回答も一緒に消えます。"
           }
         }
       }
@@ -1977,6 +1957,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Electronic Dictionary Research and Development GroupのJMdict、漢字と筆順のKANJIDIC2・KRADFILE・KanjiVG、Uros O.によるKanjiumのアクセントデータ、Jonathan WallerのリストによるJLPTレベル、MeCabとIPADic、Mecab-Swift。各ライセンスは中にあります。"
+          }
+        }
+      }
+    },
+    "Kana or kanji finds words that start so; anything else searches the English meanings." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "かなや漢字は、その文字で始まる言葉を探します。それ以外は英語の意味から探します。"
           }
         }
       }
@@ -2176,7 +2166,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Live Text"
+            "value" : "テキスト認識表示"
           }
         }
       }
@@ -2186,7 +2176,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "この端末では Live Text を使えません。"
+            "value" : "この端末ではテキスト認識表示を使えません。"
           }
         }
       }
@@ -2406,7 +2396,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "これから %lld 日間"
+            "value" : "これから%lld日間"
           }
         }
       }
@@ -2456,7 +2446,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "カードはまだありません。ページの下の言葉をタップして残してください。"
+            "value" : "カードはまだありません。ページの下の言葉をタップして、残しておきましょう。"
           }
         }
       }
@@ -4302,7 +4292,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "同じ言葉の別の読みのカードです。統合すると、このカードの文と答えがそちらに移り、このカードは消えます。"
+            "value" : "同じ言葉の別の読みのカードです。統合すると、このカードの文と回答がそちらに移り、このカードは消えます。"
           }
         }
       }
@@ -4312,7 +4302,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "復習で正解できる割合の目安です。95 % にすると、それぞれの言葉が 90 % のときの約二倍の頻度で出てきます。次の回答から、この端末に反映されます。"
+            "value" : "復習で正解できる割合の目安です。95% にすると、それぞれの言葉が 90% のときの約二倍の頻度で出てきます。次の回答から、この端末に反映されます。"
           }
         }
       }
@@ -4552,7 +4542,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "前の期間より上"
+            "value" : "前の期間より上がった"
           }
         }
       }
@@ -4762,7 +4752,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "カード、表紙つきのコレクション、調べた言葉の履歴を一つのファイルにして、好きな場所に保存できます。復元はバックアップの内容をここに加えるだけで、何も消しません。"
+            "value" : "カード、表紙付きのコレクション、調べた言葉の履歴を一つのファイルにして、好きな場所に保存できます。復元はバックアップの内容をここに加えるだけで、何も消しません。"
           }
         }
       }
