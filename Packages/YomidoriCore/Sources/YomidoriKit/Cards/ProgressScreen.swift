@@ -3,7 +3,8 @@ import SwiftUI
 import YomidoriCore
 import YomidoriDictionary
 
-/// The reviewing done: today, this week, this month and all time in one table of numbers,
+/// The reviewing done: today, this week, this month and all time in one table of numbers
+/// (a week or month begun with a shorter period left out, as it holds the same days),
 /// the days studied over the last year,
 /// the longest streaks, the records and the cards' words by JLPT level, and then over a chosen span the answers right and
 /// wrong, the ranks as they stood, the time spent, and the words started. A finger on a
@@ -17,6 +18,8 @@ struct ProgressScreen: View {
     @State private var today: DayTally?
     @State private var week: DayTally?
     @State private var month: DayTally?
+    /// This week and this month, each unless it holds the same days as a row above it.
+    @State private var periods: [Calendar.Component] = [.weekOfYear, .month]
     @State private var buckets: [DayTally] = []
     @State private var snapshots: [RankSnapshot] = []
     @State private var streak = 0
@@ -156,13 +159,16 @@ struct ProgressScreen: View {
 
     private var stats: some View {
         Section {
-            PeriodTable(rows: [
-                PeriodNumbers(Text("Today", bundle: .module), today),
-                PeriodNumbers(Text("This week", bundle: .module), week),
-                PeriodNumbers(Text("This month", bundle: .module), month),
-                PeriodNumbers(
-                    Text("All time", bundle: .module), total: total, started: started),
-            ])
+            PeriodTable(
+                rows: [PeriodNumbers(Text("Today", bundle: .module), today)]
+                    + (periods.contains(.weekOfYear)
+                        ? [PeriodNumbers(Text("This week", bundle: .module), week)] : [])
+                    + (periods.contains(.month)
+                        ? [PeriodNumbers(Text("This month", bundle: .module), month)] : [])
+                    + [
+                        PeriodNumbers(
+                            Text("All time", bundle: .module), total: total, started: started)
+                    ])
         }
     }
 
@@ -182,6 +188,7 @@ struct ProgressScreen: View {
         // The history runs to today, so its last week and month are this week and month.
         week = Progress.rollUp(history, by: .weekOfYear, calendar: calendar).last
         month = Progress.rollUp(history, by: .month, calendar: calendar).last
+        periods = Progress.periodsAddingDays([.weekOfYear, .month], at: now, calendar: calendar)
         let start = span.start(now: now, earliest: earliest, calendar: calendar)
         buckets = Progress.rollUp(
             Progress.tallies(of: cards, from: start, to: now, calendar: calendar),
