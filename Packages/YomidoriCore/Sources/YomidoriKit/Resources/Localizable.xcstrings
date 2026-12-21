@@ -1548,7 +1548,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "忘れる"
+            "value" : "消す"
           }
         }
       }
@@ -1558,7 +1558,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld枚のカードを忘れますか？"
+            "value" : "%lld枚のカードを消しますか？"
           }
         }
       }
@@ -1606,7 +1606,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "カードを忘れる（⌘⌫）"
+            "value" : "カードを消す（⌘⌫）"
           }
         }
       }
@@ -1616,7 +1616,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "カードを忘れる"
+            "value" : "カードを消す"
           }
         }
       }
@@ -1626,7 +1626,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このカードを忘れる"
+            "value" : "このカードを消す"
           }
         }
       }
@@ -1636,7 +1636,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このカードを忘れますか？"
+            "value" : "このカードを消しますか？"
           }
         }
       }
@@ -1656,7 +1656,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "忘れる…"
+            "value" : "消す…"
           }
         }
       }
