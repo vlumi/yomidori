@@ -78,6 +78,21 @@ public enum Progress {
         return byDay.values.sorted { $0.day < $1.day }
     }
 
+    /// Of the periods running to `now` (shortest first, as `.weekOfYear` and `.month`), those
+    /// that add days to today and to every one kept before them: a week begun today, or a
+    /// month begun the day this week did, holds the same days and says nothing more.
+    public static func periodsAddingDays(
+        _ components: [Calendar.Component], at now: Date, calendar: Calendar = .current
+    ) -> [Calendar.Component] {
+        var starts: Set<Date> = [calendar.startOfDay(for: now)]
+        return components.filter { component in
+            guard let start = calendar.dateInterval(of: component, for: now)?.start else {
+                return false
+            }
+            return starts.insert(start).inserted
+        }
+    }
+
     /// The days summed into weeks or months (`component` is `.weekOfYear` or `.month`), each
     /// under the start of its period; `.day` gives the days back as they are.
     public static func rollUp(

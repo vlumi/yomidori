@@ -15,6 +15,7 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 ### Unreleased (next build)
 
 - **A meaning missed in a review shows whole**: its senses wrap to as many lines as they need, where they were cut to one line each while the sentence above had room to spare; a list longer than the screen scrolls, with a few lines of the sentence kept in sight.
+- **Progress leaves out a period that repeats the row above it**: on the week's first day this week is today, and a month begun the day this week did is this week, so neither gets a row of its own then.
 
 ### build 63 — 2026-12-19
 

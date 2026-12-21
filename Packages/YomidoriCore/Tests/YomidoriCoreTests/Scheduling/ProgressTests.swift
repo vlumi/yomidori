@@ -205,4 +205,23 @@ final class ProgressTests: XCTestCase {
         XCTAssertTrue(overdue.slots[2].contains(noon(12)))
         XCTAssertFalse(overdue.slots[1].contains(noon(12)))
     }
+
+    func testAWeekOrMonthBegunWithAShorterPeriodIsLeftOut() {
+        var monday = calendar
+        monday.firstWeekday = 2
+        // June 1, 2026 is a Monday.
+        func june(_ day: Int) -> Date {
+            calendar.date(from: DateComponents(year: 2026, month: 6, day: day, hour: 12))!
+        }
+        let both: [Calendar.Component] = [.weekOfYear, .month]
+        func kept(_ day: Int, _ calendar: Calendar) -> [Calendar.Component] {
+            Progress.periodsAddingDays(both, at: june(day), calendar: calendar)
+        }
+        XCTAssertEqual(kept(1, monday), [], "Monday the 1st: the week and the month are today")
+        XCTAssertEqual(kept(3, monday), [.weekOfYear], "the month began with this week")
+        XCTAssertEqual(kept(8, monday), [.month], "a Monday: the week is today")
+        XCTAssertEqual(kept(10, monday), both)
+        // A week from Sunday began the day before the month did.
+        XCTAssertEqual(kept(1, calendar), [.weekOfYear])
+    }
 }
