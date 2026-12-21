@@ -14,7 +14,9 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+- **Japanese reads more evenly**: Live Text goes by its Japanese name, テキスト認識表示, as in the system; numbers sit against their counters (3枚中1枚目, 5件を選択中); a card's next review reads 復習できます once it is due; a card's sentences are 文 everywhere, and clearing the words looked up is 消す everywhere. The Mac dictionary's hint under an empty search is in Japanese, where it was in English.
 - **Progress's daily averages are called Pace**: the switch reads Pace (ペース), as the table then shows the pace of each period, today's against the recent days'.
+- **The dictionary refreshed** to JMdict, KANJIDIC2 and KRADFILE as of 21 December 2026, some four hundred entries more, with pitch estimates for the new words.
 
 ### build 65 — 2026-12-21
 
