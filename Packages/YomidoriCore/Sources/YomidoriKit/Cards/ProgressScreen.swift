@@ -4,7 +4,8 @@ import YomidoriCore
 import YomidoriDictionary
 
 /// The reviewing done: today, this week, this month and all time in one table of numbers
-/// (a week or month begun with a shorter period left out, as it holds the same days),
+/// (a week or month begun with a shorter period left out, as it holds the same days), each
+/// with the period before it, as totals or daily averages,
 /// the days studied over the last year,
 /// the longest streaks, the records and the cards' words by JLPT level, and then over a chosen span the answers right and
 /// wrong, the ranks as they stood, the time spent, and the words started. A finger on a
@@ -15,16 +16,13 @@ struct ProgressScreen: View {
     @AppStorage(SettingsKey.studyTimeCumulative) private var timeAddedUp = false
     @State private var span: ProgressSpan = .fourWeeks
     @State private var question: Question?
-    @State private var today: DayTally?
-    @State private var week: DayTally?
-    @State private var month: DayTally?
-    /// This week and this month, each unless it holds the same days as a row above it.
-    @State private var periods: [Calendar.Component] = [.weekOfYear, .month]
+    @State private var periodRows: [PeriodRow] = []
+    /// The table's daily averages rather than its totals.
+    @AppStorage(SettingsKey.progressPerDay) private var perDay = false
     @State private var buckets: [DayTally] = []
     @State private var snapshots: [RankSnapshot] = []
     @State private var streak = 0
     @State private var total = Progress.Total()
-    @State private var started = 0
     @State private var streaks: [Streak] = []
     @State private var history: [DayTally] = []
     @State private var records = ProgressRecords()
@@ -159,16 +157,22 @@ struct ProgressScreen: View {
 
     private var stats: some View {
         Section {
-            PeriodTable(
-                rows: [PeriodNumbers(Text("Today", bundle: .module), today)]
-                    + (periods.contains(.weekOfYear)
-                        ? [PeriodNumbers(Text("This week", bundle: .module), week)] : [])
-                    + (periods.contains(.month)
-                        ? [PeriodNumbers(Text("This month", bundle: .module), month)] : [])
-                    + [
-                        PeriodNumbers(
-                            Text("All time", bundle: .module), total: total, started: started)
-                    ])
+            PeriodTable(rows: periodRows, perDay: perDay)
+        } header: {
+            HStack {
+                Text("Summary", bundle: .module)
+                Spacer()
+                Picker(selection: $perDay) {
+                    Text("Totals", bundle: .module).tag(false)
+                    Text("Daily average", bundle: .module).tag(true)
+                } label: {
+                    Text("Numbers", bundle: .module)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .controlSize(.mini)
+                .fixedSize()
+            }
         }
     }
 
@@ -176,19 +180,17 @@ struct ProgressScreen: View {
         let cards = Cards.store?.cards() ?? []
         let calendar = Calendar.autoupdatingCurrent
         let now = Date()
-        today = Progress.tallies(of: cards, from: now, to: now, calendar: calendar).first
         streak = Progress.streak(of: cards, at: now, calendar: calendar)
         total = Progress.total(of: cards)
-        started = cards.filter { $0.started != nil }.count
         streaks = Array(Records.streaks(of: cards, calendar: calendar).prefix(5))
         let all = RankHistory.replay(cards, through: now, calendar: calendar)
         let earliest = [Progress.earliest(of: cards), all.first?.day].compactMap { $0 }.min()
         history = Progress.tallies(of: cards, from: earliest ?? now, to: now, calendar: calendar)
         records = ProgressRecords.of(days: history, calendar: calendar)
-        // The history runs to today, so its last week and month are this week and month.
-        week = Progress.rollUp(history, by: .weekOfYear, calendar: calendar).last
-        month = Progress.rollUp(history, by: .month, calendar: calendar).last
-        periods = Progress.periodsAddingDays([.weekOfYear, .month], at: now, calendar: calendar)
+        let allTime = PeriodSum.allTime(
+            total, started: cards.filter { $0.started != nil }.count,
+            since: Progress.earliest(of: cards), at: now, calendar: calendar)
+        periodRows = PeriodRow.rows(history: history, allTime: allTime, at: now, calendar: calendar)
         let start = span.start(now: now, earliest: earliest, calendar: calendar)
         buckets = Progress.rollUp(
             Progress.tallies(of: cards, from: start, to: now, calendar: calendar),
