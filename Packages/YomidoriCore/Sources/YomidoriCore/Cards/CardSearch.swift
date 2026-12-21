@@ -4,11 +4,21 @@ import Foundation
 /// headword, kanji in its headword, or part of one of its meanings, case and accents aside.
 public enum CardSearch {
     public static func matches(_ card: Card, _ query: String, meanings: [String]) -> Bool {
+        matches(words: [card.headword, card.reading], meanings: meanings, query)
+    }
+
+    /// A dictionary entry found the same way, by any of its kanji forms and readings and
+    /// any of its glosses.
+    public static func matches(_ entry: DictionaryEntry, _ query: String) -> Bool {
+        matches(
+            words: entry.kanji + entry.readings, meanings: entry.senses.flatMap(\.glosses), query)
+    }
+
+    private static func matches(words: [String], meanings: [String], _ query: String) -> Bool {
         let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !typed.isEmpty else { return true }
         let kana = Kana.hiragana(typed)
-        if Kana.hiragana(card.headword).contains(kana) || Kana.hiragana(card.reading).contains(kana)
-        {
+        if words.contains(where: { Kana.hiragana($0).contains(kana) }) {
             return true
         }
         return meanings.contains {

@@ -31,6 +31,9 @@ public struct JLPTCoverage: Equatable, Sendable {
     public var listed: [Int: Int] = [:]
     /// The cards on no list, by rank.
     public var unlisted: [Rank: Int] = [:]
+    /// The list's words with a card at each level, by entry id: two cards of one word (街
+    /// read まち and がい) are one word of the list.
+    public var keptEntries: [Int: Set<Int>] = [:]
 
     public init(
         kept: [Int: [Rank: Int]] = [:], listed: [Int: Int] = [:], unlisted: [Rank: Int] = [:]
@@ -40,13 +43,27 @@ public struct JLPTCoverage: Equatable, Sendable {
         self.unlisted = unlisted
     }
 
-    /// The cards, each with its level (nil for a word on no list) and its rank, against the
-    /// lists' sizes.
-    public static func of(cards: [(level: Int?, rank: Rank)], listed: [Int: Int]) -> JLPTCoverage {
+    /// A card as the coverage counts it: its dictionary entry, its level (nil for a word on
+    /// no list) and its rank.
+    public struct Counted: Sendable {
+        public let entry: Int?
+        public let level: Int?
+        public let rank: Rank
+
+        public init(entry: Int?, level: Int?, rank: Rank) {
+            self.entry = entry
+            self.level = level
+            self.rank = rank
+        }
+    }
+
+    /// The cards against the lists' sizes.
+    public static func of(cards: [Counted], listed: [Int: Int]) -> JLPTCoverage {
         var coverage = JLPTCoverage(listed: listed)
         for card in cards {
             if let level = card.level {
                 coverage.kept[level, default: [:]][card.rank, default: 0] += 1
+                if let entry = card.entry { coverage.keptEntries[level, default: []].insert(entry) }
             } else {
                 coverage.unlisted[card.rank, default: 0] += 1
             }
@@ -67,6 +84,20 @@ public struct JLPTCoverage: Equatable, Sendable {
     /// How many of them are started: hatched or further, neither waiting nor shelved.
     public func started(at level: Int?) -> Int {
         ranks(at: level).filter { $0.key >= .hatchling }.values.reduce(0, +)
+    }
+
+    /// How many of a level's words have no card yet.
+    public func unkept(at level: Int) -> Int {
+        max((listed[level] ?? 0) - (keptEntries[level]?.count ?? 0), 0)
+    }
+
+    /// The words of a level's list without a card: neither a card's entry nor a card's word
+    /// (a card kept before its entry's id was, or by another reading's spelling). In the
+    /// list's order.
+    public static func unkept(
+        _ listed: [DictionaryEntry], entries: Set<Int>, words: Set<String>
+    ) -> [DictionaryEntry] {
+        listed.filter { !entries.contains($0.id) && !words.contains($0.wordKey) }
     }
 
     /// The most cards any one level has, the scale when the bars are drawn against the cards.

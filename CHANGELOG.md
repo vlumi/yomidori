@@ -14,6 +14,8 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+- **The words of a JLPT level not kept yet**: an opened level in Progress lists the words of its list you have no card for, common words first, to search through and keep one by one or several at once with Select (picking rows on the Mac). A word kept this way waits for a lesson with no sentence, asked by the word alone until a page or Add a sentence gives it one.
+
 ### build 64 — 2026-12-21
 
 - **JLPT levels open to their ranks**: a tap on a level shows its cards by rank, how much of its list is started, and Show these cards, which opens the card list at that level. The words on no list have their bar too, and against your cards every bar is its own level's mix, counted as started over cards (194 / 920), so a level of a dozen cards reads as well as the rest.

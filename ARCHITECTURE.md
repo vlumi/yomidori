@@ -347,7 +347,15 @@ has what remains.
   hundred. A tap opens a level to its ranks' dots and counts, how much of its
   list is started, and Show these cards, which asks the root for the Cards tab
   (`AppCommands.levelAsked`) and the list for that level by rank, its other
-  filters let go. A dictionary query per card, off the main thread. Its span is
+  filters let go. A level of a list also opens to its words not kept yet
+  (`JLPTUnkeptView`, `Screen.unkept`), counted by entry so two cards of one word
+  are one word of the list (`JLPTCoverage.unkept`): the level's entries
+  (`JMdict.entries(atJLPTLevel:)`, common first and then by reading) less those
+  with a card's entry id or a card's word, searched as the card list is
+  (`CardSearch`), each opening as a search result does and kept by its button,
+  or several picked and kept in one write (`FileCardStore.keep(_:at:collection:)`),
+  each a waiting card with no sentence as the dictionary's Keep makes. A
+  dictionary query per card, off the main thread. Its span is
   four weeks by day, three months by week, or a year or everything by month
   (`Progress.rollUp`, `RankSnapshot.thinned`), and a finger on a chart puts
   that period's numbers in the caption above it, as the rank chart does. Ahead

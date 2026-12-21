@@ -70,6 +70,22 @@ public final class JMdict: WordDictionary {
         }
     }
 
+    /// The words of a JLPT level's list, 5 for N5 to 1 for N1: common words first, then by
+    /// reading as hiragana. None for a database built before the levels.
+    public func entries(atJLPTLevel level: Int) -> [DictionaryEntry] {
+        let entries: [DictionaryEntry] = queue.sync {
+            guard hasJLPT else { return [] }
+            return rows("SELECT id FROM entry WHERE jlpt = ?1", bind: String(level))
+                .compactMap { Int($0[0]) }
+                .map(entry(id:))
+        }
+        return entries.sorted {
+            $0.common != $1.common
+                ? $0.common
+                : ($0.hiraganaReading, $0.id) < ($1.hiraganaReading, $1.id)
+        }
+    }
+
     /// Through the kanji and reading indexes, not a join with OR across them, which scans
     /// every entry: a tenth of a second per word, thousands of words to a page.
     /// The entries spelled exactly so; where there are none, those spelled so in modern

@@ -6,8 +6,8 @@ import YomidoriCore
 /// the waiting and shelved last. Against the lists, a level's bar is drawn against its
 /// whole list and counts its cards; against the cards, every bar is its own cards' mix and
 /// counts the started among them, so a level of a dozen cards reads as well as one of nine
-/// hundred. A tap opens a level to its ranks and the way to its cards. Numbers to see by,
-/// not a goal: no list is official.
+/// hundred. A tap opens a level to its ranks, the way to its cards and the way to the words
+/// of its list not kept yet. Numbers to see by, not a goal: no list is official.
 struct JLPTSection: View {
     let coverage: JLPTCoverage
     /// The bars against the cards, not the lists.
@@ -141,6 +141,26 @@ struct JLPTSection: View {
             }
             .padding(.leading, 12)
         }
+        if let level, coverage.unkept(at: level) > 0 {
+            unkept(level)
+        }
+    }
+
+    /// The way to the words of a level's list with no card yet, with how many there are.
+    private func unkept(_ level: Int) -> some View {
+        NavigationLink(value: Screen.unkept(level)) {
+            LabeledContent {
+                Text(verbatim: coverage.unkept(at: level).formatted())
+                    .monospacedDigit()
+            } label: {
+                Label {
+                    Text("Not kept yet", bundle: .module)
+                } icon: {
+                    Image(systemName: "plus.rectangle.on.rectangle")
+                }
+            }
+        }
+        .padding(.leading, 12)
     }
 
     private func legend(_ shown: [Rank], _ ranks: [Rank: Int]) -> some View {

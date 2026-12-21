@@ -13,6 +13,20 @@ public protocol CardStore {
     func update(_ card: Card) throws
 }
 
+/// A word to keep with no sentence: its headword, the reading it is filed under and its
+/// dictionary entry.
+public struct NewWord: Sendable {
+    public let headword: String
+    public let reading: String
+    public let entryID: Int?
+
+    public init(headword: String, reading: String, entryID: Int?) {
+        self.headword = headword
+        self.reading = reading
+        self.entryID = entryID
+    }
+}
+
 public struct ReviewItem: Hashable, Sendable {
     public let card: Card
     public let question: Question
@@ -124,6 +138,33 @@ public final class FileCardStore: CardStore {
             }
             if let collection { cards[index].add(to: collection) }
             return cards[index]
+        }
+    }
+
+    /// Many words kept in one write, as picked from a level's list: each one not kept yet
+    /// becomes a waiting card with no sentence, its entry's id on it; the number kept.
+    @discardableResult
+    public func keep(
+        _ words: [NewWord], at date: Date, collection: UUID?
+    ) throws -> Int {
+        try file.write { cards in
+            var kept = 0
+            var known = Set(cards.map(\.wordKey))
+            for word in words
+            where known.insert(WordKey.of(headword: word.headword, reading: word.reading)).inserted
+            {
+                var card = Card(
+                    headword: word.headword, reading: word.reading, entryID: word.entryID,
+                    sightings: [
+                        Sighting(
+                            sentence: "", surface: word.headword, offset: 0, source: nil,
+                            date: date)
+                    ], created: date)
+                if let collection { card.add(to: collection) }
+                cards.append(card)
+                kept += 1
+            }
+            return kept
         }
     }
 
