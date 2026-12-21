@@ -10,13 +10,17 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 **One bullet, one line — no hard wrapping.** Editors soft-wrap and rendered Markdown ignores the line breaks, while hard wraps make an edited entry re-flow into a diff nobody can read. **Order the unreleased list by what a reader notices**, not by merge order, and fold entries that tell one story into one bullet.
 
-## v1.0.7
+## v1.0.8
 
 ### Unreleased (next build)
+
+### build 64 — 2026-12-21
 
 - **JLPT levels open to their ranks**: a tap on a level shows its cards by rank, how much of its list is started, and Show these cards, which opens the card list at that level. The words on no list have their bar too, and against your cards every bar is its own level's mix, counted as started over cards (194 / 920), so a level of a dozen cards reads as well as the rest.
 - **A meaning missed in a review shows whole**: its senses wrap to as many lines as they need, where they were cut to one line each while the sentence above had room to spare; a list longer than the screen scrolls, with a few lines of the sentence kept in sight.
 - **Progress leaves out a period that repeats the row above it**: on the week's first day this week is today, and a month begun the day this week did is this week, so neither gets a row of its own then.
+
+## v1.0.7
 
 ### build 63 — 2026-12-19
 
