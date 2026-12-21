@@ -334,7 +334,9 @@ has what remains.
   table (`PeriodTable`): today, this week, this month and all time, a row each,
   under one row of column names for the reviews, the share right, the time and
   the words started; the week and the month are the calendar's, the last of
-  the daily history rolled up, as the charts' bars are. The streak going on
+  the daily history rolled up, as the charts' bars are, and either is left out
+  when it begins the same day as a shorter row (`Progress.periodsAddingDays`),
+  as it holds the same days. The streak going on
   stands in the Streaks section's header. After the records the cards' words
   are counted by JLPT level and rank (`JLPTCoverage` in Core, `JLPTSection` in
   Kit): at each level a thin bar of its cards in their ranks' colors, the most
