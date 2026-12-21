@@ -126,6 +126,11 @@ public struct AppRoot: View {
             tab = asked
             AppCommands.shared.requestedTab = nil
         }
+        .onReceive(AppCommands.shared.$levelAsked.compactMap { $0 }) { _ in
+            tab = .cards
+            // As a tap on the tab: back to the list, if a card was open over it.
+            taps.tapped(.cards)
+        }
         .onReceive(AppCommands.shared.$screenAsked.compactMap { $0 }) { screen in
             tab = .study
             taps.open(screen, in: .study)

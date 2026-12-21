@@ -7,10 +7,10 @@ import YomidoriDictionary
 /// collections themselves. Several can be picked at once and put in a collection or taken
 /// out of one together: on the phone through *Select*, on the Mac by picking several rows.
 struct CardsView: View {
-    @State private var cards: [Card] = []
+    @State var cards: [Card] = []
     /// What is typed into the search: kana, kanji or English, matched by `CardSearch`.
     @State private var query = ""
-    @State private var collections: [Collection] = []
+    @State var collections: [Collection] = []
     @AppStorage(SettingsKey.cardSort) private var sort: CardSort = .rank
     @AppStorage(SettingsKey.cardWordClass) private var wordClassName = ""
     /// The kind of word shown; nil for every kind. Kept as its name, so the default is a
@@ -33,16 +33,16 @@ struct CardsView: View {
     @State private var unfiled = false
     /// The cards picked: on the Mac the selection, one card or several; on the phone the
     /// ones ticked while selecting.
-    @State private var picked: Set<UUID> = []
+    @State var picked: Set<UUID> = []
 
     /// The card opened in a split's detail column, over whatever was pushed there.
-    @State private var detailPath = NavigationPath()
+    @State var detailPath = NavigationPath()
     /// How deep the detail's stack stood when it last said: a pop empties the list's
     /// selection on its way out, before the stack reports the pop, and that selection is
     /// put back, or the reader came back to no card at all.
-    @State private var detailDepth = 0
+    @State var detailDepth = 0
     /// The selection as it last stood, for the frame a pop empties it.
-    @State private var pickedBefore: Set<UUID> = []
+    @State var pickedBefore: Set<UUID> = []
     @EnvironmentObject private var taps: TabTaps
 
     var body: some View {
@@ -255,6 +255,7 @@ struct CardsView: View {
             }
         }
         .onReceive(Cards.changes(of: [.card, .collection])) { _ in reload() }
+        .onReceive(AppCommands.shared.$levelAsked.compactMap { $0 }, perform: show)
     }
     #endif
 
@@ -324,31 +325,10 @@ struct CardsView: View {
         .onReceive(AppCommands.shared.$backAsked.dropFirst()) { _ in back() }
         .onAppear(perform: reload)
         .onReceive(Cards.changes(of: [.card, .collection])) { _ in reload() }
+        .onReceive(AppCommands.shared.$levelAsked.compactMap { $0 }, perform: show)
     }
 
     #endif
-
-    /// What the detail shows: the cards picked — or, for the one frame in which a pop has
-    /// emptied the selection and the stack has not yet said so, the cards picked before,
-    /// so the card stays put, scrolled as it was, rather than going and coming back.
-    private var shownSelection: Set<UUID> {
-        picked.isEmpty && detailPath.isEmpty && detailDepth > 0 ? pickedBefore : picked
-    }
-
-    @ViewBuilder private var detail: some View {
-        let picked = shownSelection
-        if picked.count == 1, let card = cards.first(where: { picked.contains($0.id) }) {
-            CardView(card: card).id(card.id).columnTitle()
-        } else if picked.count > 1 {
-            CardsBatch(picked: $picked, cards: cards, collections: collections)
-                .frame(maxWidth: 360)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-        } else {
-            Text("Select a card.", bundle: .module)
-                .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-    }
 
     private var collectionsLabel: some View {
         Label {
@@ -368,19 +348,18 @@ extension CardsView {
         detailPath.removeLast()
     }
 
-    /// A card chosen: the stack shows it, over whatever was pushed. A selection emptied by
-    /// the stack's own pop — the path already empty, its last word still a depth — is the
-    /// reader's card still, and stays.
-    private func cardChosen(from old: Set<UUID>, to new: Set<UUID>) {
-        if new.isEmpty, !old.isEmpty, detailPath.isEmpty, detailDepth > 0 {
-            picked = old
-            return
-        }
-        pickedBefore = new
-        detailPath = NavigationPath()
+    /// Progress's Show these cards: every card of one level, by rank and none folded away,
+    /// whatever collection, kind of word or search the list was left on.
+    private func show(_ asked: JLPTFilter) {
+        level = asked
+        sort = .rank
+        wordClassName = ""
+        chosen = []
+        unfiled = false
+        query = ""
+        folded = []
+        AppCommands.shared.levelAsked = nil
     }
-
-    /// A split's detail: the one card picked, what is done to several, or a word to pick one.
 
     func reload() {
         cards = (Cards.store?.cards() ?? []).sorted { $0.created > $1.created }

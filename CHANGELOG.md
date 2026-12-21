@@ -14,6 +14,7 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+- **JLPT levels open to their ranks**: a tap on a level shows its cards by rank, how much of its list is started, and Show these cards, which opens the card list at that level. The words on no list have their bar too, and against your cards every bar is its own level's mix, counted as started over cards (194 / 920), so a level of a dozen cards reads as well as the rest.
 - **A meaning missed in a review shows whole**: its senses wrap to as many lines as they need, where they were cut to one line each while the sentence above had room to spare; a list longer than the screen scrolls, with a few lines of the sentence kept in sight.
 
 ### build 63 — 2026-12-19

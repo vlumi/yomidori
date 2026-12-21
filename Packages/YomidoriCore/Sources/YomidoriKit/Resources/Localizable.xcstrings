@@ -1,16 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "%@ of %@ started" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%2$@枚中%1$@枚学習中"
-          }
-        }
-      }
-    },
     "%@ so far" : {
       "localizations" : {
         "ja" : {
@@ -1303,12 +1293,12 @@
         }
       }
     },
-    "Each level's cards in their ranks' colors, the most grown first, waiting and shelved in gray. The levels are Jonathan Waller's estimate; the test publishes no lists." : {
+    "Each level's cards in their ranks' colors, the most grown first, waiting and shelved in gray, and how many of them are started. The levels are Jonathan Waller's estimate; the test publishes no lists." : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "各レベルのカードをランクの色で、育ったものから順に。待機中と保留はグレー。レベルは Jonathan Waller による推定で、試験の公式リストはありません。"
+            "value" : "各レベルのカードをランクの色で、育ったものから順に。待機中と棚上げはグレー。数字は学習中の枚数と全体の枚数です。レベルは Jonathan Waller による推定で、試験の公式リストはありません。"
           }
         }
       }
@@ -2669,6 +2659,16 @@
         }
       }
     },
+    "Of the list, started" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リストのうち学習中"
+          }
+        }
+      }
+    },
     "Of your cards" : {
       "localizations" : {
         "ja" : {
@@ -3619,6 +3619,16 @@
         }
       }
     },
+    "Show these cards" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらのカードを見る"
+          }
+        }
+      }
+    },
     "Shows when the app is next opened." : {
       "localizations" : {
         "ja" : {
@@ -4407,6 +4417,16 @@
         }
       }
     },
+    "Unlisted" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リスト外"
+          }
+        }
+      }
+    },
     "Up to date" : {
       "localizations" : {
         "ja" : {
@@ -4583,6 +4603,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ヨミドリのバックアップ"
+          }
+        }
+      }
+    },
+    "Your cards at each level against the level's list, in their ranks' colors, the most grown first, waiting and shelved in gray. The levels are Jonathan Waller's estimate; the test publishes no lists." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "各レベルのリストに対する自分のカードを、ランクの色で育ったものから順に。待機中と棚上げはグレー。レベルは Jonathan Waller による推定で、試験の公式リストはありません。"
           }
         }
       }
