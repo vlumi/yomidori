@@ -129,6 +129,8 @@ struct ReviewView: View {
                 // indicator runs along the screen's edge rather than over the chips.
                 .padding(.horizontal, 24)
             }
+            // A few lines of the sentence stay in sight however long the answer shown.
+            .frame(minHeight: revealed ? 96 : 0)
             if !choicesScroll {
                 // Which question this is and how many remain, right above the answer.
                 VStack(alignment: .leading, spacing: 20) {
@@ -140,6 +142,10 @@ struct ReviewView: View {
                     }
                 }
                 .padding(.horizontal, 24)
+                // The answer takes the room it needs first and the question scrolls in
+                // what is left, so a meaning missed isn't cut to a line while the
+                // question has room to spare.
+                .layoutPriority(1)
             }
             #if os(macOS)
             Spacer(minLength: 0)
@@ -205,10 +211,11 @@ struct ReviewView: View {
     /// the meaning given away.
     @ViewBuilder private func answered(_ item: ReviewItem) -> some View {
         missLine(item)
-        switch item.question {
-        case .reading: ReadingBack(card: item.card)
-        case .meaning: MeaningBack(card: item.card)
-        case .pitch: PitchBack(card: item.card, accents: Cards.accents(of: item.card))
+        // Whole where it fits; a meaning longer than the screen scrolls rather than
+        // pushing the buttons off it.
+        ViewThatFits(in: .vertical) {
+            back(item)
+            ScrollView { back(item) }.scrollBounceBehavior(.basedOnSize)
         }
         VStack(spacing: 12) {
             Button {
@@ -241,29 +248,6 @@ struct ReviewView: View {
             .help(Text("Back to waiting (⌘⌫)", bundle: .module))
         }
         .controlSize(.large)
-    }
-
-    /// A reading typed wrong is shown against the right one, kana by kana; a meaning
-    /// typed wrong is just said, since the glosses are many.
-    @ViewBuilder private func missLine(_ item: ReviewItem) -> some View {
-        if let typed, item.question == .reading {
-            TypedAgainst(typed: typed, answer: item.card.reading)
-                .accessibilityFocused($verdictFocused)
-        } else {
-            HStack(spacing: 8) {
-                Image(systemName: "xmark.circle")
-                    .accessibilityHidden(true)
-                if let typed {
-                    Text("Not quite. You typed \(typed).", bundle: .module)
-                } else {
-                    Text("Not answered", bundle: .module)
-                }
-            }
-            .font(.callout)
-            .foregroundStyle(.secondary)
-            .accessibilityElement(children: .combine)
-            .accessibilityFocused($verdictFocused)
-        }
     }
 
     private func check(_ item: ReviewItem) {
@@ -363,6 +347,37 @@ struct ReviewView: View {
 }
 
 extension ReviewView {
+    /// A reading typed wrong is shown against the right one, kana by kana; a meaning
+    /// typed wrong is just said, since the glosses are many.
+    @ViewBuilder private func missLine(_ item: ReviewItem) -> some View {
+        if let typed, item.question == .reading {
+            TypedAgainst(typed: typed, answer: item.card.reading)
+                .accessibilityFocused($verdictFocused)
+        } else {
+            HStack(spacing: 8) {
+                Image(systemName: "xmark.circle")
+                    .accessibilityHidden(true)
+                if let typed {
+                    Text("Not quite. You typed \(typed).", bundle: .module)
+                } else {
+                    Text("Not answered", bundle: .module)
+                }
+            }
+            .font(.callout)
+            .foregroundStyle(.secondary)
+            .accessibilityElement(children: .combine)
+            .accessibilityFocused($verdictFocused)
+        }
+    }
+
+    @ViewBuilder private func back(_ item: ReviewItem) -> some View {
+        switch item.question {
+        case .reading: ReadingBack(card: item.card)
+        case .meaning: MeaningBack(card: item.card)
+        case .pitch: PitchBack(card: item.card, accents: Cards.accents(of: item.card))
+        }
+    }
+
     private var asking: Bool { queue.current != nil && !stopped }
 
     /// Nothing answered yet, nothing to sum up: straight out. Otherwise the summary so far;
