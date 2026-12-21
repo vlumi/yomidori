@@ -24,7 +24,7 @@
       "promotionalText": "Point at a word, get its reading and its pitch. The sentence you were reading becomes a card. Everything on your device; nothing is sent anywhere.",
       "supportUrl": "https://yomidori.app/support/",
       "marketingUrl": "https://yomidori.app/",
-      "whatsNew": "• JLPT levels: words and kanji show their N5 to N1 level, Progress shows how far your cards at each level have grown, and the card list can filter by level.\n• Progress opens on one table of today, this week, this month and all time.\n• A review can be stopped at any point, with a summary of what was done so far."
+      "whatsNew": "• JLPT levels open with a tap: their cards by rank, a jump to those cards, and the level's words you haven't kept yet, to fill the gaps before a test.\n• Progress sets today, this week and this month against the period before, and its Pace switch shows your daily averages.\n• A meaning missed in a review shows in full, every sense on as many lines as it needs."
     },
     "ja": {
       "description": "ヨミドリは、日本語を読むときの相棒です。文庫本でも、マンガでも、画面の文字でも、貼りつけた文章でも。読めない言葉をタップすれば、その場で読み方とアクセントが分かります。ページから離れる必要はありません。読んでいた文がそのままカードになり、そのカードで覚えていきます。\n\n聞かれたときだけ\nページ全体にふりがなを振ることも、タップしていない言葉を訳すこともしません。行にカメラを向けてページを読み取り、縦書きでも横書きでも言葉をタップすると、言葉全体が光って、かなの読みとアクセントが、アクセント辞典と同じ表記で出ます。意味が出るのは、もう一回タップしたときだけ。複合語はそれを作る言葉ごとにも引けて、読み取り違いの文字はその場で直せ、文は読み上げもできます。\n\n本がそのまま例文集\n言葉を残すと、ページにあったままの文がカードになります。別の本で同じ言葉に出会えば、二つ目の文が加わります。コレクションは本ごとにカードをまとめ、撮った表紙つきで、ファイルとして共有できます。\n\n入力して答える、レッスンと復習\n時間のあるときにレッスンでカードを始めると、短い練習が続きます。復習で聞かれるのは三つ。読みと意味は入力で、アクセントは選択で答えます。間違えた問題は正解するまで戻ってきますが、成績に数えられるのは最初の答えだけ。間隔は FSRS が決め、言葉が戻ってくる頻度は設定で選べます。\n\n連続記録ではなく、鳥\nカードは覚えているほど、卵から雛、幼鳥、若鳥、成鳥、渡り鳥へと育ちます。学習タブでは、この先一週間の復習が一日四つの時間帯ごとに、出てくる鳥の色で示されるので、復習の山が来る前に見えます。せかす通知はなく、アイコンの数字も頼んだときだけ。\n\n漢字、アクセント、辞書\n漢字には書き順、読み、部品がついて、入力できない漢字は部品から探せます。アクセントは Kanjium の東京式で、辞書にない複合語は推定します。辞書は JMdict。かな、漢字、英語で引けて、引いた言葉の履歴が残ります。\n\nすべて端末の中で\n文字認識、分かち書き、読み、アクセント、カード。すべて端末の中で、オフラインで、同梱の辞書から動きます。アカウントも、サーバーも、クラウドのモデルもありません。カードは自分の iCloud を通して端末どうしで同期し、同期はオフにもできます。\n\niPhone、iPad、Mac\n一つのアプリで、どの端末でも同じカード。iPhone は手に持った本や画面のスクリーンショットを読み、Mac は貼りつけたりドロップしたりした文章を読んで、キーボードで復習します。表示は英語と日本語。\n\n無料。オープンソース。広告も、アカウントも、追跡もありません。",
@@ -32,7 +32,7 @@
       "promotionalText": "読めない言葉をタップすると、その場で読み方とアクセントが分かります。読んでいた文がそのままカードに。すべて端末の中で、どこにも送られません。",
       "supportUrl": "https://yomidori.app/support/",
       "marketingUrl": "https://yomidori.app/",
-      "whatsNew": "• JLPTレベル：言葉と漢字にN5〜N1のレベルが付きました。「進捗」でレベルごとのカードの育ち具合が見られ、カード一覧はレベルで絞り込めます。\n• 「進捗」は、今日、今週、今月、これまでを一つの表で始まります。\n• 復習はいつでも中断でき、ここまでのまとめが出ます。"
+      "whatsNew": "• JLPTレベルをタップすると、ランク別のカード、そのカードへの移動、まだ残していない言葉が見られます。試験前の穴埋めに。\n• 「進捗」で今日・今週・今月を前の期間と比べられ、「ペース」で1日あたりの平均も見られます。\n• 復習で間違えた意味が、省略されずにすべて表示されます。"
     }
   }
 }
