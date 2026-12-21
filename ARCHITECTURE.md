@@ -332,11 +332,18 @@ has what remains.
   waiting, on the shelf, dated); one from before moves were kept is read from
   where it stands now. The screen is reached from the Study tab and opens on one
   table (`PeriodTable`): today, this week, this month and all time, a row each,
-  under one row of column names for the reviews, the share right, the time and
-  the words started; the week and the month are the calendar's, the last of
-  the daily history rolled up, as the charts' bars are, and either is left out
+  under one row of column names for the reviews, the wrong answers, the time and
+  the words started; the week and the month are the calendar's, summed from
+  the daily history (`PeriodSum`), as the charts' bars are, and either is left out
   when it begins the same day as a shorter row (`Progress.periodsAddingDays`),
-  as it holds the same days. The streak going on
+  as it holds the same days. Under each but all time, smaller and fainter, the
+  period before it (yesterday, last week, last month) where that has anything
+  in it. A switch in the header turns the numbers into daily averages over
+  calendar days, a period under way's days so far, all time's from the first
+  answer, with the share right for the wrong answers; there the week's and the
+  month's numbers carry a small mark up or down against the period before
+  where they changed by more than a twentieth (`Trend`), today's none, as a
+  day under way would read as down until the evening. The streak going on
   stands in the Streaks section's header. After the records the cards' words
   are counted by JLPT level and rank (`JLPTCoverage` in Core, `JLPTSection` in
   Kit): at each level, and for the words on no list, a thin bar of its cards in

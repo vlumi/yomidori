@@ -150,7 +150,7 @@ yomidori/
     │   ├── Dictionary/             DictionaryEntry, the WordDictionary protocol and its lookups, KanjiEntry, KanjiPart, CharacterFix, SVGPath
     │   ├── Reading/                Token, Tokenizer, SystemTokenizer, Deinflector, WordFinder, PageReading, TextFix, PitchAccent, PitchPhrase, Sentence, Spread, TranscriptLines
     │   ├── Recognition/            RecognizedLine, VisionPage, TextGeometry (the Vision-box ↔ view seam), SpreadLayout, QuarterTurn, ImageIntake, Zoom, DrawerDetents, CoverLines
-    │   ├── Scheduling/             FSRS, Rank, ReadingCheck, MeaningCheck, Progress, ProgressSpan, RankSnapshot, BadgeSchedule, Upcoming, ReviewQueue
+    │   ├── Scheduling/             FSRS, Rank, ReadingCheck, MeaningCheck, Progress, PeriodSum (with Trend), ProgressSpan, RankSnapshot, BadgeSchedule, Upcoming, ReviewQueue
     │   └── Text/                   MarkdownBlocks, Sanitize, Insertion
     ├── Sources/YomidoriDictionary/ JMdict, the SQLite reader over the bundled database (system SQLite)
     ├── Sources/YomidoriMeCab/      MeCab + IPADic behind Tokenizer — the one third-party dependency, quarantined

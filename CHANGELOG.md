@@ -14,6 +14,7 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+- **Progress compares each period with the one before**: yesterday, last week and last month stand under today, this week and this month where they have anything in them, and a switch turns the table into daily averages, marked up or down against the period before. In totals the table counts the wrong answers; the share right moves to the daily averages.
 - **The words of a JLPT level not kept yet**: an opened level in Progress lists the words of its list you have no card for, common words first, to search through and keep one by one or several at once with Select (picking rows on the Mac). A word kept this way waits for a lesson with no sentence, asked by the word alone until a page or Add a sentence gives it one.
 
 ### build 64 — 2026-12-21

@@ -1113,6 +1113,16 @@
         }
       }
     },
+    "Daily average" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1日平均"
+          }
+        }
+      }
+    },
     "Dark" : {
       "localizations" : {
         "ja" : {
@@ -1209,6 +1219,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "完了"
+          }
+        }
+      }
+    },
+    "Down on the period before" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前の期間より下"
           }
         }
       }
@@ -2091,6 +2111,26 @@
         }
       }
     },
+    "Last month" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先月"
+          }
+        }
+      }
+    },
+    "Last week" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先週"
+          }
+        }
+      }
+    },
     "Later" : {
       "localizations" : {
         "ja" : {
@@ -2695,6 +2735,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "現在%lld日連続"
+          }
+        }
+      }
+    },
+    "Numbers" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数値"
           }
         }
       }
@@ -3967,6 +4017,16 @@
         }
       }
     },
+    "Summary" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まとめ"
+          }
+        }
+      }
+    },
     "Sync failed: %@" : {
       "localizations" : {
         "ja" : {
@@ -4437,6 +4497,16 @@
         }
       }
     },
+    "Totals" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "合計"
+          }
+        }
+      }
+    },
     "Type the meaning" : {
       "localizations" : {
         "ja" : {
@@ -4473,6 +4543,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "リスト外"
+          }
+        }
+      }
+    },
+    "Up on the period before" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前の期間より上"
           }
         }
       }
@@ -4643,6 +4723,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1年"
+          }
+        }
+      }
+    },
+    "Yesterday" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "昨日"
           }
         }
       }
