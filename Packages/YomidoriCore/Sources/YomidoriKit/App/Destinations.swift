@@ -22,6 +22,8 @@ struct Destinations: ViewModifier {
                         ProgressScreen()
                     case .practice(let cards):
                         ReviewView(practicing: Set(cards))
+                    case .unkept(let level):
+                        JLPTUnkeptView(level: level)
                     }
                 }
                 .columnTitle()

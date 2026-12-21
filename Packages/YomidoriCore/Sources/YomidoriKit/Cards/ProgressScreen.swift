@@ -199,7 +199,10 @@ struct ProgressScreen: View {
         guard let dictionary = JMdict.bundled else { return }
         Task.detached(priority: .userInitiated) {
             let coverage = JLPTCoverage.of(
-                cards: cards.map { (dictionary.entry(of: $0)?.jlpt, $0.rank) },
+                cards: cards.map {
+                    let entry = dictionary.entry(of: $0)
+                    return JLPTCoverage.Counted(entry: entry?.id, level: entry?.jlpt, rank: $0.rank)
+                },
                 listed: dictionary.jlptListed)
             await MainActor.run { jlpt = coverage }
         }

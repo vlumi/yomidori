@@ -9,6 +9,8 @@ enum Screen: Hashable, Codable {
     case progress
     /// The drill after a lesson, over the cards it started.
     case practice([UUID])
+    /// A JLPT level's words with no card yet, 5 for N5 to 1 for N1.
+    case unkept(Int)
 
     /// The screen `-yomidori-screen` names; only the ones a tab's root can push.
     init?(demoName: String) {

@@ -148,6 +148,10 @@ final class JMdictTests: XCTestCase {
         XCTAssertEqual(dictionary.entries(matching: "街").first?.jlpt, 5)
         XCTAssertNil(dictionary.entries(matching: "頷く").first?.jlpt)
         XCTAssertEqual(dictionary.jlptListed, [5: 2, 1: 1])
+        // A level's words, common first and then by reading.
+        XCTAssertEqual(dictionary.entries(atJLPTLevel: 5).map(\.headword), ["生", "街"])
+        XCTAssertEqual(dictionary.entries(atJLPTLevel: 1).map(\.headword), ["樹皮"])
+        XCTAssertTrue(dictionary.entries(atJLPTLevel: 3).isEmpty)
     }
 
     func testAnEstimateComesFromItsOwnTableAndIsNoneWithoutIt() throws {

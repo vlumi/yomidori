@@ -35,4 +35,18 @@ final class CardSearchTests: XCTestCase {
         XCTAssertTrue(found("   "))
         XCTAssertTrue(found(" bark "))
     }
+
+    func testAnEntryIsFoundByAnyFormReadingOrGloss() {
+        let entry = DictionaryEntry(
+            id: 1, kanji: ["頷く", "肯く"], readings: ["うなずく"],
+            senses: [
+                DictionaryEntry.Sense(partsOfSpeech: ["v5k"], glosses: ["to nod", "to agree"])
+            ],
+            common: true)
+        XCTAssertTrue(CardSearch.matches(entry, "肯"))
+        XCTAssertTrue(CardSearch.matches(entry, "ウナズ"))
+        XCTAssertTrue(CardSearch.matches(entry, "Agree"))
+        XCTAssertTrue(CardSearch.matches(entry, ""))
+        XCTAssertFalse(CardSearch.matches(entry, "shake"))
+    }
 }
