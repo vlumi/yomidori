@@ -1113,16 +1113,6 @@
         }
       }
     },
-    "Daily average" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1日平均"
-          }
-        }
-      }
-    },
     "Dark" : {
       "localizations" : {
         "ja" : {
@@ -2915,6 +2905,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "その他"
+          }
+        }
+      }
+    },
+    "Pace" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ペース"
           }
         }
       }

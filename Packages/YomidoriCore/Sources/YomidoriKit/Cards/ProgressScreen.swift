@@ -164,7 +164,7 @@ struct ProgressScreen: View {
                 Spacer()
                 Picker(selection: $perDay) {
                     Text("Totals", bundle: .module).tag(false)
-                    Text("Daily average", bundle: .module).tag(true)
+                    Text("Pace", bundle: .module).tag(true)
                 } label: {
                     Text("Numbers", bundle: .module)
                 }
