@@ -92,7 +92,8 @@ struct KeyCatcher: NSViewRepresentable {
         var asked = 0
         private var monitor: Any?
 
-        deinit {
+        // On the main actor, as a view is and as the monitor was added.
+        isolated deinit {
             if let monitor { NSEvent.removeMonitor(monitor) }
         }
 

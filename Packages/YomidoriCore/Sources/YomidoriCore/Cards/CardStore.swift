@@ -101,7 +101,7 @@ extension CardStore {
 }
 
 /// One JSON document, written whole and atomically on every change.
-public final class FileCardStore: CardStore {
+public final class FileCardStore: CardStore, Sendable {
     public let file: RecordFile<Card>
     public var url: URL { file.url }
 

@@ -70,11 +70,11 @@ public protocol CollectionStore {
 }
 
 /// One JSON document beside the cards, written whole on every change.
-public final class FileCollectionStore: CollectionStore {
+public final class FileCollectionStore: CollectionStore, Sendable {
     public let file: RecordFile<Collection>
-    private let now: () -> Date
+    private let now: @Sendable () -> Date
 
-    public init(url: URL, now: @escaping () -> Date = Date.init) {
+    public init(url: URL, now: @escaping @Sendable () -> Date = Date.init) {
         file = RecordFile(
             url: url, label: "fi.misaki.yomidori.collections", key: { $0.id.uuidString },
             merging: { $0.merged(with: $1) })

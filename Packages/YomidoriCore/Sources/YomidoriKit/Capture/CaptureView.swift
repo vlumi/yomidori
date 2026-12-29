@@ -262,11 +262,11 @@ public struct CaptureView: View {
         .overlay(alignment: controlsSide.alignment) {
             PageControls(
                 side: controlsSide,
-                clearSelection: page.selectedRange == nil ? nil : clearSelection,
+                clearSelection: page.selectedRange == nil ? nil : { clearSelection() },
                 pageCount: pages.isEmpty ? nil : pages.count + 1,
                 canAddPage: currentTranscript != nil && pages.count + 1 < Self.pagesInASpread,
                 addPage: addPage, startOver: startOver, retake: retake,
-                moveNextPage: pages.count + 1 < Self.pagesInASpread ? nil : moveNextPage,
+                moveNextPage: pages.count + 1 < Self.pagesInASpread ? nil : { moveNextPage() },
                 zoom: zoomFraction(in: area),
                 // The slider only where the column has room for it under the status bar,
                 // as it has not with the drawer at its tallest; the pinch zooms regardless.
@@ -302,7 +302,7 @@ public struct CaptureView: View {
         }
     }
 
-    private static let layoutSpace = "read"
+    nonisolated private static let layoutSpace = "read"
 
     @ViewBuilder var words: some View {
         if page.pasted == nil {

@@ -10,10 +10,10 @@ struct CameraButtons: View {
     let label: Text
     let freeze: () -> Void
     /// Where the text of a paste goes; nil where only an image will do.
-    var paste: ((String) -> Void)?
+    var paste: (@MainActor (String) -> Void)?
     /// Where a pasted picture goes, and a file's; nil where the photo library is the only
     /// way in besides the camera.
-    var take: ((Still) -> Void)?
+    var take: (@MainActor (Still) -> Void)?
     @State private var opening = false
 
     var body: some View {
@@ -23,8 +23,7 @@ struct CameraButtons: View {
                     Label {
                         Text("Choose a photo", bundle: .module)
                     } icon: {
-                        Image(systemName: "photo.on.rectangle")
-                            .turnsWithPhone()
+                        PhotoIcon()
                     }
                 }
                 .labelStyle(.iconOnly)
@@ -81,5 +80,13 @@ struct CameraButtons: View {
                 Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
             }
         }
+    }
+}
+
+/// The photo library's icon, a view of its own: the picker builds its label off the main
+/// actor, and a view's body is always drawn on it.
+private struct PhotoIcon: View {
+    var body: some View {
+        Image(systemName: "photo.on.rectangle").turnsWithPhone()
     }
 }

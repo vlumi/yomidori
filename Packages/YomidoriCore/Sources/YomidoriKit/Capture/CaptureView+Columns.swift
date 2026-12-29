@@ -76,8 +76,8 @@ extension CaptureView {
         if still != nil {
             NextPageButton(
                 canAddPage: currentTranscript != nil && pages.count + 1 < Self.pagesInASpread,
-                addPage: addPage,
-                moveNextPage: pages.count + 1 < Self.pagesInASpread ? nil : moveNextPage)
+                addPage: { addPage() },
+                moveNextPage: pages.count + 1 < Self.pagesInASpread ? nil : { moveNextPage() })
         }
     }
 

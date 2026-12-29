@@ -173,7 +173,7 @@ struct JLPTSection: View {
                         .font(.subheadline.monospacedDigit())
                 }
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel(RankName.text(for: rank) + Text(verbatim: ", \(count)"))
+                .accessibilityLabel(Text(verbatim: "\(RankName.string(for: rank)), \(count)"))
             }
         }
     }

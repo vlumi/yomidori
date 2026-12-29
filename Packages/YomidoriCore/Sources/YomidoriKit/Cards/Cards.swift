@@ -231,5 +231,5 @@ enum Cards {
 
 /// A tick a minute, on the main thread, for the counts that move with the clock.
 enum DueClock {
-    static let ticks = Timer.publish(every: 60, on: .main, in: .common).autoconnect()
+    @MainActor static let ticks = Timer.publish(every: 60, on: .main, in: .common).autoconnect()
 }

@@ -10,7 +10,7 @@ import CoreServices
 /// The system's own dictionaries, shown as a view on iOS and never quoted; on a Mac the
 /// Dictionary app, opened on the term.
 enum ReferenceLibrary {
-    static func hasDefinition(for term: String) -> Bool {
+    @MainActor static func hasDefinition(for term: String) -> Bool {
         #if os(iOS)
         UIReferenceLibraryViewController.dictionaryHasDefinition(forTerm: term)
         #elseif os(macOS)

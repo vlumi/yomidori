@@ -67,6 +67,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 /// its window to `Shots/` in its container every so many seconds, for a session that cannot
 /// see the screen (an agent's terminal, a CI log) to look at. Nothing without the argument,
 /// and not in a release build at all.
+@MainActor
 enum WindowShots {
     static func startIfAsked() {
         guard let index = CommandLine.arguments.firstIndex(of: "-yomidori-shots"),
@@ -77,32 +78,39 @@ enum WindowShots {
             for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("Shots", isDirectory: true)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        var count = 0
-        Timer.scheduledTimer(withTimeInterval: seconds, repeats: true) { _ in
-            guard let window = NSApp.keyWindow ?? NSApp.windows.first(where: \.isVisible),
-                let view = window.contentView, let layer = view.layer
-            else { return }
-            let scale = window.backingScaleFactor
-            let width = Int(view.bounds.width * scale)
-            let height = Int(view.bounds.height * scale)
-            guard width > 0, height > 0,
-                let context = CGContext(
-                    data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
-                    space: CGColorSpaceCreateDeviceRGB(),
-                    bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue)
-            else { return }
-            context.scaleBy(x: scale, y: scale)
-            // The layer tree is drawn y-down; the context is y-up.
-            context.translateBy(x: 0, y: view.bounds.height)
-            context.scaleBy(x: 1, y: -1)
-            layer.render(in: context)
-            guard let image = context.makeImage() else { return }
-            let bitmap = NSBitmapImageRep(cgImage: image)
-            guard let png = bitmap.representation(using: .png, properties: [:]) else { return }
-            count += 1
-            try? png.write(
-                to: folder.appendingPathComponent(String(format: "shot-%03d.png", count)))
+        Task {
+            var count = 0
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(seconds))
+                guard let png = shot() else { continue }
+                count += 1
+                try? png.write(
+                    to: folder.appendingPathComponent(String(format: "shot-%03d.png", count)))
+            }
         }
+    }
+
+    /// The key window, or the first one showing, as a PNG at its backing scale.
+    private static func shot() -> Data? {
+        guard let window = NSApp.keyWindow ?? NSApp.windows.first(where: { $0.isVisible }),
+            let view = window.contentView, let layer = view.layer
+        else { return nil }
+        let scale = window.backingScaleFactor
+        let width = Int(view.bounds.width * scale)
+        let height = Int(view.bounds.height * scale)
+        guard width > 0, height > 0,
+            let context = CGContext(
+                data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+                space: CGColorSpaceCreateDeviceRGB(),
+                bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue)
+        else { return nil }
+        context.scaleBy(x: scale, y: scale)
+        // The layer tree is drawn y-down; the context is y-up.
+        context.translateBy(x: 0, y: view.bounds.height)
+        context.scaleBy(x: 1, y: -1)
+        layer.render(in: context)
+        guard let image = context.makeImage() else { return nil }
+        return NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])
     }
 }
 #endif
