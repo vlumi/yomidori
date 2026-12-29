@@ -302,7 +302,7 @@ public struct CaptureView: View {
         }
     }
 
-    private static let layoutSpace = "read"
+    nonisolated private static let layoutSpace = "read"
 
     @ViewBuilder var words: some View {
         if page.pasted == nil {

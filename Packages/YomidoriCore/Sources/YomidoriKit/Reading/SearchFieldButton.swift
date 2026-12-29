@@ -55,8 +55,8 @@ final class SearchFieldButton {
 }
 
 /// The view holding the keyboard, found by asking it to answer an action sent to no one.
-private enum FirstResponder {
-    nonisolated(unsafe) static weak var found: UIResponder?
+@MainActor private enum FirstResponder {
+    static weak var found: UIResponder?
 
     static var current: UIResponder? {
         found = nil

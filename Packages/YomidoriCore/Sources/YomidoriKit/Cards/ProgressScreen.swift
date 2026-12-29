@@ -65,10 +65,11 @@ struct ProgressScreen: View {
                 }
                 // The span and the question shape the charts below alone, so they stand
                 // right above them; scrolled past, they float at the top.
+                let floatsAt = barBottom + Self.floatMargin
                 Section {
                     filters
                         .onGeometryChange(for: Bool.self) {
-                            $0.frame(in: .scrollView).minY < barBottom + Self.floatMargin
+                            $0.frame(in: .scrollView).minY < floatsAt
                         } action: {
                             filtersUnderBar = $0
                         }

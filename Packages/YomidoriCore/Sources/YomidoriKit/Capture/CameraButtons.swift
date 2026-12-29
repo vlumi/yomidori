@@ -17,15 +17,13 @@ struct CameraButtons: View {
     @State private var opening = false
 
     var body: some View {
-        // Made here, on the main actor: the picker's label is built outside it.
-        let photoIcon = Image(systemName: "photo.on.rectangle").turnsWithPhone()
         HStack {
             HStack {
                 PhotosPicker(selection: $picked, matching: .images) {
                     Label {
                         Text("Choose a photo", bundle: .module)
                     } icon: {
-                        photoIcon
+                        PhotoIcon()
                     }
                 }
                 .labelStyle(.iconOnly)
@@ -82,5 +80,13 @@ struct CameraButtons: View {
                 Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
             }
         }
+    }
+}
+
+/// The photo library's icon, a view of its own: the picker builds its label off the main
+/// actor, and a view's body is always drawn on it.
+private struct PhotoIcon: View {
+    var body: some View {
+        Image(systemName: "photo.on.rectangle").turnsWithPhone()
     }
 }

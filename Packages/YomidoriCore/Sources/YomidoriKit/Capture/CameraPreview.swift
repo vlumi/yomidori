@@ -37,7 +37,7 @@ struct CameraPreview: UIViewRepresentable {
         Gestures(camera: camera)
     }
 
-    final class Gestures: NSObject {
+    @MainActor final class Gestures: NSObject {
         private let camera: Camera
 
         init(camera: Camera) {

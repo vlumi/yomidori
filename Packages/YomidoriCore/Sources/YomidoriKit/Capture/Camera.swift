@@ -3,7 +3,7 @@ import SwiftUI
 import YomidoriCore
 
 #if os(iOS)
-import AVFoundation
+@preconcurrency import AVFoundation
 import AVKit
 import UIKit
 #endif
@@ -45,7 +45,8 @@ final class Camera: ObservableObject, @unchecked Sendable {
     private var generatingOrientation = false
     #endif
 
-    func start() {
+    /// On the main thread, as `stop`: the orientation notifications are the device's.
+    @MainActor func start() {
         #if os(iOS)
         wanted.withLock { wantsRunning = true }
         // For `takeStill` to know a flat phone from one held up; ended in `stop`, once for
@@ -74,7 +75,7 @@ final class Camera: ObservableObject, @unchecked Sendable {
     }
 
     /// A frame still waited for is answered with nothing, not left to arrive at the next start.
-    func stop() {
+    @MainActor func stop() {
         #if os(iOS)
         wanted.withLock { wantsRunning = false }
         if generatingOrientation {
@@ -153,18 +154,29 @@ final class Camera: ObservableObject, @unchecked Sendable {
     #if os(iOS)
     /// The preview follows the screen's orientation; the coordinator says by how much to turn
     /// it, and a still. Called once the layer shows.
-    func attach(_ layer: AVCaptureVideoPreviewLayer) {
+    @MainActor func attach(_ layer: AVCaptureVideoPreviewLayer) {
         guard rotatedLayer !== layer, let device else { return }
         // Made again for each layer, as a retake shows a new one: the preview angle is worked
         // out for the layer the coordinator was given.
         let coordinator = AVCaptureDevice.RotationCoordinator(device: device, previewLayer: layer)
         rotation = coordinator
         rotatedLayer = layer
+        let target = WeakLayer(layer)
         rotationObservation = coordinator.observe(
             \.videoRotationAngleForHorizonLevelPreview, options: [.initial, .new]
-        ) { [weak layer] coordinator, _ in
-            layer?.connection?.videoRotationAngle =
+        ) { coordinator, _ in
+            target.layer?.connection?.videoRotationAngle =
                 coordinator.videoRotationAngleForHorizonLevelPreview
+        }
+    }
+
+    /// The layer the coordinator turns, held weakly for its observation. Sendable by
+    /// confinement: the coordinator reports on the main thread, where the layer lives.
+    private final class WeakLayer: @unchecked Sendable {
+        weak var layer: AVCaptureVideoPreviewLayer?
+
+        init(_ layer: AVCaptureVideoPreviewLayer) {
+            self.layer = layer
         }
     }
     #endif
