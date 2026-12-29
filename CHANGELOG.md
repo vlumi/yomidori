@@ -14,6 +14,8 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+- **A card shows what its next rank takes**: its questions stand in a table of rank, right and wrong answers, the day each is next asked, and the next rank with the right answers on time it takes and the day of the last (④ ×2, 28 Feb). A review shows the question's rank as a small dot beside its tag, so an old word reads apart from a new one.
+
 ### build 66 — 2026-12-21
 
 - **Japanese reads more evenly**: Live Text goes by its Japanese name, テキスト認識表示, as in the system; numbers sit against their counters (3枚中1枚目, 5件を選択中); a card's next review reads 復習できます once it is due; a card's sentences are 文 everywhere, and forgetting a card or clearing the words looked up is 消す everywhere, where cards were 忘れる. The Mac dictionary's hint under an empty search is in Japanese, where it was in English.

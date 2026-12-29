@@ -52,3 +52,40 @@ extension Card {
         return state(for: question).map { Rank(stability: $0.stability) } ?? .hatchling
     }
 }
+
+/// The next rank a question reaches, if every answer from here on is right and given on
+/// its due date: how many answers it takes and the day of the last. A late answer can
+/// count for a little more, so this is the pace kept, not a promise.
+public struct NextRank: Equatable, Sendable {
+    public let rank: Rank
+    public let answers: Int
+    public let date: Date
+
+    public init(rank: Rank, answers: Int, date: Date) {
+        self.rank = rank
+        self.answers = answers
+        self.date = date
+    }
+}
+
+extension Card {
+    /// The rank above where `question` stands, reached by right answers on time: nil for a
+    /// card waiting or shelved, and for a migrating bird, which has none above.
+    public func nextRank(
+        for question: Question, at now: Date, retention: Double = FSRS.desiredRetention
+    ) -> NextRank? {
+        let current = rank(for: question)
+        guard current >= .hatchling, current < .migrating else { return nil }
+        var state = self.state(for: question)
+        var date = max(state?.due ?? now, now)
+        // Each right answer at least doubles a young stability, so a year is a dozen steps.
+        for answers in 1...40 {
+            let next = FSRS.review(state, grade: .good, at: date, retention: retention)
+            let reached = Rank(stability: next.stability)
+            if reached > current { return NextRank(rank: reached, answers: answers, date: date) }
+            state = next
+            date = next.due
+        }
+        return nil
+    }
+}

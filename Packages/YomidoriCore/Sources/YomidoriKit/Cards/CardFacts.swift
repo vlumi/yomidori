@@ -2,7 +2,7 @@ import SwiftUI
 import YomidoriCore
 
 /// When the card came and last changed, and how each question has gone: its rank, which
-/// climbs on its own, and its answers.
+/// climbs on its own, its answers, when it is next asked and what its next rank takes.
 struct CardFacts: View {
     let card: Card
 
@@ -26,29 +26,12 @@ struct CardFacts: View {
             } label: {
                 Text("Modified", bundle: .module)
             }
-            ForEach(Question.allCases, id: \.self) { question in
-                if card.state(for: question) != nil, question != .reading || card.asksReading {
-                    let good = card.answers(to: question, graded: .good)
-                    let again = card.answers(to: question, graded: .again)
-                    LabeledContent {
-                        VStack(alignment: .trailing, spacing: 2) {
-                            HStack(spacing: 6) {
-                                RankMark(rank: card.rank(for: question), size: 22)
-                                    .accessibilityLabel(
-                                        RankName.text(for: card.rank(for: question)))
-                                Text("\(good) good · \(again) again", bundle: .module)
-                            }
-                            // When the question comes back: now, or how far off.
-                            if let due = card.state(for: question)?.due {
-                                NextReview(due: due)
-                                    .font(.footnote)
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                    } label: {
-                        QuestionName(question: question)
-                    }
-                }
+            QuestionTable(card: card)
+        } footer: {
+            if card.rank >= .hatchling {
+                Text(
+                    "Next rank: the right answers on time it takes, and the day of the last.",
+                    bundle: .module)
             }
         }
         .font(.callout)
