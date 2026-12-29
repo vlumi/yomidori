@@ -10,21 +10,22 @@ struct CameraButtons: View {
     let label: Text
     let freeze: () -> Void
     /// Where the text of a paste goes; nil where only an image will do.
-    var paste: ((String) -> Void)?
+    var paste: (@MainActor (String) -> Void)?
     /// Where a pasted picture goes, and a file's; nil where the photo library is the only
     /// way in besides the camera.
-    var take: ((Still) -> Void)?
+    var take: (@MainActor (Still) -> Void)?
     @State private var opening = false
 
     var body: some View {
+        // Made here, on the main actor: the picker's label is built outside it.
+        let photoIcon = Image(systemName: "photo.on.rectangle").turnsWithPhone()
         HStack {
             HStack {
                 PhotosPicker(selection: $picked, matching: .images) {
                     Label {
                         Text("Choose a photo", bundle: .module)
                     } icon: {
-                        Image(systemName: "photo.on.rectangle")
-                            .turnsWithPhone()
+                        photoIcon
                     }
                 }
                 .labelStyle(.iconOnly)

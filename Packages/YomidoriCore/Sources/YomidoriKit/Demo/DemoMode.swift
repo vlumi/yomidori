@@ -76,8 +76,10 @@ public enum DemoMode {
         isRequested && CommandLine.arguments.contains("-yomidori-select")
     }
 
-    /// The settings suite, emptied at launch; nil outside the demo.
-    public static let defaults: UserDefaults? = {
+    /// The settings suite, emptied at launch; nil outside the demo. UserDefaults is
+    /// documented as safe to use from any thread; the SDK leaves it unmarked, so the
+    /// compiler is told here.
+    nonisolated(unsafe) public static let defaults: UserDefaults? = {
         guard isRequested, let defaults = UserDefaults(suiteName: suite) else { return nil }
         defaults.removePersistentDomain(forName: suite)
         // Live Text does not run on the simulator, so the strip is the way to a word: open.

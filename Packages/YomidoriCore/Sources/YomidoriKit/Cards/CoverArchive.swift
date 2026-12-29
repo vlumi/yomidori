@@ -34,8 +34,9 @@ enum CoverArchive {
     }
 
     /// Decoded covers, for rows that ask on every render; keyed by the file's date too, so a
-    /// cover replaced by sync is read again.
-    private static let decoded = NSCache<NSString, CGImage>()
+    /// cover replaced by sync is read again. NSCache is documented as safe to use from any
+    /// thread; the SDK leaves it unmarked.
+    nonisolated(unsafe) private static let decoded = NSCache<NSString, CGImage>()
 
     static func load(_ id: UUID) -> CGImage? {
         guard let url = try? url(for: id),

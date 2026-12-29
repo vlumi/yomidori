@@ -48,7 +48,8 @@ describing intent as fact otherwise.
   sits behind `#if os(iOS)` / `#if canImport(UIKit)`, with an AppKit branch
   where the Mac needs one of its own (colors, the pasteboard, the Dictionary
   app) and nothing where it does not. CI builds both.
-- **Toolchain:** Xcode 27.2 / Swift 6 toolchain (Swift 5 language mode; the
+- **Toolchain:** Xcode 27.3 / Swift 6 language mode, data races checked by the
+  compiler (the package's tools version 6.2, the app target's `SWIFT_VERSION` 6; the
   iPhone Duo takes a build against the iOS 27 SDK at its own size, an older
   one in compatibility mode),
   **XcodeGen** (`.xcodeproj` generated, gitignored, never committed). The team

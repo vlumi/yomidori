@@ -159,7 +159,8 @@ struct PictureView: NSViewRepresentable {
             self.selection = selection
         }
 
-        deinit {
+        // On the main actor, as the observers were added.
+        isolated deinit {
             for observer in observers { NotificationCenter.default.removeObserver(observer) }
         }
 

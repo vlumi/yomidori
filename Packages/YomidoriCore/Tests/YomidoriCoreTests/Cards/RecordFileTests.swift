@@ -1,3 +1,4 @@
+import Synchronization
 import XCTest
 
 @testable import YomidoriCore
@@ -44,25 +45,31 @@ final class RecordFileTests: XCTestCase {
     }
 
     func testACollectionIsStampedWhenChangedAndNotWhenSavedAsItWas() throws {
-        var clock = start
-        let store = FileCollectionStore(url: directory.appendingPathComponent("c.json")) { clock }
+        let clock = TestClock(start)
+        let store = FileCollectionStore(url: directory.appendingPathComponent("c.json")) {
+            clock.now
+        }
         var reports = 0
         store.file.onChange = { _, _ in reports += 1 }
         try store.save(Collection(name: "羊", created: start))
-        clock = start.addingTimeInterval(60)
+        clock.now = start.addingTimeInterval(60)
         var book = try XCTUnwrap(store.collections().first)
         try store.save(book)
         XCTAssertEqual(reports, 1)
         book.note = "村上春樹"
         try store.save(book)
-        XCTAssertEqual(store.collections().first?.modified, clock)
+        XCTAssertEqual(store.collections().first?.modified, clock.now)
         XCTAssertEqual(reports, 2)
     }
 
     func testAClearReachesEveryDeviceAndOnlyLaterLookupsSurviveIt() throws {
-        var clock = start
-        let phone = FileLookupHistory(url: directory.appendingPathComponent("phone.json")) { clock }
-        let mac = FileLookupHistory(url: directory.appendingPathComponent("mac.json")) { clock }
+        let clock = TestClock(start)
+        let phone = FileLookupHistory(url: directory.appendingPathComponent("phone.json")) {
+            clock.now
+        }
+        let mac = FileLookupHistory(url: directory.appendingPathComponent("mac.json")) {
+            clock.now
+        }
         func lookup(_ word: String, _ minutes: Double) -> Lookup {
             Lookup(
                 headword: word, reading: word, entryID: 1,
@@ -73,9 +80,9 @@ final class RecordFileTests: XCTestCase {
         try mac.record(lookup("頷く", 5))
         var cleared: Date?
         phone.onClear = { cleared = $0 }
-        clock = start.addingTimeInterval(3 * 60)
+        clock.now = start.addingTimeInterval(3 * 60)
         try phone.clear()
-        XCTAssertEqual(cleared, clock)
+        XCTAssertEqual(cleared, clock.now)
         // The Mac, offline during the clear, hears of it and of nothing else.
         try mac.applyRemote(saving: [], deleting: [], clearedAt: cleared)
         XCTAssertEqual(mac.lookups().map(\.headword), ["頷く"])
@@ -176,5 +183,17 @@ extension RecordFileTests {
             url: url, label: "test.joined", key: { $0.key },
             merging: { Note(key: $0.key, text: $0.text + "+" + $1.text) })
         XCTAssertEqual(joined.records().first?.text, "first+second")
+    }
+}
+
+/// A clock a test moves, read by a store's clock closure from any thread.
+private final class TestClock: Sendable {
+    private let time: Mutex<Date>
+
+    init(_ date: Date) { time = Mutex(date) }
+
+    var now: Date {
+        get { time.withLock { $0 } }
+        set { time.withLock { $0 = newValue } }
     }
 }

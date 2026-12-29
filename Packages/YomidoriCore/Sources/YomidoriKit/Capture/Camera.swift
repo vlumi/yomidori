@@ -10,7 +10,9 @@ import UIKit
 
 /// A frame grab, not a photo capture: nothing is written to the library and there is no
 /// shutter sound (mandatory for photo capture in Japan). Off iOS there is no camera.
-final class Camera: ObservableObject {
+/// Sendable by confinement: the session and the device are only touched on `queue`, the
+/// published state only on the main thread; the compiler cannot see through the queue.
+final class Camera: ObservableObject, @unchecked Sendable {
     enum Access {
         case undetermined
         case ready

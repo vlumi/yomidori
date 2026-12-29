@@ -32,7 +32,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     /// The choice the app started with, for telling the reader a change waits on a restart:
     /// noted by Settings on its first showing, from the same storage its picker reads, and
     /// the choice cannot have changed before that.
-    static var atLaunch: AppLanguage?
+    @MainActor static var atLaunch: AppLanguage?
 
     /// Hands the choice to the system, for the next start.
     static func apply(_ language: AppLanguage) {

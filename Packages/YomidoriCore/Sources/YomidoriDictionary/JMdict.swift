@@ -3,8 +3,9 @@ import SQLite3
 import YomidoriCore
 
 /// The SQLite database `Scripts/data/build-jmdict.py` writes, read through the system's
-/// SQLite C API.
-public final class JMdict: WordDictionary {
+/// SQLite C API. Sendable by its queue: the handle, the statements and the caches are only
+/// ever touched on it, which the compiler cannot see through a C pointer.
+public final class JMdict: WordDictionary, @unchecked Sendable {
     /// Nil in a checkout that has not run `make dictionary`.
     public static let bundled: JMdict? = {
         guard let url = Bundle.main.url(forResource: "jmdict", withExtension: "sqlite") else {

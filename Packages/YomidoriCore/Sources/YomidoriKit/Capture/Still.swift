@@ -6,7 +6,7 @@ import YomidoriCore
 /// down to a size it can show at once: a 48-megapixel frame put straight into an image view
 /// holds the main thread for seconds while it is copied for the display, which is what made
 /// the app seem to hang after the shutter. The recognizers read the full frame.
-public struct Still: Identifiable {
+public struct Still: Identifiable, Sendable {
     public let id: UUID
     public let image: CGImage
     /// The picture for the screen, no longer than `previewSide` on its long side; the full

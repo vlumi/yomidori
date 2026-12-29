@@ -47,15 +47,17 @@ extension Lookup {
 /// One JSON document, newest first, a word once, at most `limit` lines. A clear is a date
 /// kept beside it, so a device that was offline drops what it had from before the clear
 /// instead of bringing it back.
-public final class FileLookupHistory: LookupHistory {
+/// Sendable by its file's lock; `onClear` is set once, at launch, before any other thread
+/// can reach the history.
+public final class FileLookupHistory: LookupHistory, @unchecked Sendable {
     public static let limit = 500
     public let file: RecordFile<Lookup>
     private let clearedURL: URL
-    private let now: () -> Date
+    private let now: @Sendable () -> Date
     /// Told of a clear made here, for sync to send.
     public var onClear: ((Date) -> Void)?
 
-    public init(url: URL, now: @escaping () -> Date = Date.init) {
+    public init(url: URL, now: @escaping @Sendable () -> Date = Date.init) {
         file = RecordFile(url: url, label: "fi.misaki.yomidori.lookups") { $0.id }
         clearedURL = url.deletingPathExtension().appendingPathExtension("cleared.json")
         self.now = now
