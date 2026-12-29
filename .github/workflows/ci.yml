@@ -14,7 +14,7 @@ env:
   # Pin to the Xcode the project is developed against. The iPhone Duo takes
   # an app built against the iOS 27 SDK at its own size, folded and unfolded,
   # and runs an older build in compatibility mode; the xcode-27 image has it.
-  XCODE_VERSION: "27.2"
+  XCODE_VERSION: "27.3"
 
 jobs:
   lint:
