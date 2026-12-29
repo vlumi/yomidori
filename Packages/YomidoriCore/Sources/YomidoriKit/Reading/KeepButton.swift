@@ -11,12 +11,18 @@ struct KeepButton: View {
     let canKeep: Bool
     let keep: () -> Void
     var open: (() -> Void)?
+    /// A firm tap for a new card, a light one for a sentence added.
+    @State private var beat: HapticBeat?
 
     var body: some View {
+        buttons.haptics(beat)
+    }
+
+    @ViewBuilder private var buttons: some View {
         if kept {
             HStack(spacing: 8) {
                 if !added, canKeep {
-                    Button(action: keep) {
+                    Button(action: { play(.added) }) {
                         Label {
                             Text("Add this sentence", bundle: .module)
                         } icon: {
@@ -40,7 +46,7 @@ struct KeepButton: View {
                 .disabled(open == nil)
             }
         } else if canKeep {
-            Button(action: keep) {
+            Button(action: { play(.kept) }) {
                 Label {
                     Text("Keep", bundle: .module)
                 } icon: {
@@ -52,6 +58,11 @@ struct KeepButton: View {
             .controlSize(.small)
             .help(Text("Keep", bundle: .module))
         }
+    }
+
+    private func play(_ haptic: Haptic) {
+        beat = .next(haptic, after: beat)
+        keep()
     }
 }
 

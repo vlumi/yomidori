@@ -23,6 +23,8 @@ enum SettingsKey {
     static let cardWordClass = "cardWordClass"
     static let cardLevel = "cardLevel"
     static let jlptAmongCards = "jlptAmongCards"
+    /// Taps and buzzes for answers, promotions and words kept, on a phone.
+    static let haptics = "haptics"
     /// Progress's table as daily averages rather than totals.
     static let progressPerDay = "progressPerDay"
     /// How many days Study's Coming up looks ahead, 7 or 30.

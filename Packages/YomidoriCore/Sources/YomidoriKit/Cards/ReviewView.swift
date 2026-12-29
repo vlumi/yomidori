@@ -37,6 +37,8 @@ struct ReviewView: View {
     /// way back to the questions left.
     @State private var stopped = false
     @AccessibilityFocusState private var verdictFocused: Bool
+    /// The haptic of each answer, and the flash of a question gone up a rank.
+    @State private var feedback = ReviewFeedback()
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -70,37 +72,17 @@ struct ReviewView: View {
                 }
             }
         }
+        .reviewFeedback(feedback)
         .onAppear(perform: reload)
         .onChange(of: queue.current) { shown = Date() }
+        .onChange(of: queue.current == nil && session.total > 0) { _, done in
+            if done { feedback.play(.done) }
+        }
     }
 
-    /// The question's tag, a word when it is a repeat, and how many remain.
     private func tagRow(_ item: ReviewItem) -> some View {
-        HStack(spacing: 8) {
-            QuestionTag(question: item.question)
-            // The question's own rank, small: an old word to know or a new one.
-            RankMark(rank: item.card.rank(for: item.question), size: 20)
-                .accessibilityLabel(RankName.text(for: item.card.rank(for: item.question)))
-            if practicing == nil, queue.isRepeat(item) {
-                // A repeat, said in a word beside the tag rather than a banner over the
-                // word that pushed it down the page.
-                Label {
-                    Text("Once more", bundle: .module)
-                } icon: {
-                    Image(systemName: "arrow.counterclockwise")
-                }
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .accessibilityLabel(
-                    Text(
-                        "Once more, to get it right. This one no longer counts.",
-                        bundle: .module))
-            }
-            Spacer()
-            // How many remain, as plain as the tag: the number is what the eye wants.
-            Text("\(queue.count) remaining", bundle: .module)
-                .font(.title3.weight(.semibold).monospacedDigit())
-        }
+        ReviewTagRow(
+            item: item, isRepeat: practicing == nil && queue.isRepeat(item), remaining: queue.count)
     }
 
     /// The question scrolls, so a long sentence shows whole; the answer stays put below,
@@ -276,6 +258,7 @@ struct ReviewView: View {
         if correct {
             record(item, .good)
         } else {
+            feedback.play(.wrong)
             revealed = true
         }
     }
@@ -285,6 +268,7 @@ struct ReviewView: View {
         accepting meaning: String? = nil
     ) {
         guard queue.isCurrent(item) else { return }
+        let before = (seen[item.card.id]?.card ?? item.card).rank(for: item.question)
         let now = Date()
         let seconds = Int(now.timeIntervalSince(shown).rounded())
         let reviewed: Card?
@@ -310,6 +294,11 @@ struct ReviewView: View {
             }
         }
         if let reviewed { seen[reviewed.id]?.card = reviewed }
+        if let after = reviewed?.rank(for: item.question), after > before {
+            feedback.promote(to: after)
+        } else if grade == .good {
+            feedback.play(.right)
+        }
         revealed = false
         answer = ""
         queue.answered(item, grade: grade, card: reviewed)

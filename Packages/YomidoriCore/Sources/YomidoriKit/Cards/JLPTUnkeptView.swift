@@ -17,6 +17,7 @@ struct JLPTUnkeptView: View {
     @State private var keptWords: Set<String> = []
     @State private var query = ""
     @State fileprivate var picked: Set<Int> = []
+    @State private var beat: HapticBeat?
     #if os(iOS)
     @State fileprivate var editMode: EditMode = .inactive
     #else
@@ -51,6 +52,7 @@ struct JLPTUnkeptView: View {
                     JMdict.bundled?.entries(atJLPTLevel: level) ?? []
                 }.value
             }
+            .haptics(beat)
             .onAppear(perform: reloadKept)
             .onReceive(Cards.changes(of: [.card])) { _ in reloadKept() }
     }
@@ -138,9 +140,10 @@ struct JLPTUnkeptView: View {
                 reading: Cards.filedReading(headword: $0.headword, reading: $0.hiraganaReading),
                 entryID: $0.id)
         }
-        Cards.write {
+        let kept = Cards.write {
             try Cards.store?.keep(words, at: Date(), collection: Cards.currentCollectionID())
         }
+        if kept != nil { beat = .next(.kept, after: beat) }
         withAnimation {
             picked = []
             reloadKept()
