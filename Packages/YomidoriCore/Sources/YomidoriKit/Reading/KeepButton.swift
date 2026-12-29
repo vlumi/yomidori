@@ -1,14 +1,18 @@
 import SwiftUI
 import YomidoriCore
 
-/// Keep; for a word with a card already, the sentence at hand added to it, and the mark that
-/// opens the card; once the sentence is on it, only the mark.
+/// Keep, said in a word, for a word with no card; for one with a card, its rank as a dot
+/// that opens the card, and beside it, while the sentence at hand is not on the card yet,
+/// a button that adds it. So a row says which it is: a new word, a sentence more for a card,
+/// or nothing left to do; and a card just kept opens from the same row.
 struct KeepButton: View {
     /// The word has a card.
     let kept: Bool
     /// What is at hand is on the card already (or there is nothing at hand to add).
     var added = true
     let canKeep: Bool
+    /// The card's rank, for its dot; an egg until known.
+    var rank: Rank?
     let keep: () -> Void
     var open: (() -> Void)?
     /// A firm tap for a new card, a light one for a sentence added.
@@ -24,25 +28,28 @@ struct KeepButton: View {
                 if !added, canKeep {
                     Button(action: { play(.added) }) {
                         Label {
-                            Text("Add this sentence", bundle: .module)
+                            Text("Sentence", bundle: .module)
                         } icon: {
                             Image(systemName: "text.badge.plus")
                         }
                     }
-                    .labelStyle(.iconOnly)
+                    .labelStyle(.titleAndIcon)
                     .buttonStyle(.bordered)
                     .controlSize(.small)
-                    .help(Text("Add this sentence", bundle: .module))
+                    .accessibilityLabel(Text("Add this sentence to its card", bundle: .module))
+                    .help(Text("Add this sentence to its card", bundle: .module))
                 }
+                let rank = rank ?? .egg
                 Button {
                     open?()
                 } label: {
-                    Image(systemName: "checkmark")
+                    RankMark(rank: rank, size: 24)
                 }
                 .buttonStyle(.borderless)
-                .foregroundStyle(.secondary)
-                .accessibilityLabel(Text("Kept; open the card", bundle: .module))
-                .help(Text("Kept; open the card", bundle: .module))
+                .accessibilityLabel(
+                    Text("Open its card, \(RankName.text(for: rank))", bundle: .module)
+                )
+                .help(Text("Open its card, \(RankName.text(for: rank))", bundle: .module))
                 .disabled(open == nil)
             }
         } else if canKeep {
@@ -53,10 +60,11 @@ struct KeepButton: View {
                     Image(systemName: "plus.rectangle.on.rectangle")
                 }
             }
-            .labelStyle(.iconOnly)
+            .labelStyle(.titleAndIcon)
             .buttonStyle(.bordered)
             .controlSize(.small)
-            .help(Text("Keep", bundle: .module))
+            .accessibilityLabel(Text("Keep as a new card", bundle: .module))
+            .help(Text("Keep as a new card", bundle: .module))
         }
     }
 

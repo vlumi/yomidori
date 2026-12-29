@@ -553,12 +553,12 @@
         }
       }
     },
-    "Add this sentence" : {
+    "Add this sentence to its card" : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "この文を加える"
+            "value" : "この文をカードに加える"
           }
         }
       }
@@ -2091,6 +2091,16 @@
         }
       }
     },
+    "Keep as a new card" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しいカードとして残す"
+          }
+        }
+      }
+    },
     "Keep the word (⌘K)" : {
       "localizations" : {
         "ja" : {
@@ -2117,16 +2127,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "検索から残した言葉。文はまだありません。"
-          }
-        }
-      }
-    },
-    "Kept; open the card" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "残しました。カードを開く"
           }
         }
       }
@@ -2919,6 +2919,16 @@
         }
       }
     },
+    "Open its card, %@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カードを開く（%@）"
+          }
+        }
+      }
+    },
     "Open Shortcuts" : {
       "localizations" : {
         "ja" : {
@@ -3665,6 +3675,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "待機に戻す"
+          }
+        }
+      }
+    },
+    "Sentence" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文"
           }
         }
       }

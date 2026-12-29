@@ -284,9 +284,12 @@ has what remains.
   (`WordFinder.parts`, kept on the chunk: トロイ and 木馬 under トロイの木馬), each
   read and kept by itself, since the reader may have wanted the one; a piece in
   hiragana alone is left out as the whole's ending, and a stem in a verb joined
-  from stems (走り + 出し) reads as its verb. A word with a card carries a mark
-  that opens the card over the page;
-  where the card lacks this page's sentence, Keep reads *Add this sentence*.
+  from stems (走り + 出し) reads as its verb. Each row says which it is
+  (`KeepButton`): a word with no card shows *Keep* in a word; a word with a
+  card shows the card's rank as its dot, which opens the card over the page,
+  left where it was when the card is closed, and while the card lacks this
+  page's sentence a *Sentence* button beside it adds it. A card just kept
+  shows its egg at once, so it opens from the same row.
   "Not in the dictionary" is what a misread word looks like, and it is fixed
   on the spot (`FixButton`, `CharacterFixView`): one character, from the
   characters of the dictionary's words spelled like the rest of the word

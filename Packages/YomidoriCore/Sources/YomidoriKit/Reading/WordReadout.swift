@@ -66,7 +66,10 @@ struct WordReadout: View {
     }
 
     private var keepButton: some View {
-        KeepButton(kept: kept, added: added, canKeep: canKeep, keep: keep, open: open)
+        KeepButton(
+            kept: kept, added: added, canKeep: canKeep,
+            rank: kept ? Cards.store?.cards().first { $0.wordKey == word.wordKey }?.rank : nil,
+            keep: keep, open: open)
     }
 
     private var meaning: some View {

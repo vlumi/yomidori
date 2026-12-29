@@ -30,11 +30,10 @@ struct EntryView: View {
     }
 
     private var keepButton: some View {
-        KeepButton(
-            kept: kept
-                || Cards.store?.card(headword: entry.headword, reading: entry.hiraganaReading)
-                    != nil,
-            canKeep: Cards.store != nil, keep: keep,
+        let card = Cards.store?.card(headword: entry.headword, reading: entry.hiraganaReading)
+        return KeepButton(
+            kept: kept || card != nil,
+            canKeep: Cards.store != nil, rank: card?.rank ?? (kept ? .egg : nil), keep: keep,
             open: {
                 openedCard = Cards.store?.card(
                     headword: entry.headword, reading: entry.hiraganaReading)
