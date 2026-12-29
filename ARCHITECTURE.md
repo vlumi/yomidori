@@ -582,7 +582,15 @@ has what remains.
   question has a rank of its own (`Card.rank(for:)`, from that question's
   stability; the card's own is its weakest question's — the reading's and
   the meaning's, and the pitch's once asked). A review shows the asked
-  question's rank as a small dot beside its tag. A card's facts show its
+  question's rank as a small dot beside its tag (`ReviewTagRow`). An answer is
+  felt (`Haptic`, played through `sensoryFeedback` under the *Haptics* switch,
+  `SettingsKey.haptics`, shown on a phone alone): a light tap for right, a
+  warning for wrong, success for a question gone up a rank and for a review
+  done; a promotion also flashes the new rank's color at the screen's edges
+  and shows a badge naming it over the next question for a moment
+  (`ReviewFeedback`), and is announced to VoiceOver. A slip has nothing of its
+  own; the summary says it. Keep taps firmly for a new card and lightly for a
+  sentence added. A card's facts show its
   questions as a table (`QuestionTable`): each question's mark, rank, right and
   wrong answers, the day it is next asked, and its next rank with the right
   answers on time it takes and the day of the last (`Card.nextRank(for:at:)`,

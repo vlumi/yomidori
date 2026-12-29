@@ -1,4 +1,5 @@
 import SwiftUI
+import YomidoriCore
 
 /// The way out of a review or a practice while questions are still up: the sitting's
 /// summary so far, the questions left still due.
@@ -52,5 +53,41 @@ struct QuestionRoom<Content: View>: View {
         #else
         ScrollView { content() }.scrollBounceBehavior(.basedOnSize)
         #endif
+    }
+}
+
+/// The question's tag with its own rank, small, a word when it is a repeat, and how many
+/// remain.
+struct ReviewTagRow: View {
+    let item: ReviewItem
+    let isRepeat: Bool
+    let remaining: Int
+
+    var body: some View {
+        HStack(spacing: 8) {
+            QuestionTag(question: item.question)
+            // The question's own rank, small: an old word to know or a new one.
+            RankMark(rank: item.card.rank(for: item.question), size: 20)
+                .accessibilityLabel(RankName.text(for: item.card.rank(for: item.question)))
+            if isRepeat {
+                // A repeat, said in a word beside the tag rather than a banner over the
+                // word that pushed it down the page.
+                Label {
+                    Text("Once more", bundle: .module)
+                } icon: {
+                    Image(systemName: "arrow.counterclockwise")
+                }
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .accessibilityLabel(
+                    Text(
+                        "Once more, to get it right. This one no longer counts.",
+                        bundle: .module))
+            }
+            Spacer()
+            // How many remain, as plain as the tag: the number is what the eye wants.
+            Text("\(remaining) remaining", bundle: .module)
+                .font(.title3.weight(.semibold).monospacedDigit())
+        }
     }
 }

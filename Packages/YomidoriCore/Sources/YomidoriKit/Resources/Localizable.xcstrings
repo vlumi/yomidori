@@ -433,6 +433,16 @@
         }
       }
     },
+    "A light tap for a right answer, a buzz for a wrong one, and a tap when a word goes up a rank or is kept." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正解すると軽く、間違えると短く震えます。ランクが上がったときや言葉を残したときにも震えます。"
+          }
+        }
+      }
+    },
     "A result or a word looked up opens here." : {
       "localizations" : {
         "ja" : {
@@ -1787,6 +1797,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "小学%lld年"
+          }
+        }
+      }
+    },
+    "Haptics" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "触覚フィードバック"
           }
         }
       }
@@ -4613,6 +4633,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "前の期間より上がった"
+          }
+        }
+      }
+    },
+    "Up to %@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@に昇格"
           }
         }
       }

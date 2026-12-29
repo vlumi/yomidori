@@ -11,6 +11,7 @@ public struct SettingsView: View {
     @AppStorage(SettingsKey.language) private var language: AppLanguage = .system
     @AppStorage(SettingsKey.appearance) private var appearance: Appearance = .system
     @AppStorage(SettingsKey.showStreaks) private var showStreaks = true
+    @AppStorage(SettingsKey.haptics) private var haptics = true
     /// The reader turned the count on, but notifications are off for the app.
     @State private var badgeRefused = false
     @State private var choosingBackup = false
@@ -39,6 +40,19 @@ public struct SettingsView: View {
                     Text(
                         // swiftlint:disable:next line_length
                         "The zoom and the page buttons stand in one column on this side of the picture, the zoom nearest your thumb: the side of the hand that holds the phone.",
+                        bundle: .module)
+                }
+            }
+            // A phone's alone: an iPad has nothing to tap with.
+            if !Device.isPad {
+                Section {
+                    Toggle(isOn: $haptics) {
+                        Text("Haptics", bundle: .module)
+                    }
+                } footer: {
+                    Text(
+                        // swiftlint:disable:next line_length
+                        "A light tap for a right answer, a buzz for a wrong one, and a tap when a word goes up a rank or is kept.",
                         bundle: .module)
                 }
             }
