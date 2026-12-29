@@ -197,6 +197,21 @@ make shots PLATFORM=iphone                        # then duo, ipad, mac
 make asc-screenshots && make asc-screenshots-apply
 ```
 
+## The website
+
+[yomidori.app](https://yomidori.app) lives in its own repository,
+`vlumi/yomidori-site` (Hugo; its README has the build and the deploy). It does
+not follow the app by itself, so **with each App Store release**, once the
+new shots are taken:
+
+- copy the shots whose screens changed into `assets/img/shots/` under the names
+  [`content/screenshots.md`](https://github.com/vlumi/yomidori-site/blob/main/content/screenshots.md)
+  expects, and update their captions;
+- bring the landing page's features (`layouts/index.html`) in line with what the
+  release adds;
+- copy `PRIVACY.md` over `content/privacy.md` if it changed;
+- open a PR there, merge it, and run `./deploy.sh` on the host.
+
 ## One-time setup
 
 - **App Store Connect app record** for `fi.misaki.yomidori` — exists.
