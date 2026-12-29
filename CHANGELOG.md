@@ -18,7 +18,7 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 - **A review is felt, and a promotion celebrated**: a light tap for a right answer, a buzz for a wrong one, and when a question goes up a rank a flash of the new rank's color with a badge naming it, ▲ ④ Flying, over the next question. Keeping a word taps too, firmer for a new card than for a sentence added. Haptics can be turned off in Settings.
 - **A card shows what its next rank takes**: its questions stand in a table of rank, right and wrong answers, the day each is next asked, and the next rank with the right answers on time it takes and the day of the last (④ ×2, 28 Feb). A review shows the question's rank as a small dot beside its tag, so an old word reads apart from a new one.
 - **Built in Swift 6**: the compiler now checks the app for data races; the card stores, the dictionary and MeCab say how they are safe across threads, and MeCab takes one text at a time behind a lock.
-- **The dictionary refreshed** to JMdict as of 28 December 2026.
+- **The dictionary refreshed** to JMdict, KANJIDIC2 and KRADFILE as of 29 December 2026.
 
 ### build 66 — 2026-12-21
 
