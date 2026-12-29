@@ -10,15 +10,19 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 **One bullet, one line — no hard wrapping.** Editors soft-wrap and rendered Markdown ignores the line breaks, while hard wraps make an edited entry re-flow into a diff nobody can read. **Order the unreleased list by what a reader notices**, not by merge order, and fold entries that tell one story into one bullet.
 
-## v1.0.8
+## v1.0.9
 
 ### Unreleased (next build)
+
+### build 67 — 2026-12-29
 
 - **A word's row under the page says what Keep will do**: a new word shows Keep in a word, a word with a card shows the card's rank as a dot that opens it, and a Sentence button beside the dot adds this page's sentence where the card lacks it. A card just kept opens from the same row, the page left as it was.
 - **A review is felt, and a promotion celebrated**: a light tap for a right answer, a buzz for a wrong one, and when a question goes up a rank a flash of the new rank's color with a badge naming it, ▲ ④ Flying, over the next question. Keeping a word taps too, firmer for a new card than for a sentence added. Haptics can be turned off in Settings.
 - **A card shows what its next rank takes**: its questions stand in a table of rank, right and wrong answers, the day each is next asked, and the next rank with the right answers on time it takes and the day of the last (④ ×2, 28 Feb). A review shows the question's rank as a small dot beside its tag, so an old word reads apart from a new one.
 - **Built in Swift 6**: the compiler now checks the app for data races; the card stores, the dictionary and MeCab say how they are safe across threads, and MeCab takes one text at a time behind a lock.
 - **The dictionary refreshed** to JMdict, KANJIDIC2 and KRADFILE as of 29 December 2026.
+
+## v1.0.8
 
 ### build 66 — 2026-12-21
 
