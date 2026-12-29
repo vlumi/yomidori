@@ -79,4 +79,44 @@ final class RankTests: XCTestCase {
         // Each at its own rank, not the card's, which its young pitch holds at hatchling.
         XCTAssertEqual(all.counts, [.fledgling: 2])
     }
+
+    func testTheNextRankComesByRightAnswersOnTime() throws {
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        var card = Card(
+            headword: "樹皮", reading: "じゅひ", entryID: nil, sightings: [], created: start)
+        XCTAssertNil(card.nextRank(for: .reading, at: start))
+        card.start(at: start)
+        card.answer(.reading, grade: .good, at: start)
+        let next = try XCTUnwrap(card.nextRank(for: .reading, at: start))
+        XCTAssertEqual(next.rank, .chick)
+        XCTAssertGreaterThanOrEqual(next.answers, 1)
+        // Replayed by hand, the same answers on the same days reach the same rank.
+        var replay = card
+        var date = try XCTUnwrap(card.review?.due)
+        for _ in 1...next.answers {
+            XCTAssertLessThanOrEqual(date, next.date)
+            replay.answer(.reading, grade: .good, at: date)
+            date = try XCTUnwrap(replay.review?.due)
+        }
+        XCTAssertEqual(replay.rank(for: .reading), .chick)
+        // A question never asked starts from now; one overdue is answered now.
+        let unasked = try XCTUnwrap(card.nextRank(for: .meaning, at: start))
+        XCTAssertGreaterThanOrEqual(unasked.date, start)
+        let later = start.addingTimeInterval(90 * 86_400)
+        XCTAssertEqual(card.nextRank(for: .reading, at: later)?.answers, 1)
+        XCTAssertEqual(card.nextRank(for: .reading, at: later)?.date, later)
+    }
+
+    func testNoNextRankAboveTheMigratingBirdOrOffTheClimb() {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        var card = Card(
+            headword: "樹皮", reading: "じゅひ", entryID: nil, sightings: [], created: now)
+        card.start(at: now)
+        card.review = ReviewState(
+            stability: 400, difficulty: 5, due: now, lastReview: now, reviews: 9, lapses: 0)
+        XCTAssertEqual(card.rank(for: .reading), .migrating)
+        XCTAssertNil(card.nextRank(for: .reading, at: now))
+        card.shelve()
+        XCTAssertNil(card.nextRank(for: .meaning, at: now))
+    }
 }

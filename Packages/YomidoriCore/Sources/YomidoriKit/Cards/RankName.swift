@@ -9,6 +9,18 @@ struct RankName: View {
         Self.text(for: rank)
     }
 
+    static func string(for rank: Rank) -> String {
+        switch rank {
+        case .nest: return String(localized: "Nest", bundle: .module)
+        case .egg: return String(localized: "Egg", bundle: .module)
+        case .hatchling: return String(localized: "Hatchling", bundle: .module)
+        case .chick: return String(localized: "Chick", bundle: .module)
+        case .fledgling: return String(localized: "Fledgling", bundle: .module)
+        case .flying: return String(localized: "Flying", bundle: .module)
+        case .migrating: return String(localized: "Migrating", bundle: .module)
+        }
+    }
+
     static func text(for rank: Rank) -> Text {
         switch rank {
         case .nest: return Text("Nest", bundle: .module)

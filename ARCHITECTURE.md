@@ -500,7 +500,7 @@ has what remains.
   (`WordSections`), its collections ticked, the moves between the stacks, the
   meanings that count in a review (the dictionary's glosses until the reader
   takes one out or adds one; then the reader's own list, `acceptedMeanings`),
-  the dates and the good/again counts per question (`CardFacts`), and every sighting with the word marked and a row to
+  the dates and the questions as a table of ranks, answers, due days and next ranks (`CardFacts`, `QuestionTable`), and every sighting with the word marked and a row to
   correct the sentence (the word is found again in the corrected text).
   *Add a sentence* takes one typed or pasted, for a word met off the page.
 - **`FSRS`**, **`Grade`** and **`ReviewState`** (Core): the free spaced
@@ -581,7 +581,15 @@ has what remains.
   and a dash where the others show their number; nothing retires. Each
   question has a rank of its own (`Card.rank(for:)`, from that question's
   stability; the card's own is its weakest question's — the reading's and
-  the meaning's, and the pitch's once asked), and Study and Progress carry one
+  the meaning's, and the pitch's once asked). A review shows the asked
+  question's rank as a small dot beside its tag. A card's facts show its
+  questions as a table (`QuestionTable`): each question's mark, rank, right and
+  wrong answers, the day it is next asked, and its next rank with the right
+  answers on time it takes and the day of the last (`Card.nextRank(for:at:)`,
+  `NextRank`: right answers replayed through the scheduler on each due date,
+  at the device's retention, until the stability crosses the next band; a late
+  answer can count for a little more, so it is the pace kept, not a promise).
+  Study and Progress carry one
   question picker over their charts: Coming up and the rank bars follow it,
   and with all questions shown Coming up can be colored by rank or by what the
   questions ask. A snapshot's count (`RankSnapshot.counts`) is indexed by

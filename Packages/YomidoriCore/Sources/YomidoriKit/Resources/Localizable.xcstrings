@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ after %lld more right answers on time, %@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "期日どおりにあと%2$lld回正解すると%1$@、%3$@"
+          }
+        }
+      }
+    },
     "%@ so far" : {
       "localizations" : {
         "ja" : {
@@ -1293,6 +1303,26 @@
         }
       }
     },
+    "Due" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "期日"
+          }
+        }
+      }
+    },
+    "Due %@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "期日 %@"
+          }
+        }
+      }
+    },
     "Due now" : {
       "localizations" : {
         "ja" : {
@@ -1737,6 +1767,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "項目をすべて見る"
+          }
+        }
+      }
+    },
+    "Good" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正解"
           }
         }
       }
@@ -2421,6 +2461,26 @@
         }
       }
     },
+    "Next rank" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次のランク"
+          }
+        }
+      }
+    },
+    "Next rank: the right answers on time it takes, and the day of the last." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次のランク：期日どおりに正解し続けた場合の回数と、その最後の日。"
+          }
+        }
+      }
+    },
     "No camera here. Choose a photo instead." : {
       "localizations" : {
         "ja" : {
@@ -2687,6 +2747,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "名詞"
+          }
+        }
+      }
+    },
+    "Now" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今"
           }
         }
       }
