@@ -14,6 +14,8 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+### build 68 — 2026-12-30
+
 - **Sharper pages in low light, and a flashlight**: the Read the page button keeps the sharpest frame of the next half second, not the one shaken by the tap, and the camera keeps its exposure short in a dim room, grainier but sharp. A flashlight button beside the paste lights the page, for reading in bed or under a lamp that casts the phone's shadow.
 
 ### build 67 — 2026-12-29
