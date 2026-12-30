@@ -2,11 +2,14 @@ import AVFoundation
 import CoreGraphics
 import CoreImage
 import Foundation
+import YomidoriCore
 import os
 
 #if os(iOS)
-/// Hands one frame to whoever asked for the next, as a still — upright, with the copy the
-/// screen shows — and every other frame is dropped. Touched on the camera queue only, which
+/// Hands one frame to whoever asked, as a still — upright, with the copy the screen shows —
+/// and every other frame is dropped. Not the next frame but the sharpest of the next half
+/// second: the tap on the shutter shakes the phone, and in low light, with the exposure
+/// long, the frame right after it came out blurred. Touched on the camera queue only, which
 /// is what makes it safe to send.
 final class FrameSink: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate,
     @unchecked Sendable
@@ -15,7 +18,16 @@ final class FrameSink: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate,
         let ticket: Int
         let continuation: CheckedContinuation<Still?, Never>
         let turn: CGFloat
+        /// When the sharpest frame so far is taken.
+        let until: ContinuousClock.Instant
+        /// The sharpest frame so far, held back from the camera's pool until then.
+        var best: (buffer: CVPixelBuffer, score: Double)?
+        var seen = 0
     }
+
+    /// How long the frames are watched for the sharpest: past the shake of the tap, and
+    /// short enough that the page still freezes at once.
+    static let window: Duration = .milliseconds(500)
 
     private var pending: Request?
     private var tickets = 0
@@ -26,7 +38,9 @@ final class FrameSink: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate,
     func request(_ continuation: CheckedContinuation<Still?, Never>, turn: CGFloat) -> Int {
         pending?.continuation.resume(returning: nil)
         tickets += 1
-        pending = Request(ticket: tickets, continuation: continuation, turn: turn)
+        pending = Request(
+            ticket: tickets, continuation: continuation, turn: turn,
+            until: .now + Self.window)
         return tickets
     }
 
@@ -41,12 +55,33 @@ final class FrameSink: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate,
         _ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer,
         from connection: AVCaptureConnection
     ) {
-        guard let pending, let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
+        guard var pending, let buffer = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
+        let score = Self.sharpness(of: buffer)
+        pending.seen += 1
+        if score > pending.best?.score ?? -1 { pending.best = (buffer, score) }
+        guard ContinuousClock.now >= pending.until, let best = pending.best else {
+            self.pending = pending
+            return
+        }
         self.pending = nil
         let started = ContinuousClock.now
-        let still = Self.still(from: buffer, turn: pending.turn)
-        Self.log.info("still made in \(ContinuousClock.now - started)")
+        let still = Self.still(from: best.buffer, turn: pending.turn)
+        Self.log.info(
+            "still made in \(ContinuousClock.now - started), the sharpest of \(pending.seen)")
         pending.continuation.resume(returning: still)
+    }
+
+    /// The frame's brightness plane scored as it stands, nothing converted or copied.
+    private static func sharpness(of buffer: CVPixelBuffer) -> Double {
+        guard CVPixelBufferGetPlaneCount(buffer) > 0 else { return 0 }
+        CVPixelBufferLockBaseAddress(buffer, .readOnly)
+        defer { CVPixelBufferUnlockBaseAddress(buffer, .readOnly) }
+        guard let base = CVPixelBufferGetBaseAddressOfPlane(buffer, 0) else { return 0 }
+        let height = CVPixelBufferGetHeightOfPlane(buffer, 0)
+        let rowBytes = CVPixelBufferGetBytesPerRowOfPlane(buffer, 0)
+        return Sharpness.score(
+            luma: UnsafeRawBufferPointer(start: base, count: rowBytes * height),
+            width: CVPixelBufferGetWidthOfPlane(buffer, 0), height: height, rowBytes: rowBytes)
     }
 
     private static let log = Logger(subsystem: "fi.misaki.yomidori", category: "camera")

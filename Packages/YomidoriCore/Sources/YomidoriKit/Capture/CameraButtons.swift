@@ -3,7 +3,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 /// The shutter in the middle, and the other ways in either side of it: the photo library
-/// and a file on the left, the pasteboard on the right.
+/// and a file on the left, the pasteboard and the light on the right.
 struct CameraButtons: View {
     @Binding var picked: PhotosPickerItem?
     let ready: Bool
@@ -14,6 +14,9 @@ struct CameraButtons: View {
     /// Where a pasted picture goes, and a file's; nil where the photo library is the only
     /// way in besides the camera.
     var take: (@MainActor (Still) -> Void)?
+    var torchOn = false
+    /// Turns the light on or off; nil where the camera has none.
+    var switchTorch: (@MainActor () -> Void)?
     @State private var opening = false
 
     var body: some View {
@@ -60,25 +63,33 @@ struct CameraButtons: View {
             .tint(Palette.nightGreen)
             .accessibilityLabel(label)
             .disabled(!ready)
-            if let paste {
-                // The system's own button pastes without asking, since the tap is the consent.
-                // A picture first, where there is one and somewhere for it to go.
-                let types: [UTType] = take == nil ? [.plainText] : [.image, .plainText]
-                PasteButton(supportedContentTypes: types) { providers in
-                    if let take, Still.take(from: providers, take) { return }
-                    providers.first?.loadObject(ofClass: NSString.self) { object, _ in
-                        guard let text = object as? String else { return }
-                        Task { @MainActor in paste(text) }
+            HStack {
+                if let paste {
+                    // The system's own button pastes without asking, since the tap is the
+                    // consent. A picture first, where there is one and somewhere for it to go.
+                    let types: [UTType] = take == nil ? [.plainText] : [.image, .plainText]
+                    PasteButton(supportedContentTypes: types) { providers in
+                        if let take, Still.take(from: providers, take) { return }
+                        providers.first?.loadObject(ofClass: NSString.self) { object, _ in
+                            guard let text = object as? String else { return }
+                            Task { @MainActor in paste(text) }
+                        }
                     }
+                    .labelStyle(.iconOnly)
+                    .buttonBorderShape(.circle)
+                    .tint(Palette.nightGreen)
+                    .turnsWithPhone()
+                    .frame(maxWidth: .infinity)
                 }
-                .labelStyle(.iconOnly)
-                .buttonBorderShape(.circle)
-                .tint(Palette.nightGreen)
-                .turnsWithPhone()
-                .frame(maxWidth: .infinity)
-            } else {
-                Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
+                if let switchTorch {
+                    TorchButton(on: torchOn, action: switchTorch)
+                        .frame(maxWidth: .infinity)
+                }
+                if paste == nil, switchTorch == nil {
+                    Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
+                }
             }
+            .frame(maxWidth: .infinity)
         }
     }
 }
@@ -88,5 +99,25 @@ struct CameraButtons: View {
 private struct PhotoIcon: View {
     var body: some View {
         Image(systemName: "photo.on.rectangle").turnsWithPhone()
+    }
+}
+
+/// The light on the page, for a dim room or a phone's own shadow; filled while it is on.
+private struct TorchButton: View {
+    let on: Bool
+    let action: @MainActor () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Label {
+                Text("Flashlight", bundle: .module)
+            } icon: {
+                Image(systemName: on ? "flashlight.on.fill" : "flashlight.off.fill")
+                    .turnsWithPhone()
+            }
+        }
+        .labelStyle(.iconOnly)
+        .font(.title2)
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 }

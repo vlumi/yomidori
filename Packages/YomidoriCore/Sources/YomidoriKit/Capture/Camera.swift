@@ -23,6 +23,11 @@ final class Camera: ObservableObject, @unchecked Sendable {
     }
 
     @Published private(set) var access: Access = .undetermined
+    /// Whether the camera has a light to shine on the page; known once it is set up.
+    @Published private(set) var hasTorch = false
+    /// Whether the light is wanted: on while the camera runs, out with it, and on again
+    /// at the next start, so page after page in a dark room keeps its light.
+    @Published private(set) var torchOn = false
 
     #if os(iOS)
     let session = AVCaptureSession()
@@ -41,6 +46,8 @@ final class Camera: ObservableObject, @unchecked Sendable {
     /// stop that overtakes a start still waiting on the permission leaves the camera off.
     private let wanted = NSLock()
     private nonisolated(unsafe) var wantsRunning = false
+    /// `torchOn` for the queue, under the same lock.
+    private nonisolated(unsafe) var wantsTorch = false
     /// Whether this camera began the device's orientation notifications; main thread only.
     private var generatingOrientation = false
     #endif
@@ -64,13 +71,29 @@ final class Camera: ObservableObject, @unchecked Sendable {
                 if !configured {
                     guard configure() else { return set(.unavailable) }
                     configured = true
+                    capExposure()
                 }
                 session.startRunning()
                 set(session.isRunning ? .ready : .unavailable)
+                applyTorch()
             }
         }
         #else
         access = .unavailable
+        #endif
+    }
+
+    /// The light's switch, for the button; nil where the camera has no light.
+    @MainActor var switchTorch: (@MainActor () -> Void)? {
+        guard hasTorch else { return nil }
+        return { [self] in setTorch(!torchOn) }
+    }
+
+    @MainActor func setTorch(_ on: Bool) {
+        torchOn = on
+        #if os(iOS)
+        wanted.withLock { wantsTorch = on }
+        queue.async { [self] in applyTorch() }
         #endif
     }
 
@@ -209,6 +232,34 @@ final class Camera: ObservableObject, @unchecked Sendable {
     private static let outputAngle: CGFloat = 90
     /// How long a shutter press waits for a frame.
     private static let longestWait: TimeInterval = 4
+    /// The longest exposure the camera may choose; past it, it turns the gain up instead.
+    private static let longestExposure = CMTime(value: 1, timescale: 60)
+
+    /// In low light the camera lengthens the exposure, and a hand's tremor blurs the page
+    /// across it; capped, the frame comes out grainier but sharp, and text reads through
+    /// grain far better than through blur. Set once the session's format is settled.
+    private func capExposure() {
+        guard let device, (try? device.lockForConfiguration()) != nil else { return }
+        defer { device.unlockForConfiguration() }
+        let format = device.activeFormat
+        device.activeMaxExposureDuration = CMTimeClampToRange(
+            Self.longestExposure,
+            range: CMTimeRange(start: format.minExposureDuration, end: format.maxExposureDuration))
+    }
+
+    /// The light as wanted, on the queue: lit only while the session runs, as its stop puts
+    /// it out, and a light too hot to use is left off.
+    private func applyTorch() {
+        guard let device, device.hasTorch, session.isRunning,
+            (try? device.lockForConfiguration()) != nil
+        else { return }
+        defer { device.unlockForConfiguration() }
+        if wanted.withLock({ wantsTorch }), device.isTorchAvailable {
+            try? device.setTorchModeOn(level: AVCaptureDevice.maxAvailableTorchLevel)
+        } else if device.torchMode != .off {
+            device.torchMode = .off
+        }
+    }
 
     /// One virtual device where the phone has several, so a close page goes to the ultra-wide
     /// (macro) and a pinch past the wide's reach to the telephoto, both optical.
@@ -243,6 +294,8 @@ final class Camera: ObservableObject, @unchecked Sendable {
         output.connection(with: .video)?.videoRotationAngle = Self.outputAngle
         self.device = device
         focusNear(device)
+        let hasTorch = device.hasTorch
+        DispatchQueue.main.async { self.hasTorch = hasTorch }
         NotificationCenter.default.addObserver(
             self, selector: #selector(subjectAreaChanged),
             name: AVCaptureDevice.subjectAreaDidChangeNotification,

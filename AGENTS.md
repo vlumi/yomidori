@@ -150,7 +150,7 @@ yomidori/
     │   ├── Cards/                  Card, Sighting, CardStore, Collection, Lesson, LookupHistory, WordKey; RecordFile (the one JSON store under all three); the sync side (SyncRecord, CardMerge, UnsentChanges); what comes in and goes out (Intake, SharedCollection, Backup)
     │   ├── Dictionary/             DictionaryEntry, the WordDictionary protocol and its lookups, KanjiEntry, KanjiPart, CharacterFix, SVGPath
     │   ├── Reading/                Token, Tokenizer, SystemTokenizer, Deinflector, WordFinder, PageReading, TextFix, PitchAccent, PitchPhrase, Sentence, Spread, TranscriptLines
-    │   ├── Recognition/            RecognizedLine, VisionPage, TextGeometry (the Vision-box ↔ view seam), SpreadLayout, QuarterTurn, ImageIntake, Zoom, DrawerDetents, CoverLines
+    │   ├── Recognition/            RecognizedLine, VisionPage, TextGeometry (the Vision-box ↔ view seam), SpreadLayout, QuarterTurn, ImageIntake, Zoom, DrawerDetents, CoverLines, Sharpness (the still's sharpest frame)
     │   ├── Scheduling/             FSRS, Rank, ReadingCheck, MeaningCheck, Progress, PeriodSum (with Trend), ProgressSpan, RankSnapshot, BadgeSchedule, Upcoming, ReviewQueue
     │   └── Text/                   MarkdownBlocks, Sanitize, Insertion
     ├── Sources/YomidoriDictionary/ JMdict, the SQLite reader over the bundled database (system SQLite)

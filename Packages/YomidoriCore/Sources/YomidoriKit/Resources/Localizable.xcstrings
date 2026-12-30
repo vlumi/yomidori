@@ -1523,6 +1523,16 @@
         }
       }
     },
+    "Flashlight" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フラッシュライト"
+          }
+        }
+      }
+    },
     "Flat" : {
       "localizations" : {
         "ja" : {

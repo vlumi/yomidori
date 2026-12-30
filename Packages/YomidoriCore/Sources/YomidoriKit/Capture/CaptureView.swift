@@ -327,7 +327,7 @@ public struct CaptureView: View {
             CameraButtons(
                 picked: $picked, ready: camera.access == .ready,
                 label: Text("Read the page", bundle: .module), freeze: takeStill,
-                paste: paste, take: take)
+                paste: paste, take: take, torchOn: camera.torchOn, switchTorch: camera.switchTorch)
         }
     }
 
