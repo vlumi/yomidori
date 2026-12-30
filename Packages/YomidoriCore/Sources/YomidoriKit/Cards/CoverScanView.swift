@@ -39,7 +39,8 @@ struct CoverScanView: View {
                     .safeAreaInset(edge: .bottom) {
                         CameraButtons(
                             picked: $picked, ready: camera.access == .ready,
-                            label: Text("Scan the cover", bundle: .module), freeze: takeStill
+                            label: Text("Scan the cover", bundle: .module), freeze: takeStill,
+                            torchOn: camera.torchOn, switchTorch: camera.switchTorch
                         )
                         .padding(16)
                         .background(Palette.page)

@@ -92,14 +92,22 @@ has what remains.
 - **The capture screen** (Kit, `Capture/`): the page frozen and read.
   `Camera` is the back camera behind a preview that
   only frames, with one round button, the text-scanning glyph named *Read the page*,
-  that keeps the next frame of the stream at the sensor's full resolution: a
+  that keeps a frame of the stream at the sensor's full resolution: a
   frame grab, not a photo capture, so nothing is written to the library and
   there is no shutter sound (mandatory for photo capture in Japan, where the
   app is read). Nothing in the app is named or drawn as a camera's shutter: the
   frame is read, not kept as a photo, and the app says so. The video output
   must be told to deliver full frames; with the photo preset it defaults to
   preview-sized ones, about a megapixel, which is no still to read small print
-  from.
+  from. The frame kept is not the next one but the sharpest of the next half
+  second (`FrameSink`, scored by `Sharpness` in Core from the brightness plane as
+  it stands): the tap on the button shakes the phone, and in low light the frame
+  right after it came out blurred. For the same reason the exposure is capped at
+  1/60 s, so a dim room turns the gain up rather than the exposure long; text
+  reads through grain far better than through blur. Where the camera has a light,
+  a flashlight button beside the paste lights the page, for a dim room or the
+  phone's own shadow under a lamp; it goes out with the camera and comes back at
+  the next start, so page after page keeps its light.
   On a phone with several back cameras it opens them as one virtual device, so
   the system hands a page held close to the ultra-wide (macro) and a pinch past
   the wide's reach to the telephoto, both optical; autofocus is kept to the near
