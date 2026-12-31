@@ -126,7 +126,7 @@ struct CollectionRow: View {
                 }
             }
             Spacer()
-            Text(verbatim: "\(count)")
+            Text(verbatim: count.formatted())
                 .foregroundStyle(.secondary)
                 .accessibilityLabel(Text("\(count) cards", bundle: .module))
         }

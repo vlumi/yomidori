@@ -110,7 +110,7 @@ struct UpcomingReviews: View {
                     }
                 }
                 .foregroundStyle(.secondary)
-                Text(verbatim: "\(chosen?.questions ?? upcoming.questions)")
+                Text(verbatim: (chosen?.questions ?? upcoming.questions).formatted())
                     .fontWeight(.semibold)
             }
             .fixedSize()
@@ -136,7 +136,7 @@ struct UpcomingReviews: View {
             ForEach(Rank.allCases.filter { (counts[$0] ?? 0) > 0 }, id: \.rawValue) { rank in
                 HStack(spacing: 2) {
                     RankMark(rank: rank, size: 14)
-                    Text(verbatim: "\(counts[rank] ?? 0)")
+                    Text(verbatim: (counts[rank] ?? 0).formatted())
                         .font(.subheadline.monospacedDigit())
                 }
             }
@@ -149,7 +149,7 @@ struct UpcomingReviews: View {
             ForEach(Question.allCases.filter { (counts[$0] ?? 0) > 0 }, id: \.self) { question in
                 HStack(spacing: 2) {
                     QuestionMark(question: question, size: 14)
-                    Text(verbatim: "\(counts[question] ?? 0)")
+                    Text(verbatim: (counts[question] ?? 0).formatted())
                         .font(.subheadline.monospacedDigit())
                 }
             }

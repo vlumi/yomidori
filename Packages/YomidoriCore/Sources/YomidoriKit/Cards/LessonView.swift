@@ -196,7 +196,7 @@ struct LessonView: View {
     private func bar(_ cards: [Card]) -> some View {
         let index = cards.firstIndex { $0.id == current } ?? 0
         return VStack(spacing: 10) {
-            Text(verbatim: "\(index + 1) / \(cards.count)")
+            Text(verbatim: "\((index + 1).formatted()) / \(cards.count.formatted())")
                 .font(.headline.monospacedDigit())
                 .accessibilityLabel(Text("Card \(index + 1) of \(cards.count)", bundle: .module))
             FitsOrStacks {
