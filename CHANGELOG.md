@@ -14,6 +14,8 @@ The `## vX.Y.Z` heading is written by the release lane too, whenever a release c
 
 ### Unreleased (next build)
 
+- **Big counts have their thousands separated everywhere**: the rank legends in Progress and Upcoming, the card list's and collections' counts, and a lesson's place, where 1234 showed bare.
+
 ### build 68 — 2026-12-30
 
 - **Sharper pages in low light, and a flashlight**: the Read the page button keeps the sharpest frame of the next half second, not the one shaken by the tap, and the camera keeps its exposure short in a dim room, grainier but sharp. A flashlight button beside the paste lights the page, for reading in bed or under a lamp that casts the phone's shadow.

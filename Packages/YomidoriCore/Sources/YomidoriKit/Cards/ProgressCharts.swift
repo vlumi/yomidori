@@ -164,7 +164,7 @@ struct RankHistoryChart: View {
                         ForEach(Rank.allCases.filter { count(shown, $0) > 0 }, id: \.self) { rank in
                             HStack(spacing: 2) {
                                 RankMark(rank: rank, size: 18)
-                                Text(verbatim: "\(count(shown, rank))").font(.subheadline)
+                                Text(verbatim: count(shown, rank).formatted()).font(.subheadline)
                             }
                         }
                     }

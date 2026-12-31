@@ -103,7 +103,7 @@ struct CardSectionHeader: View {
                     RankMark(rank: rank, size: 18)
                 }
                 CardListOrder.title(of: group)
-                Text(verbatim: "\(count)")
+                Text(verbatim: count.formatted())
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
                 Spacer()

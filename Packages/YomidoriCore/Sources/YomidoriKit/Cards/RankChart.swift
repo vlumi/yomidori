@@ -33,14 +33,14 @@ struct RankChart: View {
                 if let shown {
                     RankMark(rank: shown.rank)
                     RankName(rank: shown.rank)
-                    Text(verbatim: "\(shown.count)")
+                    Text(verbatim: shown.count.formatted())
                         .fontWeight(.semibold)
                 } else {
                     let eggs = bars.first { $0.rank == .egg }?.count ?? 0
                     let started = bars.filter { $0.rank > .egg }.map(\.count).reduce(0, +)
                     RankMark(rank: .egg)
                     RankName(rank: .egg)
-                    Text(verbatim: "\(eggs)")
+                    Text(verbatim: eggs.formatted())
                         .fontWeight(.semibold)
                     Text(verbatim: "·")
                         .foregroundStyle(.secondary)
@@ -48,7 +48,7 @@ struct RankChart: View {
                     // No rank's mark: started spans the hatchling up, and one rank's ball
                     // would read as that rank alone.
                     Text("Started", bundle: .module)
-                    Text(verbatim: "\(started)")
+                    Text(verbatim: started.formatted())
                         .fontWeight(.semibold)
                 }
             }

@@ -367,6 +367,9 @@ remains is the platform split, in `YomidoriKit/App/Compat.swift`:
   `en` localization whose value overrides the key would leave English silently
   showing the old text. Audit: flag any entry whose explicit `en` value ≠ its
   key (positional-format entries like `%1$@…` are the legit exceptions).
+- **A number shown verbatim goes through `.formatted()`.** A localized
+  string's `%lld` (`Text("\(n) cards")`) groups thousands by itself; plain
+  interpolation (`Text(verbatim: "\(n)")`) does not, and 1234 shows bare.
 - Localize the **concept**, not the word — each locale by a native ear. The
   Japanese interface is for Japanese readers of the app, not a translation
   exercise for learners.
